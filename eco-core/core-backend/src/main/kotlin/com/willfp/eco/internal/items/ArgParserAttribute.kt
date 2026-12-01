@@ -60,13 +60,8 @@ object ArgParserAttribute : LookupArgParser {
                     )
                 }
 
+                meta.addAttributeModifier(attribute, modifier)
                 attributes.computeIfAbsent(attribute) { mutableListOf() }.add(modifier)
-
-                for ((attribute, modifiers) in attributes) {
-                    for (modifier in modifiers) {
-                        meta.addAttributeModifier(attribute, modifier)
-                    }
-                }
             } catch (e: IllegalArgumentException) {
                 continue
             }
