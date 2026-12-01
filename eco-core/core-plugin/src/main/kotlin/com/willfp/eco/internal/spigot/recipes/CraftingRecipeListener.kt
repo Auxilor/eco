@@ -3,6 +3,7 @@ package com.willfp.eco.internal.spigot.recipes
 import com.willfp.eco.core.EcoPlugin
 import com.willfp.eco.core.recipe.Recipes
 import com.willfp.eco.util.namespacedKeyOf
+import org.bukkit.Bukkit
 import org.bukkit.Keyed
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
@@ -10,11 +11,16 @@ import org.bukkit.event.Listener
 import org.bukkit.event.inventory.CraftItemEvent
 import org.bukkit.event.inventory.PrepareItemCraftEvent
 import org.bukkit.event.player.PlayerRecipeDiscoverEvent
+import org.bukkit.inventory.CookingRecipe
 
 class CraftingRecipeListener(val plugin: EcoPlugin) : Listener {
     @EventHandler
     fun handleDisplayedRecipeUnlocks(event: PlayerRecipeDiscoverEvent) {
         if (!EcoPlugin.getPluginNames().contains(event.recipe.namespace)) {
+            return
+        }
+
+        if (Bukkit.getRecipe(event.recipe) is CookingRecipe<*>) {
             return
         }
 
