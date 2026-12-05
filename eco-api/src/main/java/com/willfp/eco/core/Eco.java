@@ -3,6 +3,7 @@ package com.willfp.eco.core;
 import com.google.common.base.Preconditions;
 import com.willfp.eco.core.actionbar.ActionBarProvider;
 import com.willfp.eco.core.actionbar.PersistentActionBar;
+import com.willfp.eco.core.bossbar.TemporaryBossBar;
 import com.willfp.eco.core.command.CommandBase;
 import com.willfp.eco.core.command.PluginCommandBase;
 import com.willfp.eco.core.command.impl.PluginCommand;
@@ -676,6 +677,19 @@ public interface Eco {
      * @param player The player.
      */
     void refreshPersistentActionBar(@NotNull Player player);
+
+    /**
+     * Show a temporary boss bar to a player.
+     *
+     * @param plugin The plugin that owns the bar.
+     * @param player The player.
+     * @param id     The ID of the bar, unique per player within the plugin.
+     * @param bar    The bar.
+     */
+    void showTemporaryBossBar(@NotNull EcoPlugin plugin,
+                              @NotNull Player player,
+                              @NotNull String id,
+                              @NotNull TemporaryBossBar bar);
 
     /**
      * Create dummy entity - never spawned, exists purely in code.
