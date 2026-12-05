@@ -2328,6 +2328,8 @@
     <ID>PackageNaming:TPS.kt:package com.willfp.eco.internal.spigot.proxy.v1_21_11</ID>
     <ID>PackageNaming:TPS.kt:package com.willfp.eco.internal.spigot.proxy.v1_21_8</ID>
     <ID>PackageNaming:TPS.kt:package com.willfp.eco.internal.spigot.proxy.v26_1_2</ID>
+    <ID>PackageNaming:ThrownTrident.kt:package com.willfp.eco.internal.spigot.proxy.v1_21_8</ID>
+    <ID>PackageNaming:TridentPacketCodec.kt:package com.willfp.eco.internal.spigot.proxy.v26_3.common.packet.trident</ID>
     <ID>PackageNaming:TryFindWaterGoalFactory.kt:package com.willfp.eco.internal.spigot.proxy.v26_3.common.ai.entity</ID>
     <ID>PackageNaming:V1_21_10HologramHandle.kt:package com.willfp.eco.internal.spigot.proxy.v1_21_10.hologram</ID>
     <ID>PackageNaming:V1_21_11HologramHandle.kt:package com.willfp.eco.internal.spigot.proxy.v1_21_11.hologram</ID>

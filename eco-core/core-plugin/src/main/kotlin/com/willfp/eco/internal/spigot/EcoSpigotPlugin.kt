@@ -226,6 +226,7 @@ import com.willfp.eco.internal.spigot.integrations.shop.ShopShopGuiPlus
 import com.willfp.eco.internal.spigot.integrations.shop.ShopZShop
 import com.willfp.eco.internal.spigot.proxies.FastItemStackFactoryProxy
 import com.willfp.eco.internal.spigot.proxies.PacketHandlerProxy
+import com.willfp.eco.internal.spigot.proxies.ThrownTridentProxy
 import com.willfp.eco.internal.spigot.recipes.CraftingRecipeListener
 import com.willfp.eco.internal.spigot.recipes.StackedRecipeListener
 import com.willfp.eco.internal.spigot.recipes.listeners.ComplexInComplex
@@ -741,6 +742,7 @@ abstract class EcoSpigotPlugin : EcoPlugin() {
             listeners.add(PlayerJumpListenersPaper())
             listeners.add(NaturalExpGainListenersPaper())
             listeners.add(ArmorListenerPaper())
+            listeners.add(this.getProxy(ThrownTridentProxy::class.java).getListener())
         } else {
             listeners.add(PlayerJumpListenersSpigot())
             listeners.add(NaturalExpGainListenersSpigot())
@@ -755,7 +757,13 @@ abstract class EcoSpigotPlugin : EcoPlugin() {
      * @return The packet listeners.
      */
     override fun loadPacketListeners(): List<PacketListener> {
-        return this.getProxy(PacketHandlerProxy::class.java).getPacketListeners(this) +
+        val packetListeners = this.getProxy(PacketHandlerProxy::class.java).getPacketListeners(this) +
             listOf(brewingPacketHandler, GrindstonePacketHandler(this))
+
+        if (!Prerequisite.HAS_PAPER.isMet) {
+            return packetListeners
+        }
+
+        return packetListeners + this.getProxy(ThrownTridentProxy::class.java).getPacketListener()
     }
 }
