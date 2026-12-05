@@ -1,7 +1,6 @@
 package com.willfp.eco.core.items.tag;
 
 import com.willfp.eco.core.items.TestableItem;
-import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -43,24 +42,6 @@ public interface ItemTag {
      */
     @NotNull
     default TestableItem toTestableItem() {
-        return new TestableItem() {
-            @Override
-            public boolean matches(@Nullable final ItemStack itemStack) {
-                return itemStack != null && ItemTag.this.matches(itemStack);
-            }
-
-            @Override
-            public @NotNull ItemStack getItem() {
-                ItemStack example = ItemTag.this.getExampleItem();
-                return example == null ? new ItemStack(Material.STONE) : example;
-            }
-
-            @Override
-            public String toString() {
-                return "ItemTagTestableItem{" +
-                        "tag=" + ItemTag.this.getIdentifier() +
-                        '}';
-            }
-        };
+        return new ItemTagTestableItem(this);
     }
 }

@@ -6,8 +6,6 @@ import com.willfp.eco.core.EcoPlugin;
 import com.willfp.eco.core.items.TestableItem;
 import com.willfp.eco.core.recipe.Recipes;
 import com.willfp.eco.core.recipe.parts.EmptyTestableItem;
-import com.willfp.eco.core.recipe.parts.GroupedTestableItems;
-import com.willfp.eco.core.recipe.parts.TestableStack;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -15,7 +13,6 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.RecipeChoice;
 import org.bukkit.inventory.ShapelessRecipe;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -147,37 +144,7 @@ public final class ShapelessCraftingRecipe implements CraftingRecipe {
         if (Eco.get().getEcoPlugin().getConfigYml().getBool("displayed-recipes")) {
             ShapelessRecipe displayedRecipe = new ShapelessRecipe(this.getDisplayedKey(), this.getOutput());
             for (TestableItem part : parts) {
-                List<TestableItem> items = new ArrayList<>();
-                if (part instanceof GroupedTestableItems group) {
-                    items.addAll(group.getChildren());
-                } else {
-                    items.add(part);
-                }
-
-                List<ItemStack> displayedItems = new ArrayList<>();
-
-                for (TestableItem testableItem : items) {
-                    if (testableItem instanceof TestableStack) {
-                        ItemStack item = testableItem.getItem().clone();
-                        ItemMeta meta = item.getItemMeta();
-                        assert meta != null;
-
-                        List<String> lore = meta.hasLore() ? meta.getLore() : new ArrayList<>();
-                        assert lore != null;
-                        lore.add("");
-                        String add = Eco.get().getEcoPlugin().getLangYml().getFormattedString("multiple-in-craft");
-                        add = add.replace("%amount%", String.valueOf(item.getAmount()));
-                        lore.add(add);
-                        meta.setLore(lore);
-                        item.setItemMeta(meta);
-
-                        displayedItems.add(item);
-                    } else {
-                        displayedItems.add(testableItem.getItem());
-                    }
-                }
-
-                displayedRecipe.addIngredient(new RecipeChoice.ExactChoice(displayedItems));
+                displayedRecipe.addIngredient(new RecipeChoice.ExactChoice(DisplayedRecipeItems.of(part)));
             }
 
             Recipes.scheduleBukkitRecipeRegistration(displayedRecipe);
