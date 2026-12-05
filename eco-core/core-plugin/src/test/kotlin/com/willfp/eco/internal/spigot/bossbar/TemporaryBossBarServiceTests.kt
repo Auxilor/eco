@@ -69,6 +69,13 @@ class TemporaryBossBarServiceTests {
     }
 
     @Test
+    fun `nan progress shows empty`() {
+        service.show(owner, player, "mining", bar("title", progress = Double.NaN))
+
+        verify { bossBars.single().progress = 0.0 }
+    }
+
+    @Test
     fun `bar expires after duration`() {
         service.show(owner, player, "mining", bar("title"))
 

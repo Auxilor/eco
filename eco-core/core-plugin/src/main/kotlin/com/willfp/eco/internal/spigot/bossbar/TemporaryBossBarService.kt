@@ -37,7 +37,11 @@ class TemporaryBossBarService(
             bossBar.setTitle(bar.title)
             bossBar.color = bar.color
             bossBar.style = bar.style
-            bossBar.progress = bar.progress.coerceIn(minimumValue = 0.0, maximumValue = 1.0)
+            bossBar.progress = if (bar.progress.isNaN()) {
+                0.0
+            } else {
+                bar.progress.coerceIn(minimumValue = 0.0, maximumValue = 1.0)
+            }
             bossBar.addPlayer(player)
 
             shownBars[key] = ShownBar(bossBar, clock() + bar.durationMillis)
