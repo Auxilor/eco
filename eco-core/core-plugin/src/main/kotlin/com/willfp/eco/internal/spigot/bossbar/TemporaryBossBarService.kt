@@ -62,6 +62,13 @@ class TemporaryBossBarService(
         }
     }
 
+    /**
+     * Removes every bar straight away, for when eco itself shuts down and its scheduler is gone.
+     */
+    fun removeAll() {
+        removeWhere { _, _ -> true }
+    }
+
     private fun removeWhere(predicate: (NamespacedKey, ShownBar) -> Boolean) {
         val iterator = shownBars.entries.iterator()
 

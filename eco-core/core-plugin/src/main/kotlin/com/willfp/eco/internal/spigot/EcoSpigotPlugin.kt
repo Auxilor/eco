@@ -507,6 +507,7 @@ abstract class EcoSpigotPlugin : EcoPlugin() {
      * Shut down integrations and flush player data to storage.
      */
     override fun handleDisable() {
+        temporaryBossBars.removeAll()
         DiscordManager.shutdown()
         this.logger.info("Saving player data...")
         val start = System.currentTimeMillis()

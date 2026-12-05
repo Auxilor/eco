@@ -111,4 +111,14 @@ class TemporaryBossBarServiceTests {
 
         assertEquals(listOf(otherBar), bossBars)
     }
+
+    @Test
+    fun `remove all clears every bar`() {
+        service.show(owner, player, "mining", bar("title"))
+        service.show(otherOwner, player, "mining", bar("title"))
+
+        service.removeAll()
+
+        assertEquals(0, bossBars.size)
+    }
 }
