@@ -26,6 +26,7 @@ tasks {
         exclude("com/willfp/eco/internal/spigot/proxy/v26_2/hologram/V26_2HologramHandle*.class")
         exclude("com/willfp/eco/internal/spigot/proxy/v26_2/common/ai/entity/CatLieOnBedGoalFactory*.class")
         exclude("com/willfp/eco/internal/spigot/proxy/v26_2/common/ai/entity/TryFindWaterGoalFactory*.class")
+        exclude("com/willfp/eco/internal/spigot/proxy/v26_2/common/packet/trident/TridentPacketCodec*.class")
 
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     }

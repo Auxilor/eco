@@ -682,6 +682,26 @@
       "message": "Unused function `canSerialize`"
     },
     {
+      "code": "U002",
+      "path": "eco-core/core-nms/v26_3/src/main/kotlin/com/willfp/eco/internal/spigot/proxy/v26_3/common/packet/trident/TridentPacketCodec.kt",
+      "message": "Unused function `flipped`"
+    },
+    {
+      "code": "U002",
+      "path": "eco-core/core-nms/v26_3/src/main/kotlin/com/willfp/eco/internal/spigot/proxy/v26_3/common/packet/trident/TridentPacketCodec.kt",
+      "message": "Unused function `flipped`"
+    },
+    {
+      "code": "U002",
+      "path": "eco-core/core-nms/v26_3/src/main/kotlin/com/willfp/eco/internal/spigot/proxy/v26_3/common/packet/trident/TridentPacketCodec.kt",
+      "message": "Unused function `removedIds`"
+    },
+    {
+      "code": "U002",
+      "path": "eco-core/core-nms/v26_3/src/main/kotlin/com/willfp/eco/internal/spigot/proxy/v26_3/common/packet/trident/TridentPacketCodec.kt",
+      "message": "Unused function `sendEveryTick`"
+    },
+    {
       "code": "U001",
       "path": "eco-core/core-plugin/src/main/kotlin/com/mongodb/internal/diagnostics/logging/Loggers.kt",
       "message": "Unused object `Loggers`"
