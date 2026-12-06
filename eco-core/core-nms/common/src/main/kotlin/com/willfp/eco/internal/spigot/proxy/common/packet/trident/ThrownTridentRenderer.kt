@@ -28,7 +28,8 @@ import org.joml.Vector3f
  *
  * Only the packets sent to players change: the trident stays a trident on the server. The spawn
  * packet becomes an item display holding the model, the trident's own metadata is swapped for the
- * display's, and its tracker sends movement every tick, since displays don't predict movement.
+ * display's (keeping the shared entity flags, such as glowing), and its tracker sends movement every
+ * tick, since displays don't predict movement.
  */
 object ThrownTridentRenderer : Listener, PacketListener {
     private val tridents = ConcurrentHashMap<Int, RenderedTrident>()

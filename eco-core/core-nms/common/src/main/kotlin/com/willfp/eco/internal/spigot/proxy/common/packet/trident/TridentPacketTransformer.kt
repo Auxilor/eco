@@ -10,6 +10,8 @@ import net.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacket
 import net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket
 import net.minecraft.world.phys.Vec3
 
+private const val SHARED_FLAGS_ID = 0
+
 /**
  * Rewrites the packets one player is sent for rendered tridents.
  *
@@ -24,8 +26,11 @@ class TridentPacketTransformer(
         return when (packet) {
             is ClientboundBundlePacket -> transformBundle(packet)
             is ClientboundAddEntityPacket -> transformSpawn(packet)
-            is ClientboundSetEntityDataPacket -> shown[packet.id()]?.let {
-                ClientboundSetEntityDataPacket(packet.id(), it.metadata)
+            is ClientboundSetEntityDataPacket -> shown[packet.id()]?.let { trident ->
+                ClientboundSetEntityDataPacket(
+                    packet.id(),
+                    trident.metadata + packet.packedItems().filter { it.id() == SHARED_FLAGS_ID }
+                )
             }
 
             is ClientboundMoveEntityPacket -> transformMove(packet)
