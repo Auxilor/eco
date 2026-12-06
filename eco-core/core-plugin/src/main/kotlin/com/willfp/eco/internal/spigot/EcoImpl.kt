@@ -38,6 +38,7 @@ import com.willfp.eco.core.gui.view.LocationViewBuilder
 import com.willfp.eco.core.gui.view.MerchantViewBuilder
 import com.willfp.eco.core.gui.view.ViewBuilder
 import com.willfp.eco.core.items.Items
+import com.willfp.eco.core.items.ThrownTridents
 import com.willfp.eco.core.leaderboard.Leaderboard
 import com.willfp.eco.core.leaderboard.LeaderboardValueProvider
 import com.willfp.eco.core.leaderboard.PlayerbaseTally
@@ -354,6 +355,7 @@ class EcoImpl : EcoSpigotPlugin(), Eco {
 
         persistentActionBars.unregisterAll(plugin)
         temporaryBossBars.unregisterAll(plugin)
+        ThrownTridents.unregisterModelProvider(plugin)
 
         for (customItem in Items.getCustomItems()) {
             if (customItem.key.namespace.equals(plugin.name.lowercase(), ignoreCase = true)) {

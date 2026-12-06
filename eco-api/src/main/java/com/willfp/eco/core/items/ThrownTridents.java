@@ -43,6 +43,15 @@ public final class ThrownTridents {
     }
 
     /**
+     * Remove the provider of thrown trident models registered by a plugin.
+     *
+     * @param plugin The plugin that owns the provider.
+     */
+    public static void unregisterModelProvider(@NotNull final EcoPlugin plugin) {
+        PROVIDERS.remove(plugin);
+    }
+
+    /**
      * Get the item model a thrown trident should be shown with.
      *
      * @param itemStack The item the trident was thrown from.
