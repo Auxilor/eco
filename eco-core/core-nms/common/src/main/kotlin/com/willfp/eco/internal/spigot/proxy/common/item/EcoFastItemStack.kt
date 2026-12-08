@@ -211,7 +211,7 @@ class EcoFastItemStack(
     }
 
     override fun addItemFlags(vararg hideFlags: ItemFlag) {
-        var tooltip = handle.get(DataComponents.TOOLTIP_DISPLAY) ?: TooltipDisplay(false, LinkedHashSet())
+        var tooltip = handle.get(DataComponents.TOOLTIP_DISPLAY) ?: TooltipDisplay.DEFAULT
         for (flag in hideFlags) {
             tooltip = when (flag) {
                 ItemFlag.HIDE_ENCHANTS -> tooltip.withHidden(DataComponents.ENCHANTMENTS, true)
@@ -219,7 +219,7 @@ class EcoFastItemStack(
                 ItemFlag.HIDE_UNBREAKABLE -> tooltip.withHidden(DataComponents.UNBREAKABLE, true)
                 ItemFlag.HIDE_DESTROYS -> tooltip.withHidden(DataComponents.CAN_BREAK, true)
                 ItemFlag.HIDE_PLACED_ON -> tooltip.withHidden(DataComponents.CAN_PLACE_ON, true)
-                ItemFlag.HIDE_ADDITIONAL_TOOLTIP -> TooltipDisplay(true, tooltip.hiddenComponents)
+                ItemFlag.HIDE_ADDITIONAL_TOOLTIP -> TooltipDisplays.withHideTooltip(tooltip, true)
                 ItemFlag.HIDE_DYE -> tooltip.withHidden(DataComponents.DYED_COLOR, true)
                 ItemFlag.HIDE_ARMOR_TRIM -> tooltip.withHidden(DataComponents.TRIM, true)
                 ItemFlag.HIDE_STORED_ENCHANTS -> tooltip.withHidden(DataComponents.STORED_ENCHANTMENTS, true)
@@ -238,7 +238,7 @@ class EcoFastItemStack(
                 ItemFlag.HIDE_UNBREAKABLE -> tooltip.withHidden(DataComponents.UNBREAKABLE, false)
                 ItemFlag.HIDE_DESTROYS -> tooltip.withHidden(DataComponents.CAN_BREAK, false)
                 ItemFlag.HIDE_PLACED_ON -> tooltip.withHidden(DataComponents.CAN_PLACE_ON, false)
-                ItemFlag.HIDE_ADDITIONAL_TOOLTIP -> TooltipDisplay(false, tooltip.hiddenComponents)
+                ItemFlag.HIDE_ADDITIONAL_TOOLTIP -> TooltipDisplays.withHideTooltip(tooltip, false)
                 ItemFlag.HIDE_DYE -> tooltip.withHidden(DataComponents.DYED_COLOR, false)
                 ItemFlag.HIDE_ARMOR_TRIM -> tooltip.withHidden(DataComponents.TRIM, false)
                 ItemFlag.HIDE_STORED_ENCHANTS -> tooltip.withHidden(DataComponents.STORED_ENCHANTMENTS, false)

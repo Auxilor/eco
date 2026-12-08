@@ -79,7 +79,7 @@ class ItemComponents : ItemComponentsProxy {
     }
 
     private fun registryOps(): RegistryOps<Tag> =
-        RegistryOps.create(NbtOps.INSTANCE, MinecraftServer.getServer().registryAccess())
+        MinecraftServer.getServer().registryAccess().createSerializationContext(NbtOps.INSTANCE)
 
     /** The component type [key] names, or null if it isn't one, or can't be set on items. */
     @Suppress("UNCHECKED_CAST")
