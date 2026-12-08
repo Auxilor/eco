@@ -28,11 +28,7 @@ On its own, eco adds very little that your players will see. It provides the sys
 
 ### What server versions are supported?
 
-We currently support Paper/Spigot 1.21.8 and above. We do not currently support Folia.
-
-As of June 12th 2026, we have changed our versioning infrastructure to follow the week number of the year, e.g. 2026.1 would be the first week of the year 2026, all plugins align in versioning; making it easier for you to match up dependencies.
-In the rare occassion, if a bug reaches production, we might release a sub-version which will suffix the version with its iteration, e.g. 2026.33.1.
-Keep eco at least as new as the plugins that depend on it. New plugin releases often use systems added in a recent eco build, so updating plugins without updating eco is the most common cause of startup errors.
+We currently support Paper/Spigot/Folia 1.21.8 and above.
 
 We recommend that you use Paper for the best compatibility and stability. While eco works on Spigot and other server software, Paper's optimizations and additional features allow for a smoother experience. Get Paper [here](https://papermc.io/downloads).
 
@@ -40,18 +36,9 @@ We recommend that you use Paper for the best compatibility and stability. While 
 
 It's just like any other plugin on your server. Drop it into the /plugins/ folder and start/restart the server!
 
-[![modrinth](/img/modrinth.png)](https://modrinth.com/plugin/eco-plugin)
-[![polymart](/img/polymart.png)](https://polymart.org/product/773/eco)
-
 There is no setup step and no license key. eco itself is free and open source under the MIT license, and the source is on [GitHub](https://github.com/Auxilor/eco).
 
-Other projects such as EcoSkills or EcoEnchants are premium, these are under the GPL3 license 
-
-## Where should I buy the plugins?
-
-[![spigot](/img/spigot.png)](https://www.spigotmc.org/members/exanthiax.1580784/)
-[![polymart](/img/polymart.png)](https://polymart.org/user/14873/exanthiax)
-[![builtbybit](/img/builtbybit.png)](https://builtbybit.com/store/exanthiax.301/)
+Other projects such as EcoSkills or EcoEnchants are premium, these are under the GPL3 license
 
 You can save up to 30% on the Plugins by buying the Eco Pack bundle. Available on [Voxel Shop](https://polymart.org/bundle/615/eco-pack) and [BuiltByBit](https://builtbybit.com/resources/bundle/ecopack.3418/).
 
