@@ -28,6 +28,7 @@ dependencies {
     implementation(project(path = ":eco-core:core-nms:v26_1_2", configuration = "shadow"))
     implementation(project(path = ":eco-core:core-nms:v26_2", configuration = "shadow"))
     implementation(project(path = ":eco-core:core-nms:v26_3", configuration = "shadow"))
+    implementation(project(path = ":eco-core:core-nms:v26_4", configuration = "shadow"))
 }
 
 allprojects {

@@ -702,6 +702,41 @@
       "message": "Unused function `sendEveryTick`"
     },
     {
+      "code": "U002",
+      "path": "eco-core/core-nms/v26_4/src/main/kotlin/com/willfp/eco/internal/spigot/proxy/v26_4/DatapackCodec.kt",
+      "message": "Unused function `lookupForValueCopyViaBuilders`"
+    },
+    {
+      "code": "U002",
+      "path": "eco-core/core-nms/v26_4/src/main/kotlin/com/willfp/eco/internal/spigot/proxy/v26_4/DatapackCodec.kt",
+      "message": "Unused function `canSerialize`"
+    },
+    {
+      "code": "U002",
+      "path": "eco-core/core-nms/v26_4/src/main/kotlin/com/willfp/eco/internal/spigot/proxy/v26_4/common/item/TooltipDisplays.kt",
+      "message": "Unused function `withHideTooltip`"
+    },
+    {
+      "code": "U002",
+      "path": "eco-core/core-nms/v26_4/src/main/kotlin/com/willfp/eco/internal/spigot/proxy/v26_4/common/packet/trident/TridentPacketCodec.kt",
+      "message": "Unused function `flipped`"
+    },
+    {
+      "code": "U002",
+      "path": "eco-core/core-nms/v26_4/src/main/kotlin/com/willfp/eco/internal/spigot/proxy/v26_4/common/packet/trident/TridentPacketCodec.kt",
+      "message": "Unused function `flipped`"
+    },
+    {
+      "code": "U002",
+      "path": "eco-core/core-nms/v26_4/src/main/kotlin/com/willfp/eco/internal/spigot/proxy/v26_4/common/packet/trident/TridentPacketCodec.kt",
+      "message": "Unused function `removedIds`"
+    },
+    {
+      "code": "U002",
+      "path": "eco-core/core-nms/v26_4/src/main/kotlin/com/willfp/eco/internal/spigot/proxy/v26_4/common/packet/trident/TridentPacketCodec.kt",
+      "message": "Unused function `sendEveryTick`"
+    },
+    {
       "code": "U001",
       "path": "eco-core/core-plugin/src/main/kotlin/com/mongodb/internal/diagnostics/logging/Loggers.kt",
       "message": "Unused object `Loggers`"

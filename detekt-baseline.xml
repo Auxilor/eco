@@ -2263,6 +2263,7 @@
     <ID>PackageNaming:CommonsInitializer.kt:package com.willfp.eco.internal.spigot.proxy.v26_3</ID>
     <ID>PackageNaming:DatapackCodec.kt:package com.willfp.eco.internal.spigot.proxy.v1_21_8</ID>
     <ID>PackageNaming:DatapackCodec.kt:package com.willfp.eco.internal.spigot.proxy.v26_3</ID>
+    <ID>PackageNaming:DatapackCodec.kt:package com.willfp.eco.internal.spigot.proxy.v26_4</ID>
     <ID>PackageNaming:DefendVillageGoalFactory.kt:package com.willfp.eco.internal.spigot.proxy.v1_21_11.common.ai.target</ID>
     <ID>PackageNaming:DefendVillageGoalFactory.kt:package com.willfp.eco.internal.spigot.proxy.v26_1_2.common.ai.target</ID>
     <ID>PackageNaming:DisplayName.kt:package com.willfp.eco.internal.spigot.proxy.v1_21_8</ID>
@@ -2313,6 +2314,7 @@
     <ID>PackageNaming:PlayerHandler.kt:package com.willfp.eco.internal.spigot.proxy.v1_21_8</ID>
     <ID>PackageNaming:PlayerHandler.kt:package com.willfp.eco.internal.spigot.proxy.v26_1_2</ID>
     <ID>PackageNaming:PlayerHandler.kt:package com.willfp.eco.internal.spigot.proxy.v26_2</ID>
+    <ID>PackageNaming:RangedAttackGoalFactory.kt:package com.willfp.eco.internal.spigot.proxy.v26_4.common.ai.entity</ID>
     <ID>PackageNaming:RecipeManager.kt:package com.willfp.eco.internal.spigot.proxy.v1_21_8.common.recipes</ID>
     <ID>PackageNaming:RecipeManager.kt:package com.willfp.eco.internal.spigot.proxy.v26_1_2.common.recipes</ID>
     <ID>PackageNaming:RecipeManager.kt:package com.willfp.eco.internal.spigot.proxy.v26_2.common.recipes</ID>
@@ -2329,7 +2331,9 @@
     <ID>PackageNaming:TPS.kt:package com.willfp.eco.internal.spigot.proxy.v1_21_8</ID>
     <ID>PackageNaming:TPS.kt:package com.willfp.eco.internal.spigot.proxy.v26_1_2</ID>
     <ID>PackageNaming:ThrownTrident.kt:package com.willfp.eco.internal.spigot.proxy.v1_21_8</ID>
+    <ID>PackageNaming:TooltipDisplays.kt:package com.willfp.eco.internal.spigot.proxy.v26_4.common.item</ID>
     <ID>PackageNaming:TridentPacketCodec.kt:package com.willfp.eco.internal.spigot.proxy.v26_3.common.packet.trident</ID>
+    <ID>PackageNaming:TridentPacketCodec.kt:package com.willfp.eco.internal.spigot.proxy.v26_4.common.packet.trident</ID>
     <ID>PackageNaming:TryFindWaterGoalFactory.kt:package com.willfp.eco.internal.spigot.proxy.v26_3.common.ai.entity</ID>
     <ID>PackageNaming:V1_21_10HologramHandle.kt:package com.willfp.eco.internal.spigot.proxy.v1_21_10.hologram</ID>
     <ID>PackageNaming:V1_21_11HologramHandle.kt:package com.willfp.eco.internal.spigot.proxy.v1_21_11.hologram</ID>
