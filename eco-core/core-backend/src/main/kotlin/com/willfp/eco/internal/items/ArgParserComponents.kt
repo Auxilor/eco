@@ -62,7 +62,7 @@ object ArgParserPotteryPattern : ComponentArgParser("pottery_pattern", "minecraf
 
 private fun String.parseAnimation(): Map<String, Any>? {
     val parts = this.lowercase().split(":")
-    val duration = parts.getOrNull(1)?.let { it.toIntOrNull()?.takeIf { ticks -> ticks > 0 } ?: return null }
+    val duration = parts.getOrNull(1)?.let { it.toIntOrNull()?.takeIf { ticks -> ticks >= 0 } ?: return null }
 
     return mapOf("type" to parts[0]) + duration?.let { mapOf("duration" to it) }.orEmpty()
 }
