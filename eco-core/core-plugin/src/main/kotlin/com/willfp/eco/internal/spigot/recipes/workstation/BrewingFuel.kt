@@ -2,10 +2,14 @@ package com.willfp.eco.internal.spigot.recipes.workstation
 
 import com.willfp.eco.core.EcoPlugin
 import com.willfp.eco.core.items.Items
+import com.willfp.eco.core.items.TestableItem
 import com.willfp.eco.core.recipe.workstation.BrewingRecipe
+import org.bukkit.Location
 import org.bukkit.Material
 import org.bukkit.block.BrewingStand
+import org.bukkit.event.inventory.BrewingStandFuelEvent
 import org.bukkit.inventory.ItemStack
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 
@@ -17,6 +21,10 @@ private const val BREWING_FUEL = "minecraft:brewing_fuel"
  * Fuel for custom brewing recipes, which vanilla does not charge for.
  */
 class BrewingFuel(private val plugin: EcoPlugin) {
+    private class Refill(val item: ItemStack, val uses: Int)
+
+    private val refills = ConcurrentHashMap<Location, Refill>()
+
     /**
      * The fuel [recipe] uses per brew, or 0 if it needs none.
      */
@@ -36,8 +44,18 @@ class BrewingFuel(private val plugin: EcoPlugin) {
 
         return when {
             cost == 0 -> true
-            requiredFuel != null -> fuel != null && requiredFuel.matches(fuel) && fuel.amount >= cost
-            else -> stand.fuelLevel + (fuel?.let { usesOf(it) } ?: 0) >= cost
+            requiredFuel != null -> requiredFuelCount(stand, requiredFuel) >= cost
+            else -> itemsNeeded(stand.fuelLevel, cost, fuel) != null
+        }
+    }
+
+    /**
+     * Records a refill the stand took from its fuel slot by itself, so a required fuel it took
+     * can still pay for a custom brew.
+     */
+    fun recordRefill(event: BrewingStandFuelEvent) {
+        if (event.isConsuming) {
+            refills[event.block.location] = Refill(event.fuel.clone().apply { amount = 1 }, event.fuelPower)
         }
     }
 
@@ -60,18 +78,44 @@ class BrewingFuel(private val plugin: EcoPlugin) {
         val cost = costOf(recipe)
         val fuel = stand.inventory.fuel
 
-        if (recipe.requiredFuel != null) {
-            stand.inventory.fuel = fuel?.decreased(cost)
-        } else if (cost > 0) {
-            val refill = stand.fuelLevel < cost && fuel != null
+        val requiredFuel = recipe.requiredFuel
 
-            stand.fuelLevel = (stand.fuelLevel + (fuel?.takeIf { refill }?.let { usesOf(it) } ?: 0) - cost)
-                .coerceAtLeast(0)
+        if (requiredFuel != null) {
+            val fromRefill = if (hasRefilled(stand, requiredFuel) && cost > 0) 1 else 0
+
+            if (fromRefill > 0) {
+                refills.remove(stand.location)
+                stand.fuelLevel = 0
+                stand.update()
+            }
+
+            stand.inventory.fuel = fuel?.decreased(cost - fromRefill)
+        } else if (cost > 0) {
+            val items = itemsNeeded(stand.fuelLevel, cost, fuel) ?: 0
+
+            stand.fuelLevel = (stand.fuelLevel + items * (fuel?.let { usesOf(it) } ?: 0) - cost).coerceAtLeast(0)
             stand.update()
 
-            if (refill) {
-                stand.inventory.fuel = fuel.decreased(1)
+            if (items > 0) {
+                stand.inventory.fuel = fuel?.decreased(items)
             }
+        }
+    }
+
+    private fun requiredFuelCount(stand: BrewingStand, requiredFuel: TestableItem): Int =
+        (stand.inventory.fuel?.takeIf { requiredFuel.matches(it) }?.amount ?: 0) +
+            if (hasRefilled(stand, requiredFuel)) 1 else 0
+
+    private fun hasRefilled(stand: BrewingStand, requiredFuel: TestableItem): Boolean =
+        refills[stand.location]?.let { stand.fuelLevel == it.uses && requiredFuel.matches(it.item) } == true
+
+    private fun itemsNeeded(fuelLevel: Int, cost: Int, fuel: ItemStack?): Int? {
+        val uses = fuel?.let { usesOf(it) }?.takeIf { it > 0 }
+
+        return when {
+            fuelLevel >= cost -> 0
+            uses == null -> null
+            else -> Math.ceilDiv(cost - fuelLevel, uses).takeIf { it <= fuel.amount }
         }
     }
 

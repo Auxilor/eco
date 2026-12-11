@@ -13,6 +13,7 @@ import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
 import org.bukkit.event.EventPriority
 import org.bukkit.event.Listener
+import org.bukkit.event.inventory.BrewingStandFuelEvent
 import org.bukkit.event.inventory.InventoryClickEvent
 import org.bukkit.event.inventory.InventoryType
 import java.util.concurrent.ConcurrentHashMap
@@ -36,14 +37,7 @@ class BrewingPacketHandler(private val plugin: EcoPlugin) : PacketListener, List
         val location = event.inventory.location ?: return
         if (pendingBrews.containsKey(location)) return
         plugin.scheduler.at(location).run {
-            val brewer = (location.block.state as? BrewingStand)?.inventory ?: return@run
-            val ingredient = brewer.ingredient ?: return@run
-            val recipe = WorkstationRecipes.getAll(BrewingRecipe::class.java)
-                .firstOrNull {
-                    it.ingredient.matches(ingredient) &&
-                    (0..2).any { slot -> it.base.matches(brewer.getItem(slot)) }
-                } ?: return@run
-            scheduleBrew(location, recipe, player)
+            scheduleReadyBrew(location, player)
         }
     }
 
@@ -85,6 +79,10 @@ class BrewingPacketHandler(private val plugin: EcoPlugin) : PacketListener, List
                 topInventory.setItem(FUEL_SLOT, cursor.clone())
                 player.setItemOnCursor(null)
                 player.updateInventory()
+                val location = topInventory.location?.block?.location ?: return@run
+                if (!pendingBrews.containsKey(location)) {
+                    scheduleReadyBrew(location, player)
+                }
             }
         } else if (slotNum in 0..2) {
             val matches = WorkstationRecipes.getAll(BrewingRecipe::class.java)
@@ -108,6 +106,21 @@ class BrewingPacketHandler(private val plugin: EcoPlugin) : PacketListener, List
     fun cancelBrew(location: Location) {
         pendingBrews.remove(location)?.cancel()
         progressTasks.remove(location)?.cancel()
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    fun onFuel(event: BrewingStandFuelEvent) {
+        fuel.recordRefill(event)
+    }
+
+    private fun scheduleReadyBrew(location: Location, player: Player) {
+        val brewer = (location.block.state as? BrewingStand)?.inventory ?: return
+        WorkstationRecipes.getAll(BrewingRecipe::class.java)
+            .firstOrNull { recipe ->
+                brewer.ingredient?.let { recipe.ingredient.matches(it) } == true &&
+                    (0..2).any { slot -> recipe.base.matches(brewer.getItem(slot)) }
+            }
+            ?.let { scheduleBrew(location, it, player) }
     }
 
     private fun scheduleBrew(location: Location, recipe: BrewingRecipe, animPlayer: Player? = null) {
