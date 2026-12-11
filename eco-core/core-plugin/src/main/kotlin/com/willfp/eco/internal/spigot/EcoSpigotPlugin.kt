@@ -105,7 +105,10 @@ import com.willfp.eco.internal.entities.EntityArgParserTamed
 import com.willfp.eco.internal.entities.EntityArgParserSpawnReinforcements
 import com.willfp.eco.internal.entities.EntityArgParserSpeed
 import com.willfp.eco.internal.items.ArgParserAttribute
+import com.willfp.eco.internal.items.ArgParserBrewingFuel
 import com.willfp.eco.internal.items.ArgParserColor
+import com.willfp.eco.internal.items.ArgParserCompostable
+import com.willfp.eco.internal.items.ArgParserCookingFuel
 import com.willfp.eco.internal.items.ArgParserCustomModelData
 import com.willfp.eco.internal.items.ArgParserEnchantment
 import com.willfp.eco.internal.items.ArgParserEntity
@@ -332,6 +335,9 @@ abstract class EcoSpigotPlugin : EcoPlugin() {
         Items.registerArgParser(ArgParserUngrindable)
         Items.registerArgParser(ArgParserUnconsumable)
         Items.registerArgParser(ArgParserUseCooldown)
+        Items.registerArgParser(ArgParserBrewingFuel)
+        Items.registerArgParser(ArgParserCompostable)
+        Items.registerArgParser(ArgParserCookingFuel)
 
         Blocks.registerArgParser(BlockArgParserAgeable)
         Blocks.registerArgParser(BlockArgParserAnaloguePowerable)
