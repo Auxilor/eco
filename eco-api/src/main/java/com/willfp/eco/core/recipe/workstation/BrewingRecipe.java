@@ -22,6 +22,11 @@ public final class BrewingRecipe extends WorkstationRecipe {
     private static final int DEFAULT_BREW_TIME = 400;
 
     /**
+     * The fuel cost that defers to the server default.
+     */
+    public static final int DEFAULT_FUEL_COST = -1;
+
+    /**
      * The required base item, placed in one of the three bottle slots.
      */
     private final TestableItem base;
@@ -37,25 +42,27 @@ public final class BrewingRecipe extends WorkstationRecipe {
     private final int brewTime;
 
     /**
+     * The fuel used per brew, or {@link #DEFAULT_FUEL_COST}.
+     */
+    private final int fuelCost;
+
+    /**
+     * The only fuel this recipe accepts, or null.
+     */
+    @Nullable private final TestableItem requiredFuel;
+
+    /**
      * Create a new brewing recipe.
      *
-     * @param key        Unique recipe identifier.
-     * @param output     The item produced, or null.
-     * @param permission The permission required to use this recipe, or null.
-     * @param base       The required base item.
-     * @param ingredient The required ingredient item.
-     * @param brewTime   The brew duration in ticks.
+     * @param builder The builder.
      */
-    private BrewingRecipe(@NotNull final NamespacedKey key,
-                          @Nullable final ItemStack output,
-                          @Nullable final String permission,
-                          @NotNull final TestableItem base,
-                          @NotNull final TestableItem ingredient,
-                          final int brewTime) {
-        super(key, output, permission);
-        this.base = base;
-        this.ingredient = ingredient;
-        this.brewTime = brewTime;
+    private BrewingRecipe(@NotNull final Builder builder) {
+        super(builder.key, builder.output, builder.permission);
+        this.base = builder.base;
+        this.ingredient = builder.ingredient;
+        this.brewTime = builder.brewTime;
+        this.fuelCost = builder.fuelCost;
+        this.requiredFuel = builder.requiredFuel;
     }
 
     /**
@@ -85,6 +92,28 @@ public final class BrewingRecipe extends WorkstationRecipe {
      */
     public int getBrewTime() {
         return brewTime;
+    }
+
+    /**
+     * Get the fuel used per brew.
+     * <p>
+     * Without a required fuel, this is taken from the brewing stand's fuel level, as with
+     * vanilla brewing. With a required fuel, this many of that item are taken from the fuel slot.
+     *
+     * @return The fuel cost, or {@link #DEFAULT_FUEL_COST} to use the server default.
+     */
+    public int getFuelCost() {
+        return fuelCost;
+    }
+
+    /**
+     * Get the only fuel this recipe accepts.
+     *
+     * @return The required fuel, or null if the brewing stand's normal fuel is used.
+     */
+    @Nullable
+    public TestableItem getRequiredFuel() {
+        return requiredFuel;
     }
 
     @Override
@@ -144,6 +173,16 @@ public final class BrewingRecipe extends WorkstationRecipe {
         private int brewTime = DEFAULT_BREW_TIME;
 
         /**
+         * The fuel used per brew.
+         */
+        private int fuelCost = DEFAULT_FUEL_COST;
+
+        /**
+         * The only fuel accepted, or null.
+         */
+        @Nullable private TestableItem requiredFuel;
+
+        /**
          * Create a new builder.
          *
          * @param key        Unique recipe identifier.
@@ -174,6 +213,30 @@ public final class BrewingRecipe extends WorkstationRecipe {
         }
 
         /**
+         * Set the fuel used per brew.
+         *
+         * @param fuelCost The fuel cost. Defaults to {@link #DEFAULT_FUEL_COST}.
+         * @return This builder.
+         */
+        @NotNull
+        public Builder fuelCost(final int fuelCost) {
+            this.fuelCost = fuelCost;
+            return this;
+        }
+
+        /**
+         * Set the only fuel this recipe accepts.
+         *
+         * @param requiredFuel The required fuel.
+         * @return This builder.
+         */
+        @NotNull
+        public Builder requiredFuel(@NotNull final TestableItem requiredFuel) {
+            this.requiredFuel = requiredFuel;
+            return this;
+        }
+
+        /**
          * Set the permission required to use this recipe.
          *
          * @param permission The permission node.
@@ -192,7 +255,7 @@ public final class BrewingRecipe extends WorkstationRecipe {
          */
         @NotNull
         public BrewingRecipe build() {
-            return new BrewingRecipe(key, output, permission, base, ingredient, brewTime);
+            return new BrewingRecipe(this);
         }
     }
 }
