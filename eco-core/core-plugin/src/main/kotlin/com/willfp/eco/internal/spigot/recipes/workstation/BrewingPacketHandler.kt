@@ -22,6 +22,8 @@ class BrewingPacketHandler(private val plugin: EcoPlugin) : PacketListener, List
     private val pendingBrews = ConcurrentHashMap<Location, EcoTask>()
     private val progressTasks = ConcurrentHashMap<Location, EcoTask>()
 
+    private val fuel = BrewingFuel(plugin)
+
     init {
         WorkstationRecipes.registerBrewCancelHook { cancelBrew(it) }
     }
@@ -29,7 +31,7 @@ class BrewingPacketHandler(private val plugin: EcoPlugin) : PacketListener, List
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     fun onShiftClickIngredient(event: InventoryClickEvent) {
         if (event.inventory.type != InventoryType.BREWING) return
-        if (!event.isShiftClick) return
+        if (!event.isShiftClick && event.rawSlot != FUEL_SLOT) return
         val player = event.whoClicked as? Player ?: return
         val location = event.inventory.location ?: return
         if (pendingBrews.containsKey(location)) return
@@ -70,6 +72,20 @@ class BrewingPacketHandler(private val plugin: EcoPlugin) : PacketListener, List
                 val location = topInventory.location?.block?.location ?: return@run
                 scheduleBrew(location, recipe, player)
             }
+        } else if (slotNum == FUEL_SLOT) {
+            val isRequiredFuel = WorkstationRecipes.getAll(BrewingRecipe::class.java)
+                .any { it.requiredFuel?.matches(cursor) == true }
+            if (!isRequiredFuel) return
+            event.isCancelled = true
+            plugin.scheduler.on(player).run {
+                val topInventory = player.openInventory.topInventory
+                if (topInventory.type != InventoryType.BREWING) return@run
+                val current = topInventory.getItem(FUEL_SLOT)
+                if (current != null && !current.type.isAir) return@run
+                topInventory.setItem(FUEL_SLOT, cursor.clone())
+                player.setItemOnCursor(null)
+                player.updateInventory()
+            }
         } else if (slotNum in 0..2) {
             val matches = WorkstationRecipes.getAll(BrewingRecipe::class.java)
                 .any { it.base.matches(cursor) }
@@ -97,26 +113,11 @@ class BrewingPacketHandler(private val plugin: EcoPlugin) : PacketListener, List
     private fun scheduleBrew(location: Location, recipe: BrewingRecipe, animPlayer: Player? = null) {
         cancelBrew(location)
 
-        val brewTime = recipe.brewTime
-        val player = animPlayer
-        val nmsPacket = plugin.getProxy(WorkstationPacketProxy::class.java)
-        val containerId = if (player != null) nmsPacket.getOpenContainerId(player) else -1
-
-        if (containerId >= 0 && player != null) {
-            val totalSteps = (brewTime / 10).coerceAtLeast(1)
-            var step = 0
-            var progressTask: EcoTask? = null
-            progressTask = plugin.scheduler.at(location).runTimer(0L, 10L) {
-                step++
-                if (step > totalSteps || player.openInventory.topInventory.type != InventoryType.BREWING) {
-                    progressTask?.cancel()
-                    progressTasks.remove(location)
-                    return@runTimer
-                }
-                val normalized = (400 * (totalSteps - step) / totalSteps).coerceAtLeast(0)
-                nmsPacket.sendContainerDataPacket(player, containerId, normalized)
-            }
-            progressTasks[location] = progressTask!!
+        val stand = location.block.state as? BrewingStand ?: return
+        if (!fuel.canBrew(stand, recipe)) return
+        val brewTime = fuel.brewTime(stand, recipe)
+        if (animPlayer != null) {
+            startProgress(location, animPlayer, brewTime)
         }
 
         pendingBrews[location] = plugin.scheduler.at(location).runLater(brewTime.toLong()) {
@@ -130,6 +131,8 @@ class BrewingPacketHandler(private val plugin: EcoPlugin) : PacketListener, List
 
             val matchedSlots = (0..2).filter { recipe.base.matches(brewer.getItem(it)) }
             if (matchedSlots.isEmpty()) return@runLater
+            if (!fuel.canBrew(state, recipe)) return@runLater
+            fuel.consume(state, recipe)
 
             val remainingIngredient = ingredient.clone()
             if (remainingIngredient.amount <= 1) brewer.ingredient = null
@@ -141,4 +144,31 @@ class BrewingPacketHandler(private val plugin: EcoPlugin) : PacketListener, List
         }
     }
 
+    private fun startProgress(location: Location, player: Player, brewTime: Int) {
+        val nmsPacket = plugin.getProxy(WorkstationPacketProxy::class.java)
+        val containerId = nmsPacket.getOpenContainerId(player)
+
+        if (containerId < 0) {
+            return
+        }
+
+        val totalSteps = (brewTime / 10).coerceAtLeast(1)
+        var step = 0
+        var progressTask: EcoTask? = null
+        progressTask = plugin.scheduler.at(location).runTimer(0L, 10L) {
+            step++
+            if (step > totalSteps || player.openInventory.topInventory.type != InventoryType.BREWING) {
+                progressTask?.cancel()
+                progressTasks.remove(location)
+                return@runTimer
+            }
+            val normalized = (400 * (totalSteps - step) / totalSteps).coerceAtLeast(0)
+            nmsPacket.sendContainerDataPacket(player, containerId, normalized)
+        }
+        progressTasks[location] = progressTask!!
+    }
+
+    private companion object {
+        const val FUEL_SLOT = 4
+    }
 }
