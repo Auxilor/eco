@@ -24,6 +24,21 @@ public interface LookupArgParser {
                                                   @NotNull ItemMeta meta);
 
     /**
+     * Parse arguments that change the item itself rather than its meta, such as data
+     * components with no ItemMeta API. This runs after the meta from
+     * {@link #parseArguments(String[], ItemMeta)} has been applied to the item.
+     *
+     * @param args The arguments.
+     * @param item The item to modify.
+     * @return The predicate test to apply to the modified item, or null if none of the
+     *         arguments applied to this parser.
+     */
+    default @Nullable Predicate<ItemStack> modifyItem(@NotNull final String[] args,
+                                                      @NotNull final ItemStack item) {
+        return null;
+    }
+
+    /**
      * Serialize the item back to a string.
      *
      * @param meta The ItemMeta.

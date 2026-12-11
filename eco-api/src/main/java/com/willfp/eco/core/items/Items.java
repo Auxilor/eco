@@ -445,6 +445,14 @@ public final class Items {
         }
 
         example.setItemMeta(meta);
+
+        for (LookupArgParser argParser : ARG_PARSERS) {
+            Predicate<ItemStack> predicate = argParser.modifyItem(modifierArgs, example);
+            if (predicate != null) {
+                predicates.add(predicate);
+            }
+        }
+
         if (!predicates.isEmpty()) {
             item = new ModifiedTestableItem(
                     item,
