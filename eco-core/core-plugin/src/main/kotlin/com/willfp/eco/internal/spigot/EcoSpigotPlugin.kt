@@ -244,6 +244,7 @@ import com.willfp.eco.internal.spigot.recipes.stackhandlers.ShapedCraftingRecipe
 import com.willfp.eco.internal.spigot.recipes.stackhandlers.ShapelessCraftingRecipeStackHandler
 import com.willfp.eco.internal.spigot.recipes.workstation.BrewingPacketHandler
 import com.willfp.eco.internal.spigot.recipes.workstation.GrindstonePacketHandler
+import com.willfp.eco.internal.spigot.recipes.workstation.SmeltingFuelListener
 import com.willfp.eco.internal.spigot.recipes.workstation.WorkstationRecipeListener
 import com.willfp.eco.util.ClassUtils
 import com.willfp.eco.util.PlayerUtils
@@ -737,6 +738,7 @@ abstract class EcoSpigotPlugin : EcoPlugin() {
             CraftingRecipeListener(this),
             StackedRecipeListener(this),
             WorkstationRecipeListener(this),
+            SmeltingFuelListener(),
             brewingPacketHandler,
             GUIListener(this),
             GUIQuitListener,
