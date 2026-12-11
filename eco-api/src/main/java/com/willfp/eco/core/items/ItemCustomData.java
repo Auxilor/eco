@@ -1,5 +1,6 @@
 package com.willfp.eco.core.items;
 
+import com.willfp.eco.core.items.args.LookupArgParser;
 import java.util.Map;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -57,21 +58,30 @@ final class ItemCustomData {
     }
 
     /**
-     * Get if a lookup string keeps the custom data of an ItemStack.
+     * Get if a lookup string keeps the custom data of an ItemStack, and what the lookup
+     * argument parsers set on it.
      *
      * @param lookup    The lookup string.
      * @param itemStack The ItemStack.
-     * @return If every key of the custom data is on the item from the lookup string.
+     * @param parsers   The lookup argument parsers.
+     * @return If every key of the custom data is on the item from the lookup string, and
+     *         no parser lost anything.
      */
     static boolean isKeptBy(@NotNull final String lookup,
-                            @NotNull final ItemStack itemStack) {
-        Object expected = Items.getComponent(itemStack, CUSTOM_DATA_COMPONENT);
-        if (expected == null) {
-            return true;
+                            @NotNull final ItemStack itemStack,
+                            @NotNull final Iterable<LookupArgParser> parsers) {
+        ItemStack resolved = Items.lookup(lookup).getItem();
+
+        for (LookupArgParser parser : parsers) {
+            if (!parser.isKeptBy(itemStack, resolved)) {
+                return false;
+            }
         }
 
-        ItemStack resolved = Items.lookup(lookup).getItem();
-        return !resolved.getType().isAir()
+        Object expected = Items.getComponent(itemStack, CUSTOM_DATA_COMPONENT);
+
+        return expected == null
+                || !resolved.getType().isAir()
                 && containsKeys(Items.getComponent(resolved, CUSTOM_DATA_COMPONENT), expected);
     }
 

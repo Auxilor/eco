@@ -4,6 +4,7 @@ import com.willfp.eco.core.Eco
 import com.willfp.eco.core.fast.FastItemStack
 import com.willfp.eco.core.items.Items
 import com.willfp.eco.core.items.TestableItem
+import com.willfp.eco.core.items.args.LookupArgParser
 import com.willfp.eco.core.items.provider.ItemProvider
 import io.mockk.every
 import io.mockk.mockk
@@ -12,9 +13,11 @@ import io.mockk.mockkStatic
 import io.mockk.unmockkObject
 import io.mockk.unmockkStatic
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.function.Predicate
 import org.bukkit.Material
 import org.bukkit.NamespacedKey
 import org.bukkit.inventory.ItemStack
+import org.bukkit.inventory.meta.ItemMeta
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeAll
@@ -103,6 +106,21 @@ class ItemsExactLookupTests {
         provided("exactlost", "item" to testable(result = resolved, matching = stack))
 
         assertEquals("""{id:"stone",custom_data:{a:"b c"}}""", Items.toExactLookupString(stack))
+    }
+
+    @Test
+    fun `lost component falls back`() {
+        val stack = stack()
+        every { eco.toSNBT(stack) } returns "{component}"
+        Items.registerArgParser(object : LookupArgParser {
+            override fun parseArguments(args: Array<out String>, meta: ItemMeta): Predicate<ItemStack>? = null
+
+            override fun isKeptBy(original: ItemStack, resolved: ItemStack): Boolean = original !== stack
+        })
+
+        provided("exactcomponent", "item" to testable(stack))
+
+        assertEquals("{component}", Items.toExactLookupString(stack))
     }
 
     @Test

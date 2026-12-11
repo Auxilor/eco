@@ -39,4 +39,7 @@ abstract class ComponentArgParser(
 
         return Predicate { Items.getComponent(it, component) == expected }
     }
+
+    override fun isKeptBy(original: ItemStack, resolved: ItemStack): Boolean =
+        Items.getComponent(original, component) == Items.getComponent(resolved, component)
 }

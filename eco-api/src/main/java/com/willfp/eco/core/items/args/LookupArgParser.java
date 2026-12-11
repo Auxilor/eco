@@ -47,4 +47,18 @@ public interface LookupArgParser {
     default @Nullable String serializeBack(@NotNull final ItemMeta meta) {
         return null;
     }
+
+    /**
+     * Get if an item from a lookup string keeps what this parser sets on an ItemStack.
+     * Used when exporting an exact lookup string, which falls back to SNBT when this
+     * returns false.
+     *
+     * @param original The ItemStack being exported.
+     * @param resolved The item from its lookup string.
+     * @return If nothing this parser handles was lost.
+     */
+    default boolean isKeptBy(@NotNull final ItemStack original,
+                             @NotNull final ItemStack resolved) {
+        return true;
+    }
 }

@@ -212,7 +212,8 @@ public final class Items {
         String key = registeredKey != null ? registeredKey.toString() : findProviderKey(itemStack);
         String lookup = key != null ? withAmount(key, itemStack) : toLookupString(itemStack);
 
-        return ItemCustomData.isKeptBy(lookup, itemStack) ? lookup : ItemCustomData.toCompactSNBT(itemStack);
+        return ItemCustomData.isKeptBy(lookup, itemStack, ARG_PARSERS)
+                ? lookup : ItemCustomData.toCompactSNBT(itemStack);
     }
 
     /**
