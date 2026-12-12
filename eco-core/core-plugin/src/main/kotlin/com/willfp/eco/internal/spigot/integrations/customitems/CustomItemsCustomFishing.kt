@@ -38,7 +38,7 @@ class CustomItemsCustomFishing(
             val id = itemManager.itemIDs.firstOrNull { it.equals(key, ignoreCase = true) } ?: return null
             return buildSingle(id)?.let { item ->
                 CustomItem(
-                    namespacedKeyOf("customfishing", key.lowercase()),
+                    namespacedKeyOf("customfishing", key.lowercase().replace(oldValue = ":", newValue = "__")),
                     { id.equals(itemManager.getCustomFishingItemID(it), ignoreCase = true) },
                     item
                 )
