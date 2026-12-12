@@ -103,6 +103,7 @@ dependencies {
     }
     compileOnly("net.momirealms:craft-engine-core:26.6.2")
     compileOnly("net.momirealms:craft-engine-bukkit:26.6.2")
+    compileOnly("net.momirealms:custom-fishing:2.3.20")
     compileOnly("com.arcaniax:HeadDatabase-API:1.3.2")
     compileOnly("net.essentialsx:EssentialsX:2.21.2") {
         exclude(group = "*", module = "*")

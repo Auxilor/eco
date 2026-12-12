@@ -64,11 +64,11 @@ Items from these plugins can be used anywhere eco accepts an [Item Lookup](https
 
 | Plugin | Plugin |
 | --- | --- |
-| CraftEngine | ItemBridge |
-| CustomCrafting | ItemsAdder |
+| CraftEngine | HeadDatabase |
+| CustomCrafting | ItemBridge |
+| CustomFishing | ItemsAdder |
 | Denizen | Nexo |
 | ExecutableItems | Oraxen |
-| HeadDatabase | |
 
 ### Custom Blocks
 
