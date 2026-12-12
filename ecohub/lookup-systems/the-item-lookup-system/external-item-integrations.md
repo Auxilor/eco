@@ -13,6 +13,7 @@ To use external items within The Item Lookup System, you need to use the relevan
 |-----------------|----------------------------------------------------------------------------------------------------------------------------|
 | CraftEngine     | `craftengine:<namespace>__<key>` CraftEngine items are namespaced. **There is a double underscore! `__`**                  |
 | CustomCrafting  | `customcrafting:<id>`                                                                                                      |
+| CustomFishing   | `customfishing:<id>` Items with `tag: false` can be given, but are not recognised in recipes or conditions.                |
 | Denizen         | `denizen:<id>`                                                                                                             |
 | ExecutableItems | `executableitems:<id>`                                                                                                     |
 | HeadDatabase    | `headdb:<id>`                                                                                                              |
