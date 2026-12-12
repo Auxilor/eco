@@ -36,6 +36,18 @@ import org.bukkit.inventory.meta.Damageable
 import org.bukkit.persistence.PersistentDataType
 import java.util.UUID
 
+private val SmeltingType?.isCampfire: Boolean
+    get() = this == SmeltingType.CAMPFIRE
+
+private fun smeltingRecipeFor(event: BlockCookEvent): SmeltingRecipe? {
+    val smeltingType = if (event is FurnaceSmeltEvent) smeltingTypes[event.block.type] else SmeltingType.CAMPFIRE
+    val recipes = WorkstationRecipes.getAll(SmeltingRecipe::class.java)
+        .filter { it.input.matches(event.source) && it.smeltingType.isCampfire == smeltingType.isCampfire }
+
+    return recipes.firstOrNull { it.smeltingType == smeltingType }
+        ?: recipes.firstOrNull { it.requiredFuel == null }
+}
+
 class WorkstationRecipeListener(private val plugin: EcoPlugin) : Listener {
 
     // Furnace / smoker / blast furnace / campfire cooking
@@ -46,10 +58,7 @@ class WorkstationRecipeListener(private val plugin: EcoPlugin) : Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     fun onCook(event: BlockCookEvent) {
-        val isCampfire = event !is FurnaceSmeltEvent
-        val recipe = WorkstationRecipes.getAll(SmeltingRecipe::class.java)
-            .firstOrNull { (it.smeltingType == SmeltingType.CAMPFIRE) == isCampfire && it.input.matches(event.source) }
-            ?: return
+        val recipe = smeltingRecipeFor(event) ?: return
         event.result = recipe.output?.clone() ?: return
     }
 

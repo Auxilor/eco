@@ -14,7 +14,7 @@ import org.bukkit.event.inventory.FurnaceSmeltEvent
 import org.bukkit.inventory.ItemStack
 import java.util.concurrent.ConcurrentHashMap
 
-private val smeltingTypes = mapOf(
+internal val smeltingTypes = mapOf(
     Material.FURNACE to SmeltingType.FURNACE,
     Material.BLAST_FURNACE to SmeltingType.BLAST_FURNACE,
     Material.SMOKER to SmeltingType.SMOKER
