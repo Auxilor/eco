@@ -124,6 +124,21 @@ class ItemsExactLookupTests {
     }
 
     @Test
+    fun `failed lookup falls back`() {
+        val stack = stack()
+        every { eco.toSNBT(stack) } returns "{failed}"
+        provided("exactfailed", "item" to testable(stack))
+        mockkStatic(Items::class)
+        every { Items.lookup("exactfailed:item") } throws ArrayIndexOutOfBoundsException()
+
+        try {
+            assertEquals("{failed}", Items.toExactLookupString(stack))
+        } finally {
+            unmockkStatic(Items::class)
+        }
+    }
+
+    @Test
     fun `provider ties use lowest key`() {
         val stack = stack()
 
