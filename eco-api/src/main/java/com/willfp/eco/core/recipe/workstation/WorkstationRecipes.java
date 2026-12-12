@@ -5,7 +5,9 @@ import com.google.common.collect.HashBiMap;
 import com.google.common.collect.Maps;
 import com.willfp.eco.core.recipe.Recipes;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -132,6 +134,46 @@ public final class WorkstationRecipes {
                 .filter(type::isInstance)
                 .map(r -> (T) r)
                 .collect(Collectors.toList());
+    }
+
+    /**
+     * Get the smelting recipe a workstation uses for an input.
+     * <p>
+     * A recipe for the workstation's own type comes first. Furnaces, blast furnaces and
+     * smokers otherwise use a recipe of another non-campfire type, if it has no required
+     * fuel.
+     *
+     * @param input       The item being smelted.
+     * @param workstation The workstation block type.
+     * @return The recipe, or null if none matches.
+     */
+    @Nullable
+    public static SmeltingRecipe getSmeltingRecipe(@Nullable final ItemStack input,
+                                                   @NotNull final Material workstation) {
+        SmeltingType type = SmeltingType.fromBlock(workstation);
+        if (type == null) {
+            return null;
+        }
+
+        SmeltingRecipe fallback = null;
+
+        for (SmeltingRecipe recipe : getAll(SmeltingRecipe.class)) {
+            if (!recipe.getInput().matches(input)) {
+                continue;
+            }
+
+            if (recipe.getSmeltingType() == type) {
+                return recipe;
+            }
+
+            if (fallback == null && type != SmeltingType.CAMPFIRE
+                    && recipe.getSmeltingType() != SmeltingType.CAMPFIRE
+                    && recipe.getRequiredFuel() == null) {
+                fallback = recipe;
+            }
+        }
+
+        return fallback;
     }
 
     /**

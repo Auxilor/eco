@@ -76,31 +76,23 @@ public final class SmeltingRecipe extends WorkstationRecipe {
     private final float experience;
 
     /**
+     * The only fuel this recipe can be smelted with, or null.
+     */
+    @Nullable private final TestableItem requiredFuel;
+
+    /**
      * Create a new smelting recipe.
      *
-     * @param key          Unique recipe identifier.
-     * @param output       The item produced, or null.
-     * @param permission   The permission required to use this recipe, or null.
-     * @param input        The input item predicate.
-     * @param inputDisplay The display item registered with Bukkit, or null.
-     * @param smeltingType The workstation type.
-     * @param cookTime     The cook time in ticks, or {@code -1} for the type default.
-     * @param experience   The experience awarded on completion.
+     * @param builder The builder.
      */
-    private SmeltingRecipe(@NotNull final NamespacedKey key,
-                           @Nullable final ItemStack output,
-                           @Nullable final String permission,
-                           @NotNull final TestableItem input,
-                           @Nullable final ItemStack inputDisplay,
-                           @NotNull final SmeltingType smeltingType,
-                           final int cookTime,
-                           final float experience) {
-        super(key, output, permission);
-        this.input = input;
-        this.inputDisplay = inputDisplay;
-        this.smeltingType = smeltingType;
-        this.cookTime = cookTime;
-        this.experience = experience;
+    private SmeltingRecipe(@NotNull final Builder builder) {
+        super(builder.key, builder.output, builder.permission);
+        this.input = builder.input;
+        this.inputDisplay = builder.inputDisplay;
+        this.smeltingType = builder.smeltingType;
+        this.cookTime = builder.cookTime;
+        this.experience = builder.experience;
+        this.requiredFuel = builder.requiredFuel;
     }
 
     /**
@@ -155,6 +147,16 @@ public final class SmeltingRecipe extends WorkstationRecipe {
      */
     public float getExperience() {
         return experience;
+    }
+
+    /**
+     * Get the only fuel this recipe can be smelted with. Campfires use no fuel and ignore this.
+     *
+     * @return The required fuel, or null if any fuel works.
+     */
+    @Nullable
+    public TestableItem getRequiredFuel() {
+        return requiredFuel;
     }
 
     /**
@@ -261,6 +263,11 @@ public final class SmeltingRecipe extends WorkstationRecipe {
         private float experience = 0f;
 
         /**
+         * The only fuel accepted, or null.
+         */
+        @Nullable private TestableItem requiredFuel;
+
+        /**
          * Create a new builder.
          *
          * @param key          Unique recipe identifier.
@@ -319,6 +326,18 @@ public final class SmeltingRecipe extends WorkstationRecipe {
         }
 
         /**
+         * Set the only fuel this recipe can be smelted with.
+         *
+         * @param requiredFuel The required fuel.
+         * @return This builder.
+         */
+        @NotNull
+        public Builder requiredFuel(@NotNull final TestableItem requiredFuel) {
+            this.requiredFuel = requiredFuel;
+            return this;
+        }
+
+        /**
          * Set the permission required to use this recipe.
          *
          * @param permission The permission node.
@@ -337,7 +356,7 @@ public final class SmeltingRecipe extends WorkstationRecipe {
          */
         @NotNull
         public SmeltingRecipe build() {
-            return new SmeltingRecipe(key, output, permission, input, inputDisplay, smeltingType, cookTime, experience);
+            return new SmeltingRecipe(this);
         }
     }
 }

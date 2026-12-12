@@ -212,7 +212,8 @@ public final class Items {
         String key = registeredKey != null ? registeredKey.toString() : findProviderKey(itemStack);
         String lookup = key != null ? withAmount(key, itemStack) : toLookupString(itemStack);
 
-        return ItemCustomData.isKeptBy(lookup, itemStack) ? lookup : ItemCustomData.toCompactSNBT(itemStack);
+        return ItemCustomData.isKeptBy(lookup, itemStack, ARG_PARSERS)
+                ? lookup : ItemCustomData.toCompactSNBT(itemStack);
     }
 
     /**
@@ -445,6 +446,14 @@ public final class Items {
         }
 
         example.setItemMeta(meta);
+
+        for (LookupArgParser argParser : ARG_PARSERS) {
+            Predicate<ItemStack> predicate = argParser.modifyItem(modifierArgs, example);
+            if (predicate != null) {
+                predicates.add(predicate);
+            }
+        }
+
         if (!predicates.isEmpty()) {
             item = new ModifiedTestableItem(
                     item,

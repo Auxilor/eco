@@ -104,8 +104,12 @@ import com.willfp.eco.internal.entities.EntityArgParserSize
 import com.willfp.eco.internal.entities.EntityArgParserTamed
 import com.willfp.eco.internal.entities.EntityArgParserSpawnReinforcements
 import com.willfp.eco.internal.entities.EntityArgParserSpeed
+import com.willfp.eco.internal.items.ArgParserAttackAnimation
 import com.willfp.eco.internal.items.ArgParserAttribute
+import com.willfp.eco.internal.items.ArgParserBrewingFuel
 import com.willfp.eco.internal.items.ArgParserColor
+import com.willfp.eco.internal.items.ArgParserCompostable
+import com.willfp.eco.internal.items.ArgParserCookingFuel
 import com.willfp.eco.internal.items.ArgParserCustomModelData
 import com.willfp.eco.internal.items.ArgParserEnchantment
 import com.willfp.eco.internal.items.ArgParserEntity
@@ -116,12 +120,15 @@ import com.willfp.eco.internal.items.ArgParserFlag
 import com.willfp.eco.internal.items.ArgParserGlider
 import com.willfp.eco.internal.items.ArgParserGlint
 import com.willfp.eco.internal.items.ArgParserHead
+import com.willfp.eco.internal.items.ArgParserInteractAnimation
 import com.willfp.eco.internal.items.ArgParserItemModel
 import com.willfp.eco.internal.items.ArgParserItemName
 import com.willfp.eco.internal.items.ArgParserMaxDamage
 import com.willfp.eco.internal.items.ArgParserMaxStackSize
+import com.willfp.eco.internal.items.ArgParserMobVisibility
 import com.willfp.eco.internal.items.ArgParserName
 import com.willfp.eco.internal.items.ArgParserPotionBuilder
+import com.willfp.eco.internal.items.ArgParserPotteryPattern
 import com.willfp.eco.internal.items.ArgParserTexture
 import com.willfp.eco.internal.items.ArgParserTooltipStyle
 import com.willfp.eco.internal.items.ArgParserTrim
@@ -130,6 +137,8 @@ import com.willfp.eco.internal.items.ArgParserUnconsumable
 import com.willfp.eco.internal.items.ArgParserUnenchantable
 import com.willfp.eco.internal.items.ArgParserUngrindable
 import com.willfp.eco.internal.items.ArgParserUseCooldown
+import com.willfp.eco.internal.items.ArgParserVillagerFood
+import com.willfp.eco.internal.items.ArgParserWaxed
 import com.willfp.eco.internal.items.tags.VanillaItemTags
 import com.willfp.eco.internal.lookup.SegmentParserGroup
 import com.willfp.eco.internal.lookup.SegmentParserUseIfPresent
@@ -235,6 +244,7 @@ import com.willfp.eco.internal.spigot.recipes.stackhandlers.ShapedCraftingRecipe
 import com.willfp.eco.internal.spigot.recipes.stackhandlers.ShapelessCraftingRecipeStackHandler
 import com.willfp.eco.internal.spigot.recipes.workstation.BrewingPacketHandler
 import com.willfp.eco.internal.spigot.recipes.workstation.GrindstonePacketHandler
+import com.willfp.eco.internal.spigot.recipes.workstation.SmeltingFuelListener
 import com.willfp.eco.internal.spigot.recipes.workstation.WorkstationRecipeListener
 import com.willfp.eco.util.ClassUtils
 import com.willfp.eco.util.PlayerUtils
@@ -332,6 +342,15 @@ abstract class EcoSpigotPlugin : EcoPlugin() {
         Items.registerArgParser(ArgParserUngrindable)
         Items.registerArgParser(ArgParserUnconsumable)
         Items.registerArgParser(ArgParserUseCooldown)
+        Items.registerArgParser(ArgParserAttackAnimation)
+        Items.registerArgParser(ArgParserBrewingFuel)
+        Items.registerArgParser(ArgParserCompostable)
+        Items.registerArgParser(ArgParserCookingFuel)
+        Items.registerArgParser(ArgParserInteractAnimation)
+        Items.registerArgParser(ArgParserMobVisibility)
+        Items.registerArgParser(ArgParserPotteryPattern)
+        Items.registerArgParser(ArgParserVillagerFood)
+        Items.registerArgParser(ArgParserWaxed)
 
         Blocks.registerArgParser(BlockArgParserAgeable)
         Blocks.registerArgParser(BlockArgParserAnaloguePowerable)
@@ -719,6 +738,7 @@ abstract class EcoSpigotPlugin : EcoPlugin() {
             CraftingRecipeListener(this),
             StackedRecipeListener(this),
             WorkstationRecipeListener(this),
+            SmeltingFuelListener(),
             brewingPacketHandler,
             GUIListener(this),
             GUIQuitListener,

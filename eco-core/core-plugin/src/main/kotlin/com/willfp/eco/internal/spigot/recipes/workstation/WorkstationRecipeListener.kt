@@ -5,8 +5,6 @@ import com.willfp.eco.core.Prerequisite
 import com.willfp.eco.core.recipe.workstation.AnvilRecipe
 import com.willfp.eco.core.recipe.workstation.BrewingRecipe
 import com.willfp.eco.core.recipe.workstation.GrindstoneRecipe
-import com.willfp.eco.core.recipe.workstation.SmeltingRecipe
-import com.willfp.eco.core.recipe.workstation.SmeltingType
 import com.willfp.eco.core.recipe.workstation.SmithingRecipe
 import com.willfp.eco.core.recipe.workstation.VillagerRecipe
 import com.willfp.eco.core.recipe.workstation.WorkstationRecipe
@@ -21,7 +19,6 @@ import org.bukkit.event.EventPriority
 import org.bukkit.event.Listener
 import org.bukkit.event.block.BlockCookEvent
 import org.bukkit.event.inventory.BrewEvent
-import org.bukkit.event.inventory.FurnaceSmeltEvent
 import org.bukkit.event.inventory.InventoryClickEvent
 import org.bukkit.event.inventory.InventoryOpenEvent
 import org.bukkit.event.inventory.InventoryType
@@ -46,10 +43,7 @@ class WorkstationRecipeListener(private val plugin: EcoPlugin) : Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     fun onCook(event: BlockCookEvent) {
-        val isCampfire = event !is FurnaceSmeltEvent
-        val recipe = WorkstationRecipes.getAll(SmeltingRecipe::class.java)
-            .firstOrNull { (it.smeltingType == SmeltingType.CAMPFIRE) == isCampfire && it.input.matches(event.source) }
-            ?: return
+        val recipe = WorkstationRecipes.getSmeltingRecipe(event.source, event.block.type) ?: return
         event.result = recipe.output?.clone() ?: return
     }
 

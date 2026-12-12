@@ -119,6 +119,17 @@ Items can  have modifiers applied to them. For example, lets say you're configur
 - **Tooltip Style:** You can set the tooltip style with `tooltip_style:<namespace>:<id>`, e.g. `tooltip_style:nexo:epic_tooltip`.
 - **Use Cooldown:** You can give an item a cooldown after it is used with `use_cooldown:<seconds>:[namespace:id]`, e.g. `use_cooldown:5` or `use_cooldown:2.5:myserver:dash`. The cooldown group is optional; items in the same group share one cooldown. Without a group, the cooldown applies to that item type only
 - **Item Name:** You can set the item name (different to display name) with `item_name:<name>`
+- **Cooking Fuel (26.3+):** You can make any item furnace, smoker and blast furnace fuel with `cooking_fuel:<burn ticks>:[speed]`, e.g. `cooking_fuel:3200` or `cooking_fuel:800:2`. The speed multiplier is optional and defaults to 1
+- **Brewing Fuel (26.3+):** You can make any item brewing stand fuel with `brewing_fuel:<uses>:[speed]`, e.g. `magma_cream brewing_fuel:8:1.5`. Blaze powder gives 20 uses
+- **Compostable (26.3+):** You can make any item compostable with `compostable:<layers>`, e.g. `rotten_flesh compostable:1`
+- **Villager Food (26.3+):** You can let villagers pick up and eat an item with `villager_food:<nutrition>`, e.g. `golden_carrot villager_food:12`
+- **Mob Visibility (26.3+):** You can change how far mobs notice the wearer of an equippable item with `mob_visibility:<entity or #tag>:<visibility>`, where visibility is from 0 to 10, e.g. `leather_helmet mob_visibility:#skeletons:0.5`
+- **Attack Animation (26.3+):** You can set the swing animation with `attack_animation:<whack|stab|none>:[ticks]`, e.g. `attack_animation:stab:8`
+- **Interact Animation (26.3+):** You can set the animation used when interacting with `interact_animation:<whack|stab|none>:[ticks]`
+- **Waxed (26.3+):** You can wax a sign or other waxable block item with `waxed`
+- **Pottery Pattern (26.3+):** You can make an item give a decorated pot pattern with `pottery_pattern:<namespace>:<id>`, e.g. `pottery_pattern:minecraft:flow`. Custom patterns can be added with a datapack
+
+Modifiers marked 26.3+ are ignored on older versions.
 - **Attribute:** You can add an attribute modifier with `attribute:<attribute>:<operation>:<amount>:[slot]`. The `<slotGroup>` is optional and defaults to `any`.
 
   | Part          | Description                                                                                                                                                  |

@@ -24,6 +24,21 @@ public interface LookupArgParser {
                                                   @NotNull ItemMeta meta);
 
     /**
+     * Parse arguments that change the item itself rather than its meta, such as data
+     * components with no ItemMeta API. This runs after the meta from
+     * {@link #parseArguments(String[], ItemMeta)} has been applied to the item.
+     *
+     * @param args The arguments.
+     * @param item The item to modify.
+     * @return The predicate test to apply to the modified item, or null if none of the
+     *         arguments applied to this parser.
+     */
+    default @Nullable Predicate<ItemStack> modifyItem(@NotNull final String[] args,
+                                                      @NotNull final ItemStack item) {
+        return null;
+    }
+
+    /**
      * Serialize the item back to a string.
      *
      * @param meta The ItemMeta.
@@ -31,5 +46,19 @@ public interface LookupArgParser {
      */
     default @Nullable String serializeBack(@NotNull final ItemMeta meta) {
         return null;
+    }
+
+    /**
+     * Get if an item from a lookup string keeps what this parser sets on an ItemStack.
+     * Used when exporting an exact lookup string, which falls back to SNBT when this
+     * returns false.
+     *
+     * @param original The ItemStack being exported.
+     * @param resolved The item from its lookup string.
+     * @return If nothing this parser handles was lost.
+     */
+    default boolean isKeptBy(@NotNull final ItemStack original,
+                             @NotNull final ItemStack resolved) {
+        return true;
     }
 }
