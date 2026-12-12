@@ -60,10 +60,13 @@ class BrewingFuel(private val plugin: EcoPlugin) {
     }
 
     /**
-     * The brew time for [recipe], sped up by the brewing fuel in [stand].
+     * The brew time for [recipe], sped up by the brewing fuel that pays for it: a recorded
+     * refill of its required fuel, or else the fuel in [stand].
      */
     fun brewTime(stand: BrewingStand, recipe: BrewingRecipe): Int {
-        val speed = stand.inventory.fuel?.let { brewingFuelNumber(it, "speed_multiplier") }
+        val refill = refills[stand.location]
+            ?.takeIf { recipe.requiredFuel?.let { requiredFuel -> hasRefilled(stand, requiredFuel) } == true }
+        val speed = (refill?.item ?: stand.inventory.fuel)?.let { brewingFuelNumber(it, "speed_multiplier") }
             ?.takeIf { it > 0 && costOf(recipe) > 0 }
             ?: 1.0
 
@@ -91,6 +94,7 @@ class BrewingFuel(private val plugin: EcoPlugin) {
 
             stand.inventory.fuel = fuel?.decreased(cost - fromRefill)
         } else if (cost > 0) {
+            refills.remove(stand.location)
             val items = itemsNeeded(stand.fuelLevel, cost, fuel) ?: 0
 
             stand.fuelLevel = (stand.fuelLevel + items * (fuel?.let { usesOf(it) } ?: 0) - cost).coerceAtLeast(0)
