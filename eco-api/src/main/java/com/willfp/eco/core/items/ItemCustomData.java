@@ -65,12 +65,17 @@ final class ItemCustomData {
      * @param itemStack The ItemStack.
      * @param parsers   The lookup argument parsers.
      * @return If every key of the custom data is on the item from the lookup string, and
-     *         no parser lost anything.
+     *         no parser lost anything. False if the lookup string fails to resolve.
      */
     static boolean isKeptBy(@NotNull final String lookup,
                             @NotNull final ItemStack itemStack,
                             @NotNull final Iterable<LookupArgParser> parsers) {
-        ItemStack resolved = Items.lookup(lookup).getItem();
+        ItemStack resolved;
+        try {
+            resolved = Items.lookup(lookup).getItem();
+        } catch (RuntimeException e) {
+            return false;
+        }
 
         for (LookupArgParser parser : parsers) {
             if (!parser.isKeptBy(itemStack, resolved)) {
