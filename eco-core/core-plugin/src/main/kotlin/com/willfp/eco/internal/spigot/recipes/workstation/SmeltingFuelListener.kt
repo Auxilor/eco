@@ -1,7 +1,6 @@
 package com.willfp.eco.internal.spigot.recipes.workstation
 
 import com.willfp.eco.core.recipe.workstation.SmeltingRecipe
-import com.willfp.eco.core.recipe.workstation.SmeltingType
 import com.willfp.eco.core.recipe.workstation.WorkstationRecipes
 import org.bukkit.Location
 import org.bukkit.Material
@@ -13,12 +12,6 @@ import org.bukkit.event.inventory.FurnaceBurnEvent
 import org.bukkit.event.inventory.FurnaceSmeltEvent
 import org.bukkit.inventory.ItemStack
 import java.util.concurrent.ConcurrentHashMap
-
-internal val smeltingTypes = mapOf(
-    Material.FURNACE to SmeltingType.FURNACE,
-    Material.BLAST_FURNACE to SmeltingType.BLAST_FURNACE,
-    Material.SMOKER to SmeltingType.SMOKER
-)
 
 /**
  * Enforces the required fuel of smelting recipes.
@@ -62,6 +55,5 @@ class SmeltingFuelListener : Listener {
     }
 
     private fun recipeFor(input: ItemStack, furnace: Material): SmeltingRecipe? =
-        WorkstationRecipes.getAll(SmeltingRecipe::class.java)
-            .firstOrNull { it.smeltingType == smeltingTypes[furnace] && it.input.matches(input) }
+        WorkstationRecipes.getSmeltingRecipe(input, furnace)
 }

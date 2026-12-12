@@ -5,8 +5,6 @@ import com.willfp.eco.core.Prerequisite
 import com.willfp.eco.core.recipe.workstation.AnvilRecipe
 import com.willfp.eco.core.recipe.workstation.BrewingRecipe
 import com.willfp.eco.core.recipe.workstation.GrindstoneRecipe
-import com.willfp.eco.core.recipe.workstation.SmeltingRecipe
-import com.willfp.eco.core.recipe.workstation.SmeltingType
 import com.willfp.eco.core.recipe.workstation.SmithingRecipe
 import com.willfp.eco.core.recipe.workstation.VillagerRecipe
 import com.willfp.eco.core.recipe.workstation.WorkstationRecipe
@@ -21,7 +19,6 @@ import org.bukkit.event.EventPriority
 import org.bukkit.event.Listener
 import org.bukkit.event.block.BlockCookEvent
 import org.bukkit.event.inventory.BrewEvent
-import org.bukkit.event.inventory.FurnaceSmeltEvent
 import org.bukkit.event.inventory.InventoryClickEvent
 import org.bukkit.event.inventory.InventoryOpenEvent
 import org.bukkit.event.inventory.InventoryType
@@ -36,18 +33,6 @@ import org.bukkit.inventory.meta.Damageable
 import org.bukkit.persistence.PersistentDataType
 import java.util.UUID
 
-private val SmeltingType?.isCampfire: Boolean
-    get() = this == SmeltingType.CAMPFIRE
-
-private fun smeltingRecipeFor(event: BlockCookEvent): SmeltingRecipe? {
-    val smeltingType = if (event is FurnaceSmeltEvent) smeltingTypes[event.block.type] else SmeltingType.CAMPFIRE
-    val recipes = WorkstationRecipes.getAll(SmeltingRecipe::class.java)
-        .filter { it.input.matches(event.source) && it.smeltingType.isCampfire == smeltingType.isCampfire }
-
-    return recipes.firstOrNull { it.smeltingType == smeltingType }
-        ?: recipes.firstOrNull { it.requiredFuel == null }
-}
-
 class WorkstationRecipeListener(private val plugin: EcoPlugin) : Listener {
 
     // Furnace / smoker / blast furnace / campfire cooking
@@ -58,7 +43,7 @@ class WorkstationRecipeListener(private val plugin: EcoPlugin) : Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     fun onCook(event: BlockCookEvent) {
-        val recipe = smeltingRecipeFor(event) ?: return
+        val recipe = WorkstationRecipes.getSmeltingRecipe(event.source, event.block.type) ?: return
         event.result = recipe.output?.clone() ?: return
     }
 
