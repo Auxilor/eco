@@ -15,6 +15,7 @@ import io.lumine.mythic.api.drops.IItemDrop
 import io.lumine.mythic.bukkit.BukkitAdapter
 import io.lumine.mythic.bukkit.MythicBukkit
 import io.lumine.mythic.bukkit.events.MythicDropLoadEvent
+import io.lumine.mythic.bukkit.events.MythicReloadedEvent
 import org.bukkit.Material
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
@@ -34,6 +35,12 @@ class CustomItemsMythicMobs(
 
     override fun registerProvider() {
         Items.registerItemProvider(MythicMobsItemProvider())
+    }
+
+    @EventHandler
+    @Suppress("UNUSED_PARAMETER")
+    fun onReload(event: MythicReloadedEvent) {
+        registerProvider()
     }
 
     @EventHandler

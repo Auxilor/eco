@@ -627,7 +627,7 @@ abstract class EcoSpigotPlugin : EcoPlugin() {
                 CustomBlocksManager.register(CustomBlocksNexo(this))
             },
             IntegrationLoader("ItemsAdder") {
-                CustomItemsManager.register(CustomItemsItemsAdder())
+                CustomItemsManager.register(CustomItemsItemsAdder(this))
                 CustomBlocksManager.register(CustomBlocksItemsAdder())
             },
             IntegrationLoader("CraftEngine") {
