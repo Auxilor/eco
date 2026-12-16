@@ -6,6 +6,7 @@ import com.willfp.eco.core.items.Items
 import com.willfp.eco.core.items.TestableItem
 import com.willfp.eco.core.items.args.LookupArgParser
 import com.willfp.eco.core.items.provider.ItemProvider
+import com.willfp.eco.core.recipe.parts.EmptyTestableItem
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
@@ -20,6 +21,9 @@ import org.bukkit.inventory.ItemStack
 import org.bukkit.inventory.meta.ItemMeta
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertInstanceOf
+import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
 
@@ -93,6 +97,28 @@ class ItemsExactLookupTests {
         provided("exactkept", "item" to testable(stack))
 
         assertEquals("exactkept:item", Items.toExactLookupString(stack))
+    }
+
+    @Test
+    fun `new provider refreshes items`() {
+        val old = testable(stack())
+        val new = testable(stack())
+
+        provided("refreshed", "item" to old)
+        provided("refreshed", "item" to new)
+
+        assertSame(new, Items.lookup("refreshed:item"))
+    }
+
+    @Test
+    fun `new provider drops lost items`() {
+        val stack = stack()
+
+        provided("dropped", "item" to testable(stack))
+        provided("dropped")
+
+        assertInstanceOf(EmptyTestableItem::class.java, Items.lookup("dropped:item"))
+        assertNull(Items.getCustomItem(stack))
     }
 
     @Test

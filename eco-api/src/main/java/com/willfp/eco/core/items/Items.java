@@ -118,11 +118,38 @@ public final class Items {
 
     /**
      * Register a new item provider.
+     * <p>
+     * Items already looked up from a provider with the same namespace are provided again,
+     * so registering a provider after its plugin reloads picks up changed and removed items.
      *
      * @param provider The provider.
      */
     public static void registerItemProvider(@NotNull final ItemProvider provider) {
         PROVIDERS.put(provider.getNamespace(), provider);
+        refreshProvidedItems(provider);
+    }
+
+    /**
+     * Provide every item that came from a provider's namespace again.
+     *
+     * @param provider The provider.
+     */
+    private static void refreshProvidedItems(@NotNull final ItemProvider provider) {
+        for (NamespacedKey key : PROVIDED_KEYS) {
+            if (!key.getNamespace().equals(provider.getNamespace())) {
+                continue;
+            }
+
+            TestableItem item = provider.provideForKey(key.getKey().replace("__", ":"));
+
+            if (item == null || item instanceof EmptyTestableItem) {
+                removeCustomItem(key);
+            } else {
+                REGISTRY.put(key, item);
+            }
+        }
+
+        CACHE.invalidateAll();
     }
 
     /**
