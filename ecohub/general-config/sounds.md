@@ -15,16 +15,18 @@ Across the plugins you will find various sound options, but they all follow the 
 
 ```yaml
 sounds:
-  enabled: true # Whether the sound should be played or not.
-  sound: BLOCK_ANVIL_USE # The sound https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html
-  pitch: 1 # The pitch (0.5 - 2)
-  volume: 2 # The volume (0.5 - 2)
-  category: PLAYERS # The sound category https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/SoundCategory.html
+  enabled: true # Whether the sound should be played or not. Defaults to true.
+  sound: BLOCK_ANVIL_USE # The Bukkit sound name, or a custom sound key such as a resource pack sound.
+  pitch: 1 # The pitch, from 0.5 to 2. A range such as 0.8..1.2 picks a random pitch each time.
+  volume: 2 # The volume. Defaults to 1.
+  category: PLAYERS # The sound category. Defaults to MASTER.
 ```
 
 As you can see, you can enable or disable the sound, choose the sound to play, and adjust the pitch, volume and category of the sound. <br/>
 *You can find all the sounds here: [Sounds](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html)* <br/>
 *You can find all the sound categories here: [Sound Categories](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/SoundCategory.html)*
+
+`pitch` and `volume` also accept [math](https://hub.auxilor.io/wiki/eco/math) expressions and placeholders, and either end of a `pitch` range can be an expression.
 
 ### Effects Sound Options
 When configuring a sound effect, the options are slightly different, it just doesn't have the `enabled` option.
@@ -33,10 +35,10 @@ When configuring a sound effect, the options are slightly different, it just doe
 effects:
   - id: play_sound
     args:
-      sound: BLOCK_ANVIL_USE # The sound https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html
-      pitch: 1 # The pitch (0.5 - 2)
-      volume: 2 # The volume (0.5 - 2)
-      category: PLAYERS # The sound category https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/SoundCategory.html
+      sound: BLOCK_ANVIL_USE # The sound name.
+      pitch: 1 # The pitch, from 0.5 to 2.
+      volume: 2 # The volume.
+      category: PLAYERS # The sound category.
 ```
 
 ## Plugin Examples
@@ -46,5 +48,5 @@ We can use the Boosters plugin as an example here. In the config.yml, you can co
 If you wanted a specific sound to play for the "1.5x Sell Booster", you could instead add a `play_sound` effect to the `activation-effects` section of the booster config, and this sound would only play when that specific booster is activated.
 
 :::note Custom Sounds
-Currently we only support Bukkit sounds, but we are looking into adding support for custom sounds in the future.
+Config sounds accept custom sounds: if `sound` is not a Bukkit sound name, it is played as a custom sound key, such as a sound from your resource pack (e.g. `mypack:boss_roar`). Make sure players have the resource pack that defines it.
 :::

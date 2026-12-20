@@ -109,14 +109,14 @@ recipe:
 | `type` | Ingredient keys | Extra keys |
 | --- | --- | --- |
 | `crafting_table` *(default)* | `recipe` (9 slots) | `shapeless` |
-| `furnace` | `input` | `experience`, `cook-time` |
-| `blast_furnace` | `input` | `experience`, `cook-time` |
-| `smoker` | `input` | `experience`, `cook-time` |
+| `furnace` | `input` | `experience`, `cook-time`, `required-fuel` |
+| `blast_furnace` | `input` | `experience`, `cook-time`, `required-fuel` |
+| `smoker` | `input` | `experience`, `cook-time`, `required-fuel` |
 | `campfire` | `input` | `experience`, `cook-time` |
 | `stonecutter` | `input` | |
 | `smithing_table` | `template`, `base`, `addition` | |
 | `anvil` | `base`, `material` *(optional)* | `result-name`, `repair-cost` |
-| `brewing_stand` | `base`, `ingredient` | `brew-time` |
+| `brewing_stand` | `base`, `ingredient` | `brew-time`, `fuel-cost`, `required-fuel` |
 
 ### Furnace, blast furnace, smoker, and campfire
 
@@ -126,6 +126,7 @@ One `input` that cooks into the result. `experience` is the XP dropped when it f
 input: raw_iron
 experience: 0.7
 cook-time: 200
+required-fuel: coal # Optional. The only fuel this recipe smelts with. Not used by campfires.
 ```
 
 ### Stonecutter
@@ -172,7 +173,11 @@ EcoCrafting can rename an anvil result with `result-name`. EcoItems has no use f
 base: glass_bottle
 ingredient: nether_wart
 brew-time: 400
+fuel-cost: 2 # Optional. The fuel used per brew.
+required-fuel: magma_cream # Optional. The only fuel this recipe brews with.
 ```
+
+Custom brews use no fuel unless eco's `custom-brewing-uses-fuel` option is on, or the recipe sets `fuel-cost` or `required-fuel`. `fuel-cost` comes out of the stand's fuel level (one blaze powder gives 20). With `required-fuel`, only that item works in the fuel slot, and `fuel-cost` of them (1 by default) are used per brew. A `fuel-cost` of 0 turns fuel off, so the recipe brews with any fuel or none, even with `required-fuel` set.
 
 :::warning Shift-click into a brewing stand
 Shift-clicking only sends an item into a brewing stand's slots if vanilla already considers it valid there - a potion or bottle, or a vanilla brewing ingredient. A custom `base`/`ingredient` that vanilla doesn't recognise has to be clicked into the slot manually.

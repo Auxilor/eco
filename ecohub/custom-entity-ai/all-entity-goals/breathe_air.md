@@ -1,8 +1,11 @@
-# minecraft:breathe_air
+---
+title: "minecraft:breathe_air"
+---
 
-Allows an entity to breathe air
+Allows an entity to breathe air.
 
-# Example Config
+## Example config
+
 ```yaml
 - key: minecraft:breathe_air
   priority: 0

@@ -44,7 +44,7 @@ items:
     display_name: "&9Custom Helmet"
 ```
 
-ItemsAdder items are namespaced, so for example, the above would be `itemsadder:crystal_pack__alumite_pickaxe`, where `crystal_pack` is the namespace, and `alumite_pickaxe` is the item ID.
+ItemsAdder items are namespaced, so for example, the above would be `itemsadder:my_items__my_helmet`, where `my_items` is the namespace, and `my_helmet` is the item ID.
 
 ## Using items from eco plugins externally
 You can also use items from eco plugins in other plugins, such as MythicMobs, or ShopGUIPlus.
@@ -55,11 +55,11 @@ You can also use items from eco plugins in other plugins, such as MythicMobs, or
 | ShopGUIPlus | *Example below                                                                                             |
 
 ```yaml
-** ShopGUIPlus configuration **
+# ** ShopGUIPlus configuration **
 type: item
 item:
-eco: "ecoitems:holy_flesh"
-quantity: 1
+  eco: "ecoitems:holy_flesh"
+  quantity: 1
 sellPrice: 7500
 slot: 27
 ```

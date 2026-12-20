@@ -100,7 +100,7 @@ custom-slots:
   - <slot 2>
   - <slot 3>
   - ...etc
-  ```
+```
 
 ## Page Change Buttons
 

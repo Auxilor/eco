@@ -1,12 +1,15 @@
-# minecraft:hurt_by
+---
+title: "minecraft:hurt_by"
+---
 
-Allows an entity to react when hit by a set target
+Allows an entity to react when hit by a set target.
 
-# Example Config
+## Example config
+
 ```yaml
 - key: minecraft:hurt_by
   priority: 0
   args:
-    blacklist: # The entities that the entity shouldn't react to
+    blacklist: # The entities that the entity shouldn't react to.
       - player
 ```

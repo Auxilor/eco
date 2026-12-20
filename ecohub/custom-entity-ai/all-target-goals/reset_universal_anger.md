@@ -1,11 +1,14 @@
-# minecraft:reset_universal_anger
+---
+title: "minecraft:reset_universal_anger"
+---
 
-Try to reset universal anger
+Try to reset universal anger.
 
-# Example Config
+## Example config
+
 ```yaml
 - key: minecraft:reset_universal_anger
   priority: 0
   args:
-    triggerOthers: false # If this should cause any nearby entities to trigger
+    triggerOthers: false # If this should cause any nearby entities to trigger.
 ```

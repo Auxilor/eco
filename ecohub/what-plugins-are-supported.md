@@ -5,10 +5,10 @@ sidebar_position: 1
 
 # 🔌 Supported Plugins
 
-Compatibility is a huge part of eco plugins, so we natively integrate with a large range of third-party plugins. These integrations are built directly into eco, libreforge, and the eco plugins themselves — no extra configuration needed. Just install the supported plugin alongside eco and everything will work automatically.
+Compatibility is a huge part of eco plugins, so we natively integrate with a large range of third-party plugins. These integrations are built directly into eco, libreforge, and the eco plugins themselves, so no extra configuration is needed. Just install the supported plugin alongside eco and everything will work automatically.
 
 :::tip Don't see your plugin?
-If a plugin isn't listed here, it doesn't necessarily mean it's incompatible — it just means there isn't a direct integration yet. Feel free to **request support** on the [Discord](https://hub.auxilor.io/discord)!
+If a plugin isn't listed here, it doesn't necessarily mean it's incompatible; it just means there isn't a direct integration yet. Feel free to **request support** on the [Discord](https://hub.auxilor.io/discord)!
 :::
 
 ---
@@ -60,7 +60,7 @@ Use custom mobs, models, and disguises from these plugins inside eco plugins.
 
 ### Integration into the Item Lookup System
 
-Items from these plugins can be used anywhere eco accepts an [Item Lookup](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system) — in recipes, loot tables, GUIs, and more.
+Items from these plugins can be used anywhere eco accepts an [Item Lookup](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system), such as in recipes, loot tables, GUIs, and more.
 
 | Plugin | Plugin |
 | --- | --- |
@@ -83,7 +83,7 @@ CraftEngine blocks work in the Block Lookup System, but they do not work with dr
 
 ### Integration from eco plugins
 
-- **MythicMobs** — eco items can be used inside MythicMobs configurations (eco → MythicMobs)
+- **MythicMobs:** eco items can be used inside MythicMobs configurations (eco → MythicMobs).
 
 ---
 
@@ -101,7 +101,7 @@ eco integrates with shop plugins for sell prices, sellwands, and more.
 
 ## 💰 Economy & Currencies
 
-eco hooks into economy providers for all money-related features — prices, rewards, and requirements.
+eco hooks into economy providers for all money-related features: prices, rewards, and requirements.
 
 | Plugin | Plugin |
 | --- | --- |
@@ -136,6 +136,7 @@ Use NPCs from these plugins in eco quests, shops, and more.
 
 - Citizens
 - FancyNpcs
+- PhoenixNPCs
 - Shopkeepers
 
 ---
@@ -181,15 +182,18 @@ These plugins add **effects, conditions, filters, mutators, and triggers** to th
 | MythicMobs | ✅ | | | | ✅ |
 | NotBounties | ✅ | ✅ | | | ✅ |
 | NuVotifier | | | ✅ | | ✅ |
+| PhoenixNPCs | | | ✅ | | ✅ |
 | PlotSquared | | ✅ | ✅ | | ✅ |
 | PyroFishingPro | | | ✅ | | ✅ |
 | Scyther | | | | | ✅ |
 | Shopkeepers | | | | | ✅ |
 | SkinsRestorer | ✅ | ✅ | ✅ | ✅ | ✅ |
+| SmartPets | ✅ | ✅ | ✅ | | ✅ |
 | TAB | | ✅ | | | |
 | TMMobcoins | ✅ | | | | |
 | UltimateMobCoins | ✅ | | | | |
 | Vault | ✅ | | | | ✅ |
+| WorldEdit / FastAsyncWorldEdit | ✅ | | | | |
 | WorldGuard | | ✅ | ✅ | | ✅ |
 
 AuraSkills also adds the `mana_cost` argument.

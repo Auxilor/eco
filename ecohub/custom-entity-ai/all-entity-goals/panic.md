@@ -1,11 +1,14 @@
-# minecraft:panic
+---
+title: "minecraft:panic"
+---
 
-Allows an entity to react when it receives damage
+Allows an entity to react when it receives damage.
 
-# Example Config
+## Example config
+
 ```yaml
 - key: minecraft:panic
   priority: 0
   args:
-    speed: 1.9 # The speed at which to move panic
+    speed: 1.9 # The speed at which to move panic.
 ```

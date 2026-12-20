@@ -49,6 +49,8 @@ Entities can have modifiers applied to them in the key. For example, let's say y
 - `spawn-reinforcements` Set a zombie to spawn reinforcements
 - `speed` Set the movement speed of the entity
 - `silent` Set the entity to make no sound
+- `scale` Set the entity's size with the scale attribute, e.g. `scale:2`
+- `tamed` Set a tameable entity such as a wolf or cat to be tamed
 - `head` Set the helmet item
 - `chest` Set the chestplate
 - `legs` Set the leggings
@@ -64,12 +66,12 @@ Entities can have modifiers applied to them in the key. For example, let's say y
 
   | Part           | Description                                                                    |
     |----------------|--------------------------------------------------------------------------------|
-  | `<index>`      | Explosion number (0-2) – controls the order of explosions.                     |
+  | `<index>`      | Explosion number (0-2), which controls the order of explosions.                     |
   | `<type>`       | Shape of the explosion (`BALL`, `BALL_LARGE`, `STAR`, `CREEPER`, `BURST`)      |
   | `<colors>`     | Main colors in **hex** format (`#RRGGBB`). Multiple colors separated by commas |
   | `<fadeColors>` | Colors it fades to after the explosion. Use `false` if no fade                 |
-  | `<trail>`      | `true` or `false` – whether it leaves a trail                                  |
-  | `<flicker>`    | `true` or `false` – whether it flickers                                        |
+  | `<trail>`      | `true` or `false`, whether it leaves a trail                                  |
+  | `<flicker>`    | `true` or `false`, whether it flickers                                        |
 
   e.g. `firework_rocket firework_effect:0:CREEPER:#FF0000:#0000FF:true:true` would produce a firework with a red creeper that fades into blue, with trails and flicker.
 

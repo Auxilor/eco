@@ -1,8 +1,11 @@
-# minecraft:float
+---
+title: "minecraft:float"
+---
 
-Allows an entity to float in water
+Allows an entity to float in water.
 
-# Example Config
+## Example config
+
 ```yaml
 - key: minecraft:float
   priority: 0

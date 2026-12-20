@@ -1,11 +1,14 @@
-# minecraft:breed
+---
+title: "minecraft:breed"
+---
 
-Allows an entity to breed
+Allows an entity to breed.
 
-# Example Config
+## Example config
+
 ```yaml
 - key: minecraft:breed
   priority: 0
   args:
-    speed: 1.2 # The speed at which to move to a partner
+    speed: 1.2 # The speed at which to move to a partner.
 ```

@@ -1,8 +1,11 @@
-# minecraft:eat_grass
+---
+title: "minecraft:eat_grass"
+---
 
-Allows an entity to eat grass
+Allows an entity to eat grass.
 
-# Example Config
+## Example config
+
 ```yaml
 - key: minecraft:eat_grass
   priority: 0

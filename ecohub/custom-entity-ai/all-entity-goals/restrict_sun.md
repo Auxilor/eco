@@ -1,8 +1,11 @@
-# minecraft:restrict_sun
+---
+title: "minecraft:restrict_sun"
+---
 
-Allows an entity to avoid direct sunlight
+Allows an entity to avoid direct sunlight.
 
-# Example Config
+## Example config
+
 ```yaml
 - key: minecraft:restrict_sun
   priority: 0

@@ -78,12 +78,12 @@ Visit the [External Item Integrations](https://hub.auxilor.io/wiki/eco/the-item-
 
   | Part           | Description                                                                    |
   |----------------|--------------------------------------------------------------------------------|
-  | `<index>`      | Explosion number (0-2) – controls the order of explosions.                     |
+  | `<index>`      | Explosion number (0-2), which controls the order of explosions.                     |
   | `<type>`       | Shape of the explosion (`BALL`, `BALL_LARGE`, `STAR`, `CREEPER`, `BURST`)      |
   | `<colors>`     | Main colors in **hex** format (`#RRGGBB`). Multiple colors separated by commas |
   | `<fadeColors>` | Colors it fades to after the explosion. Use `false` if no fade                 |
-  | `<trail>`      | `true` or `false` – whether it leaves a trail                                  |
-  | `<flicker>`    | `true` or `false` – whether it flickers                                        |
+  | `<trail>`      | `true` or `false`, whether it leaves a trail                                  |
+  | `<flicker>`    | `true` or `false`, whether it flickers                                        |
 
   e.g. `firework_rocket firework_effect:0:CREEPER:#FF0000:#0000FF:true:true` would produce a firework with a red creeper that fades into blue, with trails and flicker.
 
@@ -129,22 +129,23 @@ Items can  have modifiers applied to them. For example, lets say you're configur
 - **Waxed (26.3+):** You can wax a sign or other waxable block item with `waxed`
 - **Pottery Pattern (26.3+):** You can make an item give a decorated pot pattern with `pottery_pattern:<namespace>:<id>`, e.g. `pottery_pattern:minecraft:flow`. Custom patterns can be added with a datapack
 
-Modifiers marked 26.3+ are ignored on older versions.
-- **Attribute:** You can add an attribute modifier with `attribute:<attribute>:<operation>:<amount>:[slot]`. The `<slotGroup>` is optional and defaults to `any`.
+- **Attribute:** You can add an attribute modifier with `attribute:<attribute>:<operation>:<amount>:[slot]`. The `[slot]` is optional and defaults to `any`.
 
-  | Part          | Description                                                                                                                                                  |
-  |---------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
-  | `<attribute>` | The attribute to modify (e.g. `generic_attack_damage`, `generic_max_health`, `generic_movement_speed`)                                                       |
-  | `<operation>` | The operation type: `add_number`, `add_scalar`, or `multiply_scalar`                                                                                         |
-  | `<amount>`    | The numeric value for the modifier                                                                                                                           |
-  | `[slot]`      | *(Optional)* The slot group the modifier applies to <br/> (e.g. `mainhand`, `offhand`, `hands`, `helmet`, `chestplate`, `leggings`, `boots`, `armor`, `any`) |
+  | Part          | Description |
+  |---------------|-------------|
+  | `<attribute>` | The attribute to modify, by its current registry name (e.g. `attack_damage`, `max_health`, `movement_speed`). Old names such as `generic_attack_damage` are not accepted. |
+  | `<operation>` | The operation type: `add_number`, `add_scalar`, or `multiply_scalar_1`. |
+  | `<amount>`    | The numeric value for the modifier. |
+  | `[slot]`      | *(Optional)* The slot group the modifier applies to: `any`, `mainhand`, `offhand`, `hand`, `head`, `chest`, `legs`, `feet`, `armor`, `body`, or `saddle`. An unknown name applies the modifier to any slot. |
 
   [Visit the Minecraft Wiki to learn about Attributes](https://minecraft.wiki/w/Attribute)
 
   Examples:
-  - `diamond_sword attribute:generic_attack_damage:add_number:5:mainhand` — adds +5 attack damage when held in the main hand
-  - `diamond_chestplate attribute:generic_max_health:add_number:10` — adds +10 max health (slot defaults to `any`)
-  - `leather_boots attribute:generic_movement_speed:add_scalar:0.1:feet` — adds +10% movement speed when worn on feet
+  - `diamond_sword attribute:attack_damage:add_number:5:mainhand` adds +5 attack damage when held in the main hand.
+  - `diamond_chestplate attribute:max_health:add_number:10` adds +10 max health (slot defaults to `any`).
+  - `leather_boots attribute:movement_speed:add_scalar:0.1:feet` adds +10% movement speed when worn on feet.
+
+Modifiers marked 26.3+ are ignored on older versions.
 
 So, let's say you have an EcoMobs mob, and you want it to drop a rare custom weapon with extra modifiers already applied. Without the Item Lookup system, this wouldn't be possible, but thanks to it, you can just do this: `ecoitems:enlightened_blade razor:4 unbreaking:3 criticals:2 fire_aspect:2 reforge:mighty unbreakable hide_attributes custom_model_data:2`
 
