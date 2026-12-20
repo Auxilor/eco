@@ -1,8 +1,11 @@
-# minecraft:illusioner_blindness_spell
+---
+title: "minecraft:illusioner_blindness_spell"
+---
 
-Allows an illusioner to perform the blindness spell
+Allows an illusioner to perform the blindness spell.
 
-# Example Config
+## Example config
+
 ```yaml
 - key: minecraft:illusioner_blindness_spell
   priority: 0

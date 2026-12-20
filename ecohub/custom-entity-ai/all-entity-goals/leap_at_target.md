@@ -1,11 +1,14 @@
-# minecraft:leap_at_target
+---
+title: "minecraft:leap_at_target"
+---
 
-Allows an entity to jump towards a target
+Allows an entity to jump towards a target.
 
-# Example Config
+## Example config
+
 ```yaml
 - key: minecraft:leap_at_target
   priority: 0
   args:
-    velocity: 2 # The leap velocity
+    velocity: 2 # The leap velocity.
 ```

@@ -1,8 +1,11 @@
-# minecraft:defend_village
+---
+title: "minecraft:defend_village"
+---
 
-Defend a village
+Defend a village.
 
-# Example Config
+## Example config
+
 ```yaml
 - key: minecraft:defend_village
   priority: 0

@@ -1,11 +1,14 @@
-# minecraft:water_avoiding_random_flying
+---
+title: "minecraft:water_avoiding_random_flying"
+---
 
-Fly randomly while avoiding water
+Fly randomly while avoiding water.
 
-# Example Config
+## Example config
+
 ```yaml
 - key: minecraft:water_avoiding_random_flying
   priority: 0
   args:
-    speed: 1.2 # The speed at which to fly around
+    speed: 1.2 # The speed at which to fly around.
 ```

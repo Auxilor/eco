@@ -1,8 +1,11 @@
-# minecraft:ocelot_attack
+---
+title: "minecraft:ocelot_attack"
+---
 
-Attack like an ocelot
+Attack like an ocelot.
 
-# Example Config
+## Example config
+
 ```yaml
 - key: minecraft:ocelot_attack
   priority: 0

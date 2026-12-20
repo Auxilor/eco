@@ -13,27 +13,23 @@ For price values, you can use [math](https://hub.auxilor.io/wiki/eco/math) to cr
 ## Types
 Below are the different Price types you can use.
 
-| Type                                                                 | Alisases                                                                             |
+| Type                                                                 | Aliases                                                                              |
 |----------------------------------------------------------------------|--------------------------------------------------------------------------------------|
 | Standard Economy                                                     | `$`, `coins`                                                                         |
 | XP Points                                                            | `xp`, `exp`, `experience`                                                            |
-| XP Levels                                                            | `l`, `levels`, `xplevels`                                                            |
+| XP Levels                                                            | `l`, `levels`, `xplevels`, `explevels`                                               |
 | [Points](https://hub.auxilor.io/wiki/libreforge/points)                  | `<point_id>`, eg `souls`                                                             |
 | [Magic](https://hub.auxilor.io/wiki/ecoskills/how-to-configure-magic) | `<magic_id>`, eg `mana`                                                              |
 | Player Points (External)                                             | `p_points`, `player_points`                                                          |
 | [EcoBits](https://hub.auxilor.io/wiki/ecobits/ecobits)                        | `<ecobits_id>`                                                                       |
 | UltraEconomy (External)                                              | `<currency_id>`                                                                      |
 | ExcellentEconomy (External)                                          | `<currency_id>`                                                                      |
+| RoyaleEconomy (External)                                             | `<currency_id>`, lowercase                                                           |
+| RedisEconomy (External)                                              | `<currency_name>`, lowercase                                                         |
 | [Items](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system)           | Use the [item-lookup-system](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system) here |
 
 ## Effects System
-Prices are seamlessly integrated into the effects system. Below, you'll find a list of all available effects and conditions.
-
-| Effect/Condition   | Type      | Link                                                                       |
-|--------------------|-----------|----------------------------------------------------------------------------|
-| `give_price`       | Effect    | [Link](https://hub.auxilor.io/wiki/libreforge/give_price?category=effects)          |
-| `pay_price`        | Effect    | [Link](https://hub.auxilor.io/wiki/libreforge/pay_price?category=effects)           |
-| `can_afford_price` | Condition | [Link](https://hub.auxilor.io/wiki/libreforge/can_afford_price?category=conditions) |
+Prices work with the libreforge effects and conditions that give, take, or check a price, such as `give_price`, `pay_price` and `can_afford_price`. See the [libreforge wiki](https://hub.auxilor.io/wiki/libreforge/give_price?category=effects) for their options.
 
 ## Display Names
 
@@ -49,7 +45,7 @@ price:
     display: "&b%value% Crystals ❖"
 ```
 
-You can add the following to `/plugins/eco/lang.yml`:
+You can add the following to eco's language file, `/plugins/eco/lang/english.yml` (or the file for the `language` set in eco's `config.yml`):
 
 ```yaml
 price-display:

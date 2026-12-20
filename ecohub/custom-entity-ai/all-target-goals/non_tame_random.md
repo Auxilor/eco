@@ -1,16 +1,20 @@
-# minecraft:non_tame_random
+---
+title: "minecraft:non_tame_random"
+---
 
-Target a random non-tame entity
+Target a random non-tame entity.
 
-# Example Config
+## Example config
+
 ```yaml
 - key: minecraft:non_tame_random
   priority: 0
   args:
-    target: # The types of entities to attack
-      - cow
-      - pig
-      - sheep
-    checkVisibility: true # If visibility should be checked
-    targetFilter: "" # The filter for targets to match (entity lookup string)
+    target: cow # The entity lookup string for the entities to attack.
+    checkVisibility: true # If visibility should be checked.
+    targetFilter: "cow baby" # Optional. An entity lookup string that targets must also match.
 ```
+
+:::warning
+`target` is one entity lookup string, not a list. The goal currently loads only when the config also has a `targetClass` key, so add `targetClass: cow` (any value) beside `target` until this is fixed.
+:::

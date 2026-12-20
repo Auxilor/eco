@@ -1,8 +1,11 @@
-# minecraft:owner_target
+---
+title: "minecraft:owner_target"
+---
 
-Target the owner's target. Can only be applied to tameable mobs
+Target the owner's target. Can only be applied to tameable mobs.
 
-# Example Config
+## Example config
+
 ```yaml
 - key: minecraft:owner_target
   priority: 0

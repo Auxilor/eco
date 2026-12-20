@@ -11,7 +11,7 @@ Expressions are evaluated by eco's own math engine, built in-house rather than r
 
 ## Progress bars
 
-`{#{expression}}` turns a percentage (0-100) into a progress bar, e.g. `{#{%libreforge_item_progress_example%}}` renders a 10-character bar showing how far towards the next level an item is. This works with any percentage-shaped placeholder — item levels, job/pet/collection progress, and so on — not just the built-in ones. Values outside 0-100 are clamped.
+`{#{expression}}` turns a percentage (0-100) into a progress bar, e.g. `{#{%libreforge_item_progress_example%}}` renders a 10-character bar showing how far towards the next level an item is. This works with any percentage-shaped placeholder, such as item levels or job, pet and collection progress, not just the built-in ones. Values outside 0-100 are clamped. The bar's character, length and colours are set in the `progress-bar` section of eco's [Plugin Config](plugin-config).
 
 ## Operators
 

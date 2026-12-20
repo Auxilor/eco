@@ -1,8 +1,11 @@
-# minecraft:break_doors
+---
+title: "minecraft:break_doors"
+---
 
-Allows an entity to break down doors
+Allows an entity to break down doors.
 
-# Example Config
+## Example config
+
 ```yaml
 - key: minecraft:break_doors
   priority: 0

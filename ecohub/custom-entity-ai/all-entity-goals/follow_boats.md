@@ -1,8 +1,11 @@
-# minecraft:follow_boats
+---
+title: "minecraft:follow_boats"
+---
 
-Allows an entity to follow boats in water
+Allows an entity to follow boats in water.
 
-# Example Config
+## Example config
+
 ```yaml
 - key: minecraft:follow_boats
   priority: 0

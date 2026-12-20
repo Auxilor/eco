@@ -61,11 +61,18 @@ The same modifier name can sometimes mean different things depending on the bloc
 | `hinge:<side>`              | Doors                                                 | `left`, `right`                                                               | `oak_door hinge:left`                       |
 | `rotation:<face>`           | Rotatable blocks such as signs and skulls             | Block face value                                                              | `oak_sign rotation:south`                   |
 | `face:<face>`               | Multi-facing blocks such as vines and mushroom blocks | `north`, `south`, `east`, `west`, `up`, `down`; can be chained multiple times | `vine face:north face:east`                 |
-| `face:<type>`               | Face-attached blocks such as buttons and levers       | `floor`, `wall`, `ceiling`                                                    | `lever face:ceiling`                        |
+| `attached_face:<type>`      | Face-attached blocks such as buttons and levers       | `floor`, `wall`, `ceiling`                                                    | `lever attached_face:ceiling`               |
 | `shape:<type>`              | Stairs                                                | `straight`, `inner_left`, `inner_right`, `outer_left`, `outer_right`          | `oak_stairs shape:inner_left`               |
 | `shape:<type>`              | Rails                                                 | Values such as `north_south`, `east_west`, `ascending_north`                  | `rail shape:north_south`                    |
 | `type:<type>`               | Chests                                                | `single`, `left`, `right`                                                     | `chest type:left`                           |
-| `vertical_direction:<type>` | Pointed dripstone                                     | `up`, `down`                                                                  | `pointed_dripstone vertical_direction:down` |
+| `direction:<type>`          | Pointed dripstone                                     | `up`, `down`                                                                  | `pointed_dripstone direction:down`          |
+| `thickness:<type>`          | Pointed dripstone                                     | `tip_merge`, `tip`, `frustum`, `middle`, `base`                               | `pointed_dripstone thickness:tip`           |
+| `orientation:<type>`        | Crafters and jigsaw blocks                            | Values such as `north_up`, `up_east`, `down_south`                            | `crafter orientation:north_up`              |
+| `face:<face>:<height>`      | Walls                                                 | Face `north`, `south`, `east`, `west`; height `none`, `low`, `tall`           | `cobblestone_wall face:north:tall`          |
+| `height:<face>:<height>`    | Pale moss carpets                                     | Face `north`, `south`, `east`, `west`; height `none`, `low`, `tall`           | `pale_moss_carpet height:east:low`          |
+| `face:<face>:<connection>`  | Redstone wire                                         | Face `north`, `south`, `east`, `west`; connection `up`, `side`, `none`        | `redstone_wire face:north:side`             |
+| `phase:<type>`              | Sculk sensors                                         | `inactive`, `active`, `cooldown`                                              | `sculk_sensor phase:active`                 |
+| `state:<type>`              | Trial spawners and vaults                             | Trial spawner and vault state names, such as `active` or `inactive`          | `vault state:active`                        |
 
 ### Toggle states
 
@@ -82,6 +89,20 @@ The same modifier name can sometimes mean different things depending on the bloc
 | `drag`        | Bubble columns                                            | Enables drag mode                 | `bubble_column drag`       |
 | `berries`     | Cave vines                                                | Adds berries                      | `cave_vines_plant berries` |
 | `unstable`    | TNT                                                       | Sets TNT as unstable              | `tnt unstable`             |
+| `attached`    | Tripwire hooks and tripwire                               | Sets the block as attached        | `tripwire_hook attached`   |
+| `disarmed`    | Tripwire                                                  | Sets the tripwire as disarmed     | `tripwire disarmed`        |
+| `signal_fire` | Campfires                                                 | Makes the campfire a signal fire  | `campfire signal_fire`     |
+| `conditional` | Command blocks                                            | Makes the command block conditional | `command_block conditional` |
+| `inverted`    | Daylight detectors                                        | Inverts the detector              | `daylight_detector inverted` |
+| `tip`         | Pale hanging moss                                         | Sets the block as the tip         | `pale_hanging_moss tip`    |
+| `can_summon`  | Sculk shriekers                                           | Lets the shrieker summon a warden | `sculk_shrieker can_summon` |
+| `shrieking`   | Sculk shriekers                                           | Sets the shrieker as shrieking    | `sculk_shrieker shrieking` |
+| `triggered`   | Dispensers, droppers, and crafters                        | Sets the block as triggered       | `dispenser triggered`      |
+| `crafting`    | Crafters                                                  | Sets the crafter as crafting      | `crafter crafting`         |
+| `bottom`      | Scaffolding and pale moss carpets                         | Sets the block as the bottom part | `scaffolding bottom`       |
+| `locked`      | Repeaters                                                 | Sets the repeater as locked       | `repeater locked`          |
+| `ominous`     | Trial spawners and vaults                                 | Makes the block ominous           | `vault ominous`            |
+| `up`          | Walls                                                     | Raises the centre post            | `cobblestone_wall up`      |
 
 ### Numeric values and counts
 
@@ -111,11 +132,11 @@ The same modifier name can sometimes mean different things depending on the bloc
 
 Here are some practical examples combining keys and modifiers:
 
-- `oak_stairs direction:north shape:straight waterlogged` — north-facing straight oak stairs, waterlogged
-- `oak_door direction:east hinge:left open bisected:bottom` — open oak door, east-facing, left hinge, bottom half
-- `wheat age:7` — fully grown wheat
-- `oak_log axis:x` — sideways oak log
-- `oak_slab slab:double waterlogged` — double oak slab, waterlogged
-- `nexo:ruby_ore` — a custom Nexo block
-- `candle lit quantity:4` — four lit candles
-- `vine face:north face:west` — vine attached to north and west faces
+- `oak_stairs direction:north shape:straight waterlogged`: north-facing straight oak stairs, waterlogged.
+- `oak_door direction:east hinge:left open bisected:bottom`: open oak door, east-facing, left hinge, bottom half.
+- `wheat age:7`: fully grown wheat.
+- `oak_log axis:x`: sideways oak log.
+- `oak_slab slab:double waterlogged`: double oak slab, waterlogged.
+- `nexo:ruby_ore`: a custom Nexo block.
+- `candle lit quantity:4`: four lit candles.
+- `vine face:north face:west`: vine attached to north and west faces.
