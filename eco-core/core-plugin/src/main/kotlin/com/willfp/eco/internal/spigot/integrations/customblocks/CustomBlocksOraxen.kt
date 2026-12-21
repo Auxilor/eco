@@ -45,8 +45,8 @@ class CustomBlocksOraxen(
             val blockData = OraxenBlocks.getOraxenBlockData(id)
             val hardness: Float = if (blockData != null) {
                 when (val mechanic = OraxenBlocks.getOraxenBlock(blockData)) {
-                    is NoteBlockMechanic -> if (mechanic.hasHardness()) mechanic.hardness.toFloat() else -1f
-                    is StringBlockMechanic -> if (mechanic.hasHardness()) mechanic.hardness.toFloat() else -1f
+                    is NoteBlockMechanic -> if (mechanic.hasHardness()) mechanic.reflectedHardness() else -1f
+                    is StringBlockMechanic -> if (mechanic.hasHardness()) mechanic.reflectedHardness() else -1f
                     else -> -1f
                 }
             } else -1f
@@ -64,5 +64,9 @@ class CustomBlocksOraxen(
                 hardness
             )
         }
+
+        private fun Any.reflectedHardness(): Float =
+            // Returns int or double, depending on the Oraxen version.
+            (javaClass.getMethod("getHardness").invoke(this) as Number).toFloat()
     }
 }
