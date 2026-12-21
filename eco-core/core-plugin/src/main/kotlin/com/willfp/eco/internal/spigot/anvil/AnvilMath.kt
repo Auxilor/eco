@@ -1,5 +1,6 @@
 package com.willfp.eco.internal.spigot.anvil
 
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
@@ -27,9 +28,19 @@ fun Int.infiniteIfNegative() = if (this < 1) Int.MAX_VALUE else this
 fun applyReworkPenalty(repairCost: Int): Int = (repairCost + 1) * 2 - 1
 
 /**
+ * Enchant levels changed between [before] and [after], each counted [costPerLevel] times.
+ *
+ * Every key of [before] must also be in [after], as anvil merges never remove an enchant.
+ *
+ * Examples: {} -> {sharpness=3} at cost 1 -> 3, and at cost 4 -> 12.
+ */
+fun <T> computeEnchantLevelDiff(before: Map<T, Int>, after: Map<T, Int>, costPerLevel: (T) -> Int): Int =
+    abs(after.entries.sumOf { (enchant, level) -> (level - (before[enchant] ?: 0)) * costPerLevel(enchant) })
+
+/**
  * XP cost = enchantLevelDiff^costExponent + unitRepairCost, rounded.
  *
- * [enchantLevelDiff] is the total enchant-level sum added/changed by the merge,
+ * [enchantLevelDiff] is the total enchant-level sum added/changed by the merge, weighted per enchant,
  * [unitRepairCost] is the repair charge: units (e.g. ingots) consumed, or [COMBINE_REPAIR_COST]
  * for a durability merge, and
  * [costExponent] controls how steeply cost scales with enchant level diff (vanilla uses 1.0).

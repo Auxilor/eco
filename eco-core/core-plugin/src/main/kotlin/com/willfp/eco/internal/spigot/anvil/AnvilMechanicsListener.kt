@@ -26,7 +26,6 @@ import org.bukkit.inventory.ItemStack
 import org.bukkit.inventory.meta.Damageable
 import org.bukkit.inventory.meta.EnchantmentStorageMeta
 import java.util.UUID
-import kotlin.math.abs
 import kotlin.math.max
 
 /** Outcome of an anvil merge: null [result]/[xp] fields aren't set unless a merge succeeded. */
@@ -327,13 +326,13 @@ class AnvilMechanicsListener(
                 val currentLevel = outEnchants[enchant]!!
                 val mergedLevel = mergeEnchantLevel(currentLevel, level, handler.maxLevel(enchant))
                 outEnchants[enchant] = mergedLevel
-                appliedLevels += mergedLevel
+                appliedLevels += mergedLevel * handler.anvilCost(enchant)
             } else if (
                 handler.canCombine(enchant, level, left, outEnchants.keys) &&
                 outEnchants.size < settings.enchantLimit.infiniteIfNegative()
             ) {
                 outEnchants[enchant] = level
-                appliedLevels += level
+                appliedLevels += level * handler.anvilCost(enchant)
             } else {
                 rejectedEnchants++
             }
@@ -371,7 +370,7 @@ class AnvilMechanicsListener(
             }
         }
 
-        val enchantLevelDiff = abs(leftEnchants.values.sum() - outEnchants.values.sum())
+        val enchantLevelDiff = computeEnchantLevelDiff(leftEnchants, outEnchants, handler::anvilCost)
             .takeIf { it > 0 }
             ?: appliedLevels
         val xpCost = computeXpCost(enchantLevelDiff, unitRepairCost + combineRepairCost, settings.costExponent)

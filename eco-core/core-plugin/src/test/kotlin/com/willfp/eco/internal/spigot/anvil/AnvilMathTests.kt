@@ -40,6 +40,16 @@ internal class AnvilMathTests {
     }
 
     @Test
+    fun levelDiffUsesEnchantCost() {
+        val before = mapOf("sharpness" to 2)
+        val after = mapOf("sharpness" to 3, "mending" to 1)
+
+        Assertions.assertEquals(2, computeEnchantLevelDiff(before, after) { 1 }, "unweighted")
+        Assertions.assertEquals(5, computeEnchantLevelDiff(before, after) { if (it == "mending") 4 else 1 }, "weighted")
+        Assertions.assertEquals(0, computeEnchantLevelDiff(before, before) { 4 }, "no change -> 0")
+    }
+
+    @Test
     fun mergeLevelRules() {
         Assertions.assertEquals(3, mergeEnchantLevel(2, 2, 5), "equal -> +1")
         Assertions.assertEquals(5, mergeEnchantLevel(5, 5, 5), "equal at max stays")
