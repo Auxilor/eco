@@ -48,7 +48,7 @@ public record TargetGoalNonTameRandom(
         @Nullable
         public TargetGoalNonTameRandom deserialize(@NotNull final Config config) {
             if (!(
-                    config.has("targetClass")
+                    config.has("target")
                             && config.has("checkVisibility")
             )) {
                 return null;
