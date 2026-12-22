@@ -43,9 +43,14 @@ class ExperienceBarTicker(
         )?.cancel()
     }
 
-    @EventHandler
+    /**
+     * The first experience packet is sent after this event, so updating here stops real experience
+     * from flashing.
+     */
+    @EventHandler(priority = EventPriority.MONITOR)
     fun onJoin(event: PlayerJoinEvent) {
         start(event.player)
+        service.update(event.player)
     }
 
     @EventHandler
