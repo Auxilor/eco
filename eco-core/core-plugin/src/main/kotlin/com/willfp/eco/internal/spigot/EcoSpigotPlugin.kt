@@ -237,6 +237,8 @@ import com.willfp.eco.internal.spigot.integrations.shop.ShopZShop
 import com.willfp.eco.internal.spigot.proxies.FastItemStackFactoryProxy
 import com.willfp.eco.internal.spigot.proxies.PacketHandlerProxy
 import com.willfp.eco.internal.spigot.proxies.ThrownTridentProxy
+import com.willfp.eco.internal.spigot.recipes.BukkitRecipeChangeListener
+import com.willfp.eco.internal.spigot.recipes.BukkitRecipeChangeListenerPaper
 import com.willfp.eco.internal.spigot.recipes.CraftingRecipeListener
 import com.willfp.eco.internal.spigot.recipes.StackedRecipeListener
 import com.willfp.eco.internal.spigot.recipes.listeners.ComplexInComplex
@@ -739,6 +741,7 @@ abstract class EcoSpigotPlugin : EcoPlugin() {
             EntityDeathByEntityListeners(this),
             CraftingRecipeListener(this),
             StackedRecipeListener(this),
+            BukkitRecipeChangeListener,
             WorkstationRecipeListener(this),
             SmeltingFuelListener(),
             brewingPacketHandler,
@@ -764,6 +767,7 @@ abstract class EcoSpigotPlugin : EcoPlugin() {
             listeners.add(PlayerJumpListenersPaper())
             listeners.add(NaturalExpGainListenersPaper())
             listeners.add(ArmorListenerPaper())
+            listeners.add(BukkitRecipeChangeListenerPaper)
             listeners.add(this.getProxy(ThrownTridentProxy::class.java).getListener())
         } else {
             listeners.add(PlayerJumpListenersSpigot())
