@@ -25,6 +25,8 @@ import com.willfp.eco.core.enchant.CustomEnchantment;
 import com.willfp.eco.core.enchant.VanillaEnchantmentOverrides;
 import com.willfp.eco.core.entities.ai.EntityController;
 import com.willfp.eco.core.events.EventManager;
+import com.willfp.eco.core.experience.ExperienceBar;
+import com.willfp.eco.core.experience.ExperienceBarProvider;
 import com.willfp.eco.core.extensions.ExtensionLoader;
 import com.willfp.eco.core.factory.MetadataValueFactory;
 import com.willfp.eco.core.factory.NamespacedKeyFactory;
@@ -677,6 +679,28 @@ public interface Eco {
      * @param player The player.
      */
     void refreshPersistentActionBar(@NotNull Player player);
+
+    /**
+     * Register an experience bar.
+     *
+     * @param plugin   The plugin that owns the bar.
+     * @param id       The ID of the bar, unique within the plugin.
+     * @param priority The priority. Higher priorities show over lower ones.
+     * @param provider The provider of the bar.
+     * @return The bar.
+     */
+    @NotNull
+    ExperienceBar registerExperienceBar(@NotNull EcoPlugin plugin,
+                                        @NotNull String id,
+                                        int priority,
+                                        @NotNull ExperienceBarProvider provider);
+
+    /**
+     * Render a player's experience bar now. Call this from the player's own thread.
+     *
+     * @param player The player.
+     */
+    void refreshExperienceBar(@NotNull Player player);
 
     /**
      * Show a temporary boss bar to a player.

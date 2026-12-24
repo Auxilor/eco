@@ -10,6 +10,8 @@ import com.willfp.eco.core.entities.ai.EntityController
 import com.willfp.eco.core.bstats.EcoMetricsChart
 import com.willfp.eco.core.enchant.CustomEnchantment
 import com.willfp.eco.core.enchant.VanillaEnchantmentOverrides
+import com.willfp.eco.core.experience.ExperienceBar
+import com.willfp.eco.core.experience.ExperienceBarProvider
 import com.willfp.eco.core.integrations.anticheat.AnticheatManager
 import com.willfp.eco.core.integrations.antigrief.AntigriefManager
 import com.willfp.eco.core.integrations.customitems.CustomItemsManager
@@ -354,6 +356,7 @@ class EcoImpl : EcoSpigotPlugin(), Eco {
         loadedEcoPlugins.remove(plugin.name.lowercase())
 
         persistentActionBars.unregisterAll(plugin)
+        experienceBars.unregisterAll(plugin)
         temporaryBossBars.unregisterAll(plugin)
         ThrownTridents.unregisterModelProvider(plugin)
 
@@ -493,6 +496,17 @@ class EcoImpl : EcoSpigotPlugin(), Eco {
 
     override fun refreshPersistentActionBar(player: Player) =
         persistentActionBars.refresh(player)
+
+    override fun registerExperienceBar(
+        plugin: EcoPlugin,
+        id: String,
+        priority: Int,
+        provider: ExperienceBarProvider
+    ): ExperienceBar = experienceBars.register(plugin, id, priority, provider)
+
+    override fun refreshExperienceBar(player: Player) {
+        experienceBars.update(player)
+    }
 
     override fun showTemporaryBossBar(plugin: EcoPlugin, player: Player, id: String, bar: TemporaryBossBar) {
         temporaryBossBars.show(plugin, player, id, bar)

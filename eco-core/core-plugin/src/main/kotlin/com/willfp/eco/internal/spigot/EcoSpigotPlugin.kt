@@ -151,6 +151,8 @@ import com.willfp.eco.internal.price.PriceFactoryXPLevels
 import com.willfp.eco.internal.spigot.actionbar.PersistentActionBarService
 import com.willfp.eco.internal.spigot.actionbar.PersistentActionBarTicker
 import com.willfp.eco.internal.spigot.bossbar.TemporaryBossBarService
+import com.willfp.eco.internal.spigot.experience.ExperienceBarService
+import com.willfp.eco.internal.spigot.experience.ExperienceBarTicker
 import com.willfp.eco.internal.spigot.anvil.AnvilMechanicsListener
 import com.willfp.eco.internal.spigot.arrows.ArrowDataListener
 import com.willfp.eco.internal.spigot.data.BlockDestroyListener
@@ -299,6 +301,13 @@ abstract class EcoSpigotPlugin : EcoPlugin() {
     val persistentActionBars = PersistentActionBarService(this.logger)
 
     private val persistentActionBarTicker = PersistentActionBarTicker(this, persistentActionBars)
+
+    /**
+     * Picks what every player's experience bar shows.
+     */
+    val experienceBars = ExperienceBarService(this.logger)
+
+    private val experienceBarTicker = ExperienceBarTicker(this, experienceBars)
 
     /**
      * Shows and expires temporary boss bars.
@@ -544,6 +553,7 @@ abstract class EcoSpigotPlugin : EcoPlugin() {
         CollatedRunnable(this)
 
         persistentActionBarTicker.startAll()
+        experienceBarTicker.startAll()
 
         this.scheduler.global().runTimer(
             TemporaryBossBarService.TICK_INTERVAL,
@@ -757,7 +767,8 @@ abstract class EcoSpigotPlugin : EcoPlugin() {
             UngrindablePatch,
             SpiderClimbing,
             UnconsumablePatch,
-            persistentActionBarTicker
+            persistentActionBarTicker,
+            experienceBarTicker
         )
 
         if (Prerequisite.HAS_PAPER.isMet) {

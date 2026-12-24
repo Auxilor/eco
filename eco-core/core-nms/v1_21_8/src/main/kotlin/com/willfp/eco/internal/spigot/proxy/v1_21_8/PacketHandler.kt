@@ -5,6 +5,7 @@ import com.willfp.eco.core.packet.PacketListener
 import com.willfp.eco.internal.spigot.EcoSpigotPlugin
 import com.willfp.eco.internal.spigot.proxies.PacketHandlerProxy
 import com.willfp.eco.internal.spigot.proxy.common.packet.PacketActionBarDetection
+import com.willfp.eco.internal.spigot.proxy.common.packet.PacketExperienceBar
 import com.willfp.eco.internal.spigot.proxy.common.packet.PacketSeenAdvancements
 import com.willfp.eco.internal.spigot.proxy.common.packet.display.PacketHeldItemSlot
 import com.willfp.eco.internal.spigot.proxy.common.packet.display.PacketRenameItem
@@ -56,6 +57,7 @@ class PacketHandler : PacketHandlerProxy {
             PacketContainerClick,
             PacketSetCursorItem,
             PacketActionBarDetection((plugin as EcoSpigotPlugin).persistentActionBars),
+            PacketExperienceBar(plugin.experienceBars),
             PacketSeenAdvancements
         )
     }
