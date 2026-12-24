@@ -39,7 +39,7 @@ class ExperienceBarTicker(
             plugin.scheduler.on(player).runTimer(
                 ExperienceBarService.TICK_INTERVAL,
                 ExperienceBarService.TICK_INTERVAL
-            ) { service.update(player) }
+            ) { service.setSuspended(player, player.openInventory.type in levelCostMenus) }
         )?.cancel()
     }
 
