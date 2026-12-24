@@ -215,6 +215,15 @@ class LevelExperienceBarTests {
     }
 
     @Test
+    fun `new fixed id hides old gain`() {
+        load()
+        bar.onGain(player, "a")
+        load("skill" to "b")
+
+        assertNull(shown())
+    }
+
+    @Test
     fun `permanent shows last gained`() {
         load("mode" to "permanent")
         assertNull(shown())

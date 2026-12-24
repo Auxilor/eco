@@ -97,7 +97,7 @@ class LevelExperienceBar internal constructor(
 
         gains.values.removeIf { it.endsAt <= now }
 
-        if (fixedId == null || fixedId == id) {
+        if (isAllowed(id)) {
             gains[player.uniqueId] = Gain(id, now + duration)
         }
 
@@ -115,7 +115,9 @@ class LevelExperienceBar internal constructor(
         fixedId ?: source.permanentId(player, lastGained.read(player))
 
     private fun temporaryId(player: Player): String? =
-        gains[player.uniqueId]?.takeIf { clock() < it.endsAt }?.id
+        gains[player.uniqueId]?.takeIf { clock() < it.endsAt && isAllowed(it.id) }?.id
+
+    private fun isAllowed(id: String): Boolean = fixedId.let { it == null || it == id }
 
     private fun displayOf(player: Player, id: String?): ExperienceBarDisplay? =
         id?.takeIf { source.exists(it) }?.let { source.display(player, it) }
