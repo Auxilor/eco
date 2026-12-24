@@ -34,8 +34,8 @@ fun applyReworkPenalty(repairCost: Int): Int = (repairCost + 1) * 2 - 1
  *
  * Examples: {} -> {sharpness=3} at cost 1 -> 3, and at cost 4 -> 12.
  */
-fun <T> computeEnchantLevelDiff(before: Map<T, Int>, after: Map<T, Int>, costPerLevel: (T) -> Int): Int =
-    abs(after.entries.sumOf { (enchant, level) -> (level - (before[enchant] ?: 0)) * costPerLevel(enchant) })
+fun <T> computeEnchantLevelDiff(before: Map<T, Int>, after: Map<T, Int>, costPerLevel: (T) -> Int): Long =
+    abs(after.entries.sumOf { (enchant, level) -> (level - (before[enchant] ?: 0)).toLong() * costPerLevel(enchant) })
 
 /**
  * XP cost = enchantLevelDiff^costExponent + unitRepairCost, rounded.
@@ -48,7 +48,7 @@ fun <T> computeEnchantLevelDiff(before: Map<T, Int>, after: Map<T, Int>, costPer
  * Examples: enchantLevelDiff=2, unitRepairCost=0, costExponent=1.0 -> 2.
  * enchantLevelDiff=3, unitRepairCost=1, costExponent=1.0 -> 4.
  */
-fun computeXpCost(enchantLevelDiff: Int, unitRepairCost: Int, costExponent: Double): Int =
+fun computeXpCost(enchantLevelDiff: Long, unitRepairCost: Int, costExponent: Double): Int =
     (enchantLevelDiff.toDouble().pow(costExponent) + unitRepairCost).roundToInt()
 
 /**
@@ -62,7 +62,7 @@ fun computeXpCost(enchantLevelDiff: Int, unitRepairCost: Int, costExponent: Doub
  * priorWork=3, renameCost=0, mergePrice=2 -> 5.
  */
 fun computeAnvilCost(priorWork: Int, renameCost: Int, mergePrice: Int): Int =
-    priorWork + renameCost + mergePrice
+    (priorWork.toLong() + renameCost + mergePrice).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
 
 /**
  * Per-enchant merge rule for an enchant already present on the target.

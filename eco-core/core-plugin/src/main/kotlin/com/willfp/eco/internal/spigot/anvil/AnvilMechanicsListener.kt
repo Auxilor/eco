@@ -318,7 +318,7 @@ class AnvilMechanicsListener(
         val leftEnchants = left.fast().getEnchants(true)
         val rightEnchants = right.fast().getEnchants(true)
         val outEnchants = leftEnchants.toMutableMap()
-        var appliedLevels = 0
+        var appliedLevels = 0L
         var rejectedEnchants = 0
 
         for ((enchant, level) in rightEnchants) {
@@ -326,13 +326,13 @@ class AnvilMechanicsListener(
                 val currentLevel = outEnchants[enchant]!!
                 val mergedLevel = mergeEnchantLevel(currentLevel, level, handler.maxLevel(enchant))
                 outEnchants[enchant] = mergedLevel
-                appliedLevels += mergedLevel * handler.anvilCost(enchant)
+                appliedLevels += mergedLevel.toLong() * handler.anvilCost(enchant)
             } else if (
                 handler.canCombine(enchant, level, left, outEnchants.keys) &&
                 outEnchants.size < settings.enchantLimit.infiniteIfNegative()
             ) {
                 outEnchants[enchant] = level
-                appliedLevels += level * handler.anvilCost(enchant)
+                appliedLevels += level.toLong() * handler.anvilCost(enchant)
             } else {
                 rejectedEnchants++
             }
