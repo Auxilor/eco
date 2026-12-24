@@ -41,6 +41,10 @@ final class BukkitRecipeIndex {
         this.source = source;
     }
 
+    /**
+     * Get the recipes that make an item, using the same check as Bukkit: the type and durability
+     * have to match, and a durability of -1 matches any.
+     */
     @NotNull
     @SuppressWarnings("deprecation")
     List<Recipe> getRecipesFor(@NotNull final ItemStack result) {
@@ -48,7 +52,6 @@ final class BukkitRecipeIndex {
         short durability = result.getDurability();
 
         for (Recipe recipe : this.getRecipes().getOrDefault(result.getType(), List.of())) {
-            // Same check as Bukkit, where -1 matches any durability.
             if (durability == -1 || durability == recipe.getResult().getDurability()) {
                 matches.add(recipe);
             }

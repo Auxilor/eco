@@ -712,9 +712,11 @@ class EcoImpl : EcoSpigotPlugin(), Eco {
     override fun getOpenMenu(player: Player) =
         player.renderedInventory?.menu
 
+    /**
+     * Invalidates the recipe lookup here rather than in [Recipes], as Folia may add the recipe later.
+     */
     override fun addBukkitRecipeNoResend(recipe: Recipe) = onGlobalRegion {
         this.getProxy(CommonsInitializerProxy::class.java).addBukkitRecipeNoResend(recipe)
-        // Here rather than in Recipes, as Folia may run this block later.
         Recipes.invalidateBukkitRecipes()
     }
 

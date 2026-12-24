@@ -13,12 +13,12 @@ import org.bukkit.event.server.PluginEnableEvent
  */
 object BukkitRecipeChangeListener : Listener {
     @EventHandler(priority = EventPriority.LOWEST)
-    fun handle(event: PluginEnableEvent) {
+    fun handle(ignored: PluginEnableEvent) {
         Recipes.invalidateBukkitRecipes()
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
-    fun handle(event: PluginDisableEvent) {
+    fun handle(ignored: PluginDisableEvent) {
         Recipes.invalidateBukkitRecipes()
     }
 }
@@ -28,7 +28,7 @@ object BukkitRecipeChangeListener : Listener {
  */
 object BukkitRecipeChangeListenerPaper : Listener {
     @EventHandler(priority = EventPriority.LOWEST)
-    fun handle(event: ServerResourcesReloadedEvent) {
+    fun handle(ignored: ServerResourcesReloadedEvent) {
         Recipes.invalidateBukkitRecipes()
     }
 }
