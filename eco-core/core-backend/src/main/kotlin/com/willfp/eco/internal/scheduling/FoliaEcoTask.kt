@@ -74,6 +74,16 @@ class FoliaEcoTask(
         }
     }
 
+    /**
+     * Wrap a retirement action. Folia runs it in place of the task when the entity is
+     * removed first, so the task has to deregister itself here too.
+     */
+    fun wrapRetired(retired: Runnable): Runnable = Runnable {
+        cancelRequested = true
+        registry.remove(this)
+        retired.run()
+    }
+
     override fun cancel() {
         cancelRequested = true
         handle?.cancel()

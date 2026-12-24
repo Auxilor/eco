@@ -1,12 +1,15 @@
 package com.willfp.eco.internal.scheduling
 
 import com.willfp.eco.core.EcoPlugin
+import com.willfp.eco.core.scheduling.EcoTask
 import io.papermc.paper.threadedregions.scheduler.EntityScheduler
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.slot
 import io.mockk.verify
 import java.util.concurrent.ConcurrentHashMap
+import java.util.function.Consumer
 import org.bukkit.entity.Entity
 import org.junit.jupiter.api.Assertions
 import org.junit.jupiter.api.BeforeEach
@@ -69,12 +72,77 @@ internal class FoliaEntityTaskContextTests {
     }
 
     @Test
-    fun `the retirement action is passed to folia`() {
-        val retired = Runnable { }
+    fun `later retirement fires action`() {
+        val retired = slot<Runnable>()
+        every { entityScheduler.run(any(), any(), capture(retired)) } returns mockk<ScheduledTask>(relaxed = true)
+        var fired = false
 
-        context().onRetired(retired).run(runnable)
+        context().onRetired { fired = true }.run(runnable)
+        retired.captured.run()
 
-        verify { entityScheduler.run(plugin, any(), retired) }
+        Assertions.assertTrue(fired)
+    }
+
+    @Test
+    fun `later retirement drops a task`() {
+        val retired = slot<Runnable>()
+        every { entityScheduler.run(any(), any(), capture(retired)) } returns mockk<ScheduledTask>(relaxed = true)
+
+        val task = context().run(runnable)
+        retired.captured.run()
+
+        Assertions.assertTrue(registry.isEmpty())
+        Assertions.assertTrue(task.isCancelled)
+    }
+
+    @Test
+    fun `later retirement drops a delay`() {
+        val retired = slot<Runnable>()
+        every {
+            entityScheduler.runDelayed(any(), any(), capture(retired), any())
+        } returns mockk<ScheduledTask>(relaxed = true)
+
+        context().runLater(runnable, 20L)
+        retired.captured.run()
+
+        Assertions.assertTrue(registry.isEmpty())
+    }
+
+    @Test
+    fun `later retirement drops a timer`() {
+        val retired = slot<Runnable>()
+        every {
+            entityScheduler.runAtFixedRate(any(), any(), capture(retired), any(), any())
+        } returns mockk<ScheduledTask>(relaxed = true)
+
+        context().runTimer(runnable, 1L, 1L)
+        retired.captured.run()
+
+        Assertions.assertTrue(registry.isEmpty())
+    }
+
+    @Test
+    fun `retirement drops a self timer`() {
+        val retired = slot<Runnable>()
+        every {
+            entityScheduler.runAtFixedRate(any(), any(), capture(retired), any(), any())
+        } returns mockk<ScheduledTask>(relaxed = true)
+
+        context().runTimer(Consumer<EcoTask> { }, 1L, 1L)
+        retired.captured.run()
+
+        Assertions.assertTrue(registry.isEmpty())
+    }
+
+    @Test
+    fun `a throwing action still drops`() {
+        val retired = slot<Runnable>()
+        every { entityScheduler.run(any(), any(), capture(retired)) } returns mockk<ScheduledTask>(relaxed = true)
+
+        context().onRetired { error("retired") }.run(runnable)
+
+        Assertions.assertThrows(IllegalStateException::class.java) { retired.captured.run() }
+        Assertions.assertTrue(registry.isEmpty())
     }
 
     @Test

@@ -50,7 +50,7 @@ class EcoSchedulerFolia(
     override fun async(): AsyncTaskContext = async
 
     override fun cancelAll() {
-        for (task in registry.toList()) {
+        for (task in registry) {
             task.cancel()
         }
 

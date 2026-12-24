@@ -43,7 +43,7 @@ class FoliaEntityTaskContext(
     }
 
     override fun run(runnable: Runnable): EcoTask = submit(false) { task ->
-        entity.scheduler.run(plugin, task.wrap(runnable), retired)
+        entity.scheduler.run(plugin, task.wrap(runnable), task.wrapRetired(retired))
     }
 
     override fun runLater(runnable: Runnable, ticksLater: Long): EcoTask {
@@ -52,7 +52,7 @@ class FoliaEntityTaskContext(
         }
 
         return submit(false) { task ->
-            entity.scheduler.runDelayed(plugin, task.wrap(runnable), retired, ticksLater)
+            entity.scheduler.runDelayed(plugin, task.wrap(runnable), task.wrapRetired(retired), ticksLater)
         }
     }
 
@@ -61,7 +61,7 @@ class FoliaEntityTaskContext(
             entity.scheduler.runAtFixedRate(
                 plugin,
                 task.wrap(runnable),
-                retired,
+                task.wrapRetired(retired),
                 delay.coerceAtLeast(1),
                 repeat.coerceAtLeast(1)
             )
@@ -72,7 +72,7 @@ class FoliaEntityTaskContext(
             entity.scheduler.runAtFixedRate(
                 plugin,
                 task.wrapSelf(runnable),
-                retired,
+                task.wrapRetired(retired),
                 delay.coerceAtLeast(1),
                 repeat.coerceAtLeast(1)
             )
