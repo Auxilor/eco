@@ -22,6 +22,8 @@ class ExperienceBarService(
         it.sendExperienceChange(it.exp.coerceIn(minimumValue = 0f, maximumValue = 1f), it.level)
     }
 ) {
+    private val registryLock = Any()
+
     private val bars = ConcurrentHashMap<NamespacedKey, EcoExperienceBar>()
 
     private val failedBars: MutableSet<NamespacedKey> = ConcurrentHashMap.newKeySet()
@@ -48,22 +50,28 @@ class ExperienceBarService(
             this
         )
 
-        bars[bar.key] = bar
-        failedBars.remove(bar.key)
-        reorder()
+        synchronized(registryLock) {
+            bars[bar.key] = bar
+            failedBars.remove(bar.key)
+            reorder()
+        }
 
         return bar
     }
 
     fun unregister(bar: EcoExperienceBar) {
-        if (bars.remove(bar.key, bar)) {
-            reorder()
+        synchronized(registryLock) {
+            if (bars.remove(bar.key, bar)) {
+                reorder()
+            }
         }
     }
 
     fun unregisterAll(plugin: EcoPlugin) {
-        if (bars.values.removeIf { it.plugin == plugin }) {
-            reorder()
+        synchronized(registryLock) {
+            if (bars.values.removeIf { it.plugin == plugin }) {
+                reorder()
+            }
         }
     }
 
