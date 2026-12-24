@@ -39,6 +39,17 @@ interface AnvilHandler {
     fun maxLevel(enchant: Enchantment): Int = enchant.maxLevel
 
     /**
+     * How many levels each level of [enchant] counts as when pricing a merge, before
+     * [AnvilSettings.costExponent] is applied.
+     *
+     * Defaults to 1, i.e. every enchantment costs the same.
+     *
+     * @param enchant The enchantment.
+     * @return The cost per level, at least 1.
+     */
+    fun anvilCost(enchant: Enchantment): Int = 1
+
+    /**
      * If true, the anvil produces no result (e.g. a curse blocking combination).
      *
      * Defaults to false, i.e. nothing is blocked.
