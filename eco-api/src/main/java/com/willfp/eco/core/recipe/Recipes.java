@@ -16,6 +16,7 @@ import com.willfp.eco.util.NamespacedKeyUtils;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.event.inventory.CraftItemEvent;
@@ -52,6 +53,11 @@ public final class Recipes {
      * Used to batch multiple registrations together.
      */
     private static long lastScheduledRegistration = 0L;
+
+    /**
+     * The server's recipes, indexed by result.
+     */
+    private static final BukkitRecipeIndex BUKKIT_RECIPES = new BukkitRecipeIndex(Bukkit::recipeIterator);
 
     /**
      * Register a recipe in eco's own recipe registry, replacing any recipe already
@@ -323,6 +329,33 @@ public final class Recipes {
             lastScheduledRegistration = System.currentTimeMillis();
         }
         return result;
+    }
+
+    /**
+     * Get all recipes on the server, including vanilla ones, that make an item.
+     * <p>
+     * Returns the same recipes as {@link Bukkit#getRecipesFor(ItemStack)}, which reads every
+     * recipe on the server on each call. This only reads them on the first lookup after they
+     * change, so use it when looking up many items.
+     * <p>
+     * Recipes added or removed through eco show up immediately. If you change recipes directly
+     * with Bukkit, call {@link #invalidateBukkitRecipes()} afterwards.
+     *
+     * @param result The item, matched by type and durability.
+     * @return The recipes. They are shared between callers, so don't modify them.
+     */
+    @NotNull
+    public static List<Recipe> getBukkitRecipesFor(@NotNull final ItemStack result) {
+        return BUKKIT_RECIPES.getRecipesFor(result);
+    }
+
+    /**
+     * Make the next {@link #getBukkitRecipesFor(ItemStack)} call read the server's recipes again.
+     * <p>
+     * Only needed after changing recipes without going through eco.
+     */
+    public static void invalidateBukkitRecipes() {
+        BUKKIT_RECIPES.invalidate();
     }
 
     /**

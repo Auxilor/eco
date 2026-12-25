@@ -47,6 +47,7 @@ import com.willfp.eco.core.leaderboard.PlayerbaseTally
 import com.willfp.eco.core.leaderboard.TallyProvider
 import com.willfp.eco.core.packet.Packet
 import com.willfp.eco.core.placeholder.context.PlaceholderContext
+import com.willfp.eco.core.recipe.Recipes
 import com.willfp.eco.core.scheduling.Scheduler
 import com.willfp.eco.core.version.Version
 import com.willfp.eco.internal.EcoPropsParser
@@ -725,8 +726,12 @@ class EcoImpl : EcoSpigotPlugin(), Eco {
     override fun getOpenMenu(player: Player) =
         player.renderedInventory?.menu
 
+    /**
+     * Invalidates the recipe lookup here rather than in [Recipes], as Folia may add the recipe later.
+     */
     override fun addBukkitRecipeNoResend(recipe: Recipe) = onGlobalRegion {
         this.getProxy(CommonsInitializerProxy::class.java).addBukkitRecipeNoResend(recipe)
+        Recipes.invalidateBukkitRecipes()
     }
 
     override fun reloadBukkitRecipes() = onGlobalRegion {
@@ -741,7 +746,11 @@ class EcoImpl : EcoSpigotPlugin(), Eco {
     // called off the global region on Folia. See task-19-report.md.
     override fun removeBukkitRecipeNoResend(key: NamespacedKey): Boolean {
         warnIfNotGlobalRegion("Removing a recipe without resending it")
-        return this.getProxy(CommonsInitializerProxy::class.java).removeBukkitRecipeNoResend(key)
+        val removed = this.getProxy(CommonsInitializerProxy::class.java).removeBukkitRecipeNoResend(key)
+        if (removed) {
+            Recipes.invalidateBukkitRecipes()
+        }
+        return removed
     }
 
     private var batchDepth = 0
