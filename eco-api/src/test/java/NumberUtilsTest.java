@@ -10,6 +10,13 @@ public class NumberUtilsTest {
     }
 
     @Test
+    public void testFormatRoundsAcrossWholeNumbers() {
+        Assertions.assertEquals("2", NumberUtils.format(1.999D));
+        Assertions.assertEquals("-2", NumberUtils.format(-1.999D));
+        Assertions.assertEquals("0", NumberUtils.format(-0.001D));
+    }
+
+    @Test
     public void testLog2() {
         Assertions.assertEquals(1, NumberUtils.log2(2));
     }
