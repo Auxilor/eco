@@ -94,6 +94,22 @@ public class LegacyToMiniMessageTest {
     }
 
     @Test
+    public void testBackslashBeforeNewlineInQuotedArgument() {
+        Assertions.assertEquals(
+                "<aqua><hover:show_text:'line\\\n<green>Tip</green>'>Hover</hover></aqua> after",
+                LegacyToMiniMessage.convert("§b<hover:show_text:'line\\\n§aTip'>Hover</hover> after")
+        );
+    }
+
+    @Test
+    public void testApostropheInUnquotedArgument() {
+        Assertions.assertEquals(
+                "<green><click:suggest_command:don't>A</click></green>B",
+                LegacyToMiniMessage.convert("§a<click:suggest_command:don't>A</click>B")
+        );
+    }
+
+    @Test
     public void testUnknownCodesAreKept() {
         Assertions.assertEquals("§zText", LegacyToMiniMessage.convert("§zText"));
     }

@@ -47,7 +47,7 @@ final class LegacyToMiniMessage {
      * Quoted MiniMessage tag arguments, which hold text of their own.
      */
     private static final Pattern QUOTED_ARGUMENT_PATTERN = Pattern.compile(
-            "'((?:[^'\\\\]|\\\\.)*+)'|\"((?:[^\"\\\\]|\\\\.)*+)\""
+            ":(?:'((?:[^'\\\\]|\\\\.)*+)'|\"((?:[^\"\\\\]|\\\\.)*+)\")", Pattern.DOTALL
     );
 
     /**
@@ -235,9 +235,9 @@ final class LegacyToMiniMessage {
             this.builder.append('<');
 
             while (matcher.find()) {
-                char quote = matcher.group().charAt(0);
+                char quote = matcher.group().charAt(1);
                 String argument = matcher.group(1) != null ? matcher.group(1) : matcher.group(2);
-                matcher.appendReplacement(this.builder, Matcher.quoteReplacement(quote + convert(argument) + quote));
+                matcher.appendReplacement(this.builder, Matcher.quoteReplacement(":" + quote + convert(argument) + quote));
             }
 
             matcher.appendTail(this.builder);
@@ -262,8 +262,8 @@ final class LegacyToMiniMessage {
                 if (character == '>') {
                     return i;
                 }
-                if (character == '\'' || character == '"') {
-                    Matcher argument = QUOTED_ARGUMENT_PATTERN.matcher(this.legacy).region(i, this.legacy.length());
+                if ((character == '\'' || character == '"') && this.legacy.charAt(i - 1) == ':') {
+                    Matcher argument = QUOTED_ARGUMENT_PATTERN.matcher(this.legacy).region(i - 1, this.legacy.length());
                     if (!argument.lookingAt()) {
                         return -1;
                     }
