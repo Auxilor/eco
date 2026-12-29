@@ -46,7 +46,9 @@ final class LegacyToMiniMessage {
     /**
      * Quoted MiniMessage tag arguments, which hold text of their own.
      */
-    private static final Pattern QUOTED_ARGUMENT_PATTERN = Pattern.compile("'([^']*)'|\"([^\"]*)\"");
+    private static final Pattern QUOTED_ARGUMENT_PATTERN = Pattern.compile(
+            "'((?:[^'\\\\]|\\\\.)*+)'|\"((?:[^\"\\\\]|\\\\.)*+)\""
+    );
 
     /**
      * Sprite and player head tags.
@@ -198,7 +200,7 @@ final class LegacyToMiniMessage {
          * @return The number of characters this wrote or dropped, or 0 to copy the tag as text.
          */
         private int userTag(final int start) {
-            int end = this.legacy.indexOf('>', start);
+            int end = this.tagEnd(start);
 
             if (end < 0 || (start > 0 && this.legacy.charAt(start - 1) == '\\')) {
                 return 0;
@@ -246,6 +248,29 @@ final class LegacyToMiniMessage {
             }
 
             return end - start + 1;
+        }
+
+        /**
+         * Find the closing bracket outside quoted arguments, which may contain nested tags.
+         *
+         * @param start The index of the opening bracket.
+         * @return The closing bracket index, or -1 for an incomplete tag.
+         */
+        private int tagEnd(final int start) {
+            for (int i = start + 1; i < this.legacy.length(); i++) {
+                char character = this.legacy.charAt(i);
+                if (character == '>') {
+                    return i;
+                }
+                if (character == '\'' || character == '"') {
+                    Matcher argument = QUOTED_ARGUMENT_PATTERN.matcher(this.legacy).region(i, this.legacy.length());
+                    if (!argument.lookingAt()) {
+                        return -1;
+                    }
+                    i = argument.end() - 1;
+                }
+            }
+            return -1;
         }
 
         /**

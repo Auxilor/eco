@@ -78,6 +78,22 @@ public class LegacyToMiniMessageTest {
     }
 
     @Test
+    public void testNestedTagsStayInsideHoverText() {
+        Assertions.assertEquals(
+                "<hover:show_text:'<bold>Tip</bold> <green>Ready</green>'>Hover</hover>",
+                LegacyToMiniMessage.convert("<hover:show_text:'<bold>Tip</bold> §aReady'>Hover</hover>")
+        );
+        Assertions.assertEquals(
+                "<hover:show_text:\"2 > 1 <red>Hi</red>\">Hover</hover>",
+                LegacyToMiniMessage.convert("<hover:show_text:\"2 > 1 §cHi\">Hover</hover>")
+        );
+        Assertions.assertEquals(
+                "<hover:show_text:'It\\'s <bold>here</bold> <red>Hi</red>'>Hover</hover>",
+                LegacyToMiniMessage.convert("<hover:show_text:'It\\'s <bold>here</bold> §cHi'>Hover</hover>")
+        );
+    }
+
+    @Test
     public void testUnknownCodesAreKept() {
         Assertions.assertEquals("§zText", LegacyToMiniMessage.convert("§zText"));
     }
