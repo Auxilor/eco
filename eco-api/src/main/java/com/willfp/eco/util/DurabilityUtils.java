@@ -56,20 +56,15 @@ public final class DurabilityUtils {
         PlayerItemDamageEvent event3 = new PlayerItemDamageEvent(player, item, damage);
         Bukkit.getPluginManager().callEvent(event3);
 
-        if (!event3.isCancelled()) {
-            int damage2 = event3.getDamage();
-            meta.setDamage(meta.getDamage() + damage2);
+        if (event3.isCancelled()) {
+            return;
+        }
 
-            if (meta.getDamage() >= item.getType().getMaxDurability()) {
-                meta.setDamage(item.getType().getMaxDurability());
-                item.setItemMeta((ItemMeta) meta);
-                PlayerItemBreakEvent event = new PlayerItemBreakEvent(player, item);
-                Bukkit.getPluginManager().callEvent(event);
-                item.setType(Material.AIR);
-                player.playSound(player.getLocation(), Sound.ENTITY_ITEM_BREAK, SoundCategory.BLOCKS, 1, 1);
-            } else {
-                item.setItemMeta((ItemMeta) meta);
-            }
+        if (applyDamage(item, meta, event3.getDamage(), true)) {
+            PlayerItemBreakEvent event = new PlayerItemBreakEvent(player, item);
+            Bukkit.getPluginManager().callEvent(event);
+            item.setType(Material.AIR);
+            player.playSound(player.getLocation(), Sound.ENTITY_ITEM_BREAK, SoundCategory.BLOCKS, 1, 1);
         }
     }
 
@@ -106,14 +101,8 @@ public final class DurabilityUtils {
 
         // Suppression because when I fix it, it causes weird compile bugs.
         @SuppressWarnings("PatternVariableCanBeUsed") Damageable meta = (Damageable) item.getItemMeta();
-        meta.setDamage(meta.getDamage() + damage);
-
-        if (meta.getDamage() >= item.getType().getMaxDurability()) {
-            meta.setDamage(item.getType().getMaxDurability());
-            item.setItemMeta((ItemMeta) meta);
+        if (applyDamage(item, meta, damage, true)) {
             item.setType(Material.AIR);
-        } else {
-            item.setItemMeta((ItemMeta) meta);
         }
     }
 
@@ -149,14 +138,21 @@ public final class DurabilityUtils {
         Bukkit.getPluginManager().callEvent(event3);
 
         if (!event3.isCancelled()) {
-            int damage2 = event3.getDamage();
-            meta.setDamage(meta.getDamage() + damage2);
-
-            if (meta.getDamage() >= item.getType().getMaxDurability()) {
-                meta.setDamage(item.getType().getMaxDurability() - 1);
-            }
-            item.setItemMeta((ItemMeta) meta);
+            applyDamage(item, meta, event3.getDamage(), false);
         }
+    }
+
+    private static boolean applyDamage(@NotNull final ItemStack item,
+                                       @NotNull final Damageable meta,
+                                       final int damage,
+                                       final boolean canBreak) {
+        int maxDamage = meta.hasMaxDamage() ? meta.getMaxDamage() : item.getType().getMaxDurability();
+        int limit = canBreak ? maxDamage : Math.max(0, maxDamage - 1);
+        // Bukkit can reject damage above a custom maximum, even on an item about to break.
+        int newDamage = (int) Math.min((long) meta.getDamage() + damage, limit);
+        meta.setDamage(newDamage);
+        item.setItemMeta((ItemMeta) meta);
+        return canBreak && newDamage >= maxDamage;
     }
 
     /**
