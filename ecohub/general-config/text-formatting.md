@@ -36,6 +36,15 @@ Sprites and heads need Minecraft 1.21.9 or newer. On older versions they are rem
 Sprites and heads show in lore from EcoItems, Talismans, Reforges, EcoScrolls, EcoCrates and EcoMobs. Enchantment descriptions and EcoArmor lore do not support them.
 :::
 
+## Placeholders in menus
+Titles, item names and lore in every eco plugin's menus can use PlaceholderAPI placeholders and [math expressions](math), and each player sees their own values:
+
+```yaml
+lore:
+  - "&7Level: &f%ecoskills_mining%"
+  - "&7Next level: &f{^{%ecoskills_mining% + 1}}"
+```
+
 ## Lore from other plugins
 eco adds its lore to items when they are sent to players, and takes it off again when items come back, so the items stored on your server never change. Lore added by other plugins is left exactly as it was, including custom fonts, sprites and hover text.
 
