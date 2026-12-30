@@ -1,0 +1,4 @@
+id: lookup-systems
+main: wiki.ecohub.modules.lookupsystems.LookupSystemsModule
+version: ${version}
+authors: [Auxilor, Exanthiax, Callum]

@@ -5,12 +5,18 @@ on:
     paths:
       - '**/*.kt'
       - '**/*.kts'
+      - '**/gradle.properties'
+      - '**/src/main/resources/**'
+      - 'lib/**'
   push:
     branches:
       - master
     paths:
       - '**/*.kt'
       - '**/*.kts'
+      - '**/gradle.properties'
+      - '**/src/main/resources/**'
+      - 'lib/**'
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -31,4 +37,4 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
       - name: Build
-        run: ./gradlew build --full-stacktrace
+        run: ./gradlew build checkModuleVersions --full-stacktrace

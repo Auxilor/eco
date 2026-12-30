@@ -1,14 +1,24 @@
 name: Publish release
 on:
-  release:
-    types: [published]
+  push:
+    tags:
+      - '*'
+      - '!*-dev.*'
 jobs:
   publish-release:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      packages: write
     steps:
+      - name: Check version
+        env:
+          NEW_VERSION: ${{ github.ref_name }}
+        run: |
+          # Any other tag would be published to Maven under its own name, which can't be overwritten.
+          if [[ ! "$NEW_VERSION" =~ ^20[0-9]{2}\.[0-9]{1,2}(\.[0-9]+)?$ ]]; then
+            echo "::error::Tag '$NEW_VERSION' is not a release version, such as 2027.01 or 2027.01.1. Nothing was published."
+            exit 1
+          fi
       - name: Checkout latest code
         uses: actions/checkout@v4
       - name: Set up JDK 25
@@ -19,13 +29,11 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
       - name: Publish artifact
-        continue-on-error: true
         env:
-          GITHUB_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
-          MAVEN_USERNAME: ${{ secrets.MAVEN_USERNAME }}
-          MAVEN_PASSWORD: ${{ secrets.MAVEN_PASSWORD }}
-          NEW_VERSION: ${{ github.event.release.tag_name }}
+          ORG_GRADLE_PROJECT_ecohubUsername: ${{ secrets.ECOHUB_MAVEN_USERNAME }}
+          ORG_GRADLE_PROJECT_ecohubKey: ${{ secrets.ECOHUB_MAVEN_KEY }}
+          ORG_GRADLE_PROJECT_ecohubModulesKey: ${{ secrets.ECOHUB_MODULES_KEY }}
+          NEW_VERSION: ${{ github.ref_name }}
         run: |
           echo "New version: ${NEW_VERSION}"
-          echo "Github username: ${GITHUB_ACTOR}"
-          ./gradlew -Pversion=${NEW_VERSION} publishToAuxilor
+          ./gradlew "-Pversion=${NEW_VERSION}" publishToEcoHub

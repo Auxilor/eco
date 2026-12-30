@@ -29,12 +29,12 @@ eco comes packed with all the tools you need in your plugins:
 - Modern command API
 - Native color parsing with full hex/RGB/MiniMessage support
 - Yaml/JSON/TOML config system
-- Persistent data storage API with Yaml/MySQL/MongoDB support
+- Persistent data storage API with Yaml/MySQL support
 - Packet item display system
 - Lightweight event loop based packet API
 - Entity AI API with near-1:1 NMS mappings
 - More events
-- Extension API, essentially plugins for plugins
+- Drop-in extension jars for any eco plugin, with their own configs and dependencies
 - Fluent dependency injection for NamespacedKey, Metadata values, etc.
 - Ultra-fast ItemStack reimplementation bypassing ItemMeta
 - Complete GUI API with pre-made components available from [ecomponent](https://github.com/Auxilor/ecomponent)
@@ -49,11 +49,11 @@ eco comes packed with all the tools you need in your plugins:
 - Native plugin update checking
 - Native bStats support
 - Full Kotlin support and native extensions
-- Tooling to make meta-frameworks, like [libreforge](https://github.com/Auxilor/libreforge)
+- Effects system with configurable effects, triggers, conditions, filters and mutators
 - And much more
 
 # For server owners
-- Supports 1.21.8+
+- Supports 1.21+
 
 ## Downloads
 
@@ -62,8 +62,12 @@ eco comes packed with all the tools you need in your plugins:
 
 # For developers
 
+## Extensions
+
+To add to a plugin built on eco without changing it, see [Making an Extension](ecohub/developers/making-an-extension.md).
+
 ## Javadoc
-The 6.53.0 Javadoc can be found [here](https://javadoc.jitpack.io/com/willfp/eco/6.53.0/javadoc/)
+The 6.53.0 Javadoc can be found [here](https://javadoc.jitpack.io/wiki/ecohub/6.53.0/javadoc/)
 
 ## Plugin Information
 
@@ -81,14 +85,14 @@ Gradle:
 
 ```kts
 repositories {
-        maven("https://repo.auxilor.io/repository/maven-public/")
+        maven("https://ecohub.wiki/maven/api/")
 }
 
 ```
 
 ```groovy
 dependencies {
-        compileOnly("com.willfp:eco:Tag")
+        compileOnly("wiki.ecohub:eco:Tag")
 }
 ```
 
@@ -98,14 +102,14 @@ Maven:
 
 ```xml
 <repository>
-        <id>auxilor</id>
-        <url>https://repo.auxilor.io/repository/maven-public/</url>
+        <id>ecohub</id>
+        <url>https://ecohub.wiki/maven/api/</url>
 </repository>
 ```
 
 ```xml
 <dependency>
-        <groupId>com.willfp</groupId>
+        <groupId>wiki.ecohub</groupId>
         <artifactId>eco</artifactId>
         <version>Tag</version>
         <scope>provided</scope>

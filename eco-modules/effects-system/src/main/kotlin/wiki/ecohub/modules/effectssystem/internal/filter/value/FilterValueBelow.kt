@@ -1,0 +1,23 @@
+package wiki.ecohub.modules.effectssystem.internal.filter.value
+
+import wiki.ecohub.config.ArgType
+import wiki.ecohub.config.Config
+import wiki.ecohub.config.section.getDoubleFromExpression
+import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.rules.filter.Filter
+import wiki.ecohub.rules.trigger.TriggerData
+
+/**
+ * Matches when the trigger value is less than the given amount.
+ *
+ * Registered as the `value_below` filter; its value is read from the `value_below` key.
+ */
+object FilterValueBelow : Filter<NoCompileData, Double>("value_below") {
+    override val description = "Matches when the trigger value is less than the given amount."
+    override val categories = setOf("value")
+    override val valueType = ArgType.DOUBLE
+
+    override fun getValue(config: Config, data: TriggerData?, key: String): Double = config.getDoubleFromExpression(key, data)
+
+    override fun isMet(data: TriggerData, value: Double, compileData: NoCompileData): Boolean = data.value < value
+}

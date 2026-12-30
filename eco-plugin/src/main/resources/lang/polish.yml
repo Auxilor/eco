@@ -1,0 +1,79 @@
+# Polish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&a&leco&r &8» &r"
+  no-permission: "&cNie masz uprawnień, aby to zrobić!"
+  not-player: "&cTę komendę musi wykonać gracz"
+  invalid-command: "&cNieznana podkomenda!"
+  reloaded: "Przeładowano w %time%ms!"
+
+  cannot-afford: "&cNie stać cię na to! &fKoszt: &a$$%cost%"
+  cannot-afford-type: "&cNie stać cię na to! &fKoszt: &a%cost% %type%"
+  cannot-afford-price: "&cNie stać cię na to! &fCena: %price%"
+  on-cooldown: "&cTen efekt się odnawia! &fPozostało: &a%seconds% s"
+  cannot-transmit: "&cNie możesz tutaj przesyłać!"
+
+  must-specify-player: "&cMusisz podać gracza!"
+  invalid-player: "&cNieprawidłowa nazwa gracza!"
+
+  must-specify-slot: "&cMusisz podać slot!"
+  invalid-slot: "&cNieprawidłowy slot &f%slot%&c! Użyj slotu akceptowanego przez in_slot, np. &fmainhand&c, &foffhand&c, &farmor&c, &fany&c, slotów numerycznych lub kombinacji rozdzielonych przecinkami."
+  empty-slot: "&cSlot &f%slot%&c gracza %player% jest pusty!"
+  item-data-header: "&aDane przedmiotu gracza %player%, slot %slot%"
+
+  must-specify-point: "&cMusisz podać punkt!"
+
+  must-specify-level-id: "&cMusisz podać ID poziomu!"
+  invalid-level-id: "&cNieprawidłowe ID poziomu!"
+  must-have-item: "&cTen gracz musi trzymać przedmiot!"
+  item-level-xp-given: "&fDodano &a%amount% &fXP do przedmiotu trzymanego przez &a%playername% &fdla poziomu &a%level%&f!"
+  item-level-given: "&fDodano &a%amount% &fpoziom(ów) do przedmiotu trzymanego przez &a%playername% &fdla poziomu &a%level%&f!"
+
+  must-specify-amount: "&cMusisz podać ilość!"
+  invalid-amount: "&cNieprawidłowa ilość!"
+
+  points-reset: "&fZresetowano &apunkty &f%point% gracza &a%playername%&f!"
+  points-given: "&fDodano &a%amount% &a%point% &fgraczowi &a%playername%&f!"
+  points-taken: "&fOdebrano &a%amount% &a%point% &fgraczowi &a%playername%&f!"
+  points-set: "&fUstawiono graczowi &a%playername%&f &a%amount% &a%point%&f!"
+  points-amount: "&6%playername% &rma &e%amount% &a%point%&r!"
+
+  points-taken-all: "&fOdebrano &a%amount% &a%point% &fwszystkim graczom!"
+  points-set-all: "&fUstawiono wszystkim graczom &a%amount% &a%point%&f!"
+  points-given-all: "&fDodano &a%amount% &a%point% &fwszystkim graczom!"
+  points-reset-all: "&fZresetowano &a%point% &fwszystkich graczy!"
+
+  must-specify-dispatcher: "&cMusisz podać dispatcher!"
+  invalid-dispatcher: "&cNieprawidłowy dispatcher!"
+  must-specify-trigger: "&cMusisz podać trigger!"
+  triggered: "Wywołano custom_%id%!"
+
+  debug: "Zapisano informacje w konsoli serwera"
+
+  deprecated-command: "&c/%command% jest przestarzała i zostanie usunięta %date%. Użyj zamiast niej &f/%replacement%&c."
+
+infinity: "∞"
+multiple-in-craft: "&l&c! &fTen przepis wymaga &a%amount%&f tego przedmiotu."
+
+# Specify default display names for prices made through ConfiguredPrice#create
+# These will override any custom configured price display names.
+# You can use %value% and %value_commas% as placeholders.
+price-display:
+  - type: example_type
+    display: "&eCena: %value%"
+
+# Shown by a plugin's leaderboard command in place of the entries when the leaderboard has no
+# records to display. A plugin that sets this key in its own lang.yml overrides it.
+no-leaderboard-records: "&cBrak wpisów w rankingu"

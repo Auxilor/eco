@@ -1,0 +1,4 @@
+id: shops
+main: wiki.ecohub.modules.shops.ShopsModule
+version: ${version}
+authors: [Auxilor, Exanthiax, Callum]

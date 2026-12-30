@@ -1,0 +1,4 @@
+id: particles
+main: wiki.ecohub.modules.particles.ParticlesModule
+version: ${version}
+authors: [Auxilor, Exanthiax, Callum]

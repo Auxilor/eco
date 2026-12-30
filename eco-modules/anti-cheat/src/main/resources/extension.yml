@@ -1,0 +1,4 @@
+id: anti-cheat
+main: wiki.ecohub.modules.anticheat.AntiCheatModule
+version: ${version}
+authors: [Auxilor, Exanthiax, Callum]

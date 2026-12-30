@@ -190,7 +190,7 @@ Shift-clicking only sends an item into a brewing stand's slots if vanilla alread
 - **Villager trading** - inject custom trades into villagers or wandering traders, with a profession, minimum level, appearance chance, and villager XP.
 - **Grindstone** - a one or two slot grindstone recipe.
 
-It also layers extras onto every recipe type, none of which exist elsewhere: a browsable recipe book GUI with categories, quick-crafting, libreforge `effects` and `conditions`, `price` support, per-player recipe locking and unlocking, `give-result-item: false` to fire effects instead of giving an item, plus `symmetry` and vanilla Crafter support on crafting table recipes.
+It also layers extras onto every recipe type, none of which exist elsewhere: a browsable recipe book GUI with categories, quick-crafting, `effects` and `conditions`, `price` support, per-player recipe locking and unlocking, `give-result-item: false` to fire effects instead of giving an item, plus `symmetry` and vanilla Crafter support on crafting table recipes.
 
 ## Notes and limitations
 

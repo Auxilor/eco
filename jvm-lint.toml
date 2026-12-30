@@ -1,2 +1,20 @@
-library-modules = ["eco-api"]
-root-classes = ["com.willfp.eco.internal.spigot.proxy.**"]
+ignore = ["CX016"]
+library-modules = [
+    "eco-gradle",
+    "eco-kernel",
+    "eco-modules/datapack",
+    "eco-modules/discord",
+    "eco-modules/economy",
+    "eco-modules/leaderboards",
+    "eco-modules/menus",
+    "eco-modules/particles",
+    "eco-modules/progression",
+    "eco-modules/recipe",
+    "eco-nms/common",
+    "eco-nms/v26_3",
+    "eco-nms/v26_4",
+]
+root-classes = [
+    "wiki.ecohub.internal.spigot.proxy.**",
+    "wiki.ecohub.modules.effectssystem.internal.**",
+]

@@ -1,0 +1,4 @@
+id: recipe
+main: wiki.ecohub.modules.recipe.RecipeModule
+version: ${version}
+authors: [Auxilor, Exanthiax, Callum]

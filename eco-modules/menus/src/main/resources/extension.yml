@@ -1,0 +1,4 @@
+id: menus
+main: wiki.ecohub.modules.menus.MenusModule
+version: ${version}
+authors: [Auxilor, Exanthiax, Callum]

@@ -1,0 +1,4 @@
+id: discord
+main: wiki.ecohub.modules.discord.DiscordModule
+version: ${version}
+authors: [Auxilor, Exanthiax, Callum]

@@ -1,0 +1,79 @@
+# Turkish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&a&leco&r &8» &r"
+  no-permission: "&cBunu yapmaya iznin yok!"
+  not-player: "&cBu komut bir oyuncu tarafından çalıştırılmalı"
+  invalid-command: "&cBilinmeyen alt komut!"
+  reloaded: "%time%ms içinde yeniden yüklendi!"
+
+  cannot-afford: "&cBuna paran yetmiyor! &fMaliyet: &a$$%cost%"
+  cannot-afford-type: "&cBuna paran yetmiyor! &fMaliyet: &a%cost% %type%"
+  cannot-afford-price: "&cBuna paran yetmiyor! &fFiyat: %price%"
+  on-cooldown: "&cBu efekt bekleme süresinde! &fKalan süre: &a%seconds% saniye"
+  cannot-transmit: "&cBurada aktarım yapamazsın!"
+
+  must-specify-player: "&cOyuncuyu belirtmelisin!"
+  invalid-player: "&cGeçersiz oyuncu adı!"
+
+  must-specify-slot: "&cSlotu belirtmelisin!"
+  invalid-slot: "&cGeçersiz slot &f%slot%&c! in_slot'un kabul ettiği herhangi bir slotu kullan: &fmainhand&c, &foffhand&c, &farmor&c, &fany&c, sayısal slotlar veya virgülle ayrılmış kombinasyonlar."
+  empty-slot: "&c%player% oyuncusunun &f%slot%&c slotu boş!"
+  item-data-header: "&a%player% oyuncusunun %slot% slotundaki eşya verisi"
+
+  must-specify-point: "&cPuanı belirtmelisin!"
+
+  must-specify-level-id: "&cBir seviye ID'si belirtmelisin!"
+  invalid-level-id: "&cGeçersiz seviye ID'si!"
+  must-have-item: "&cO oyuncunun elinde bir eşya olmalı!"
+  item-level-xp-given: "&a%playername% &foyuncusunun elindeki eşyaya &a%level% &fseviyesi için &a%amount% &fXP eklendi!"
+  item-level-given: "&a%playername% &foyuncusunun elindeki eşyaya &a%level% &fseviyesi için &a%amount% &fseviye eklendi!"
+
+  must-specify-amount: "&cMiktarı belirtmelisin!"
+  invalid-amount: "&cGeçersiz miktar!"
+
+  points-reset: "&a%playername% &foyuncusunun &a%point% &fpuanları sıfırlandı!"
+  points-given: "&a%playername%&f oyuncusuna &a%amount% &a%point% &feklendi!"
+  points-taken: "&a%playername%&f oyuncusundan &a%amount% &a%point% &falındı!"
+  points-set: "&a%playername%&f oyuncusunun artık &a%amount% &a%point%&f puanı var!"
+  points-amount: "&6%playername% &royuncusunun &e%amount% &a%point%&r puanı var!"
+
+  points-taken-all: "&fTüm oyunculardan &a%amount% &a%point% &falındı!"
+  points-set-all: "&fTüm oyuncuların artık &a%amount% &a%point%&f puanı var!"
+  points-given-all: "&fTüm oyunculara &a%amount% &a%point% &feklendi!"
+  points-reset-all: "&fTüm oyuncuların &a%point% &fpuanları sıfırlandı!"
+
+  must-specify-dispatcher: "&cDispatcher'ı belirtmelisin!"
+  invalid-dispatcher: "&cGeçersiz dispatcher!"
+  must-specify-trigger: "&cTetikleyiciyi belirtmelisin!"
+  triggered: "custom_%id% tetiklendi!"
+
+  debug: "Bilgiler sunucu konsoluna kaydedildi"
+
+  deprecated-command: "&c/%command% kullanımdan kaldırıldı ve %date% tarihinde silinecek. Bunun yerine &f/%replacement%&c kullan."
+
+infinity: "∞"
+multiple-in-craft: "&l&c! &fBu tarif bu eşyadan &a%amount%&f adet gerektirir."
+
+# Specify default display names for prices made through ConfiguredPrice#create
+# These will override any custom configured price display names.
+# You can use %value% and %value_commas% as placeholders.
+price-display:
+  - type: example_type
+    display: "&eFiyat: %value%"
+
+# Shown by a plugin's leaderboard command in place of the entries when the leaderboard has no
+# records to display. A plugin that sets this key in its own lang.yml overrides it.
+no-leaderboard-records: "&cSıralamada kayıt yok"

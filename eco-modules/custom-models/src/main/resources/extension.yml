@@ -1,0 +1,4 @@
+id: custom-models
+main: wiki.ecohub.modules.models.CustomModelsModule
+version: ${version}
+authors: [Auxilor, Exanthiax, Callum]

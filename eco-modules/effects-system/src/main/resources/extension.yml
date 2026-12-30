@@ -1,0 +1,5 @@
+id: effects-system
+main: wiki.ecohub.modules.effectssystem.EffectsSystemModule
+version: ${version}
+authors: [Auxilor, Exanthiax, Callum]
+soft-depends: [menus, afk, anti-cheat, anti-grief, biomes, custom-models, discord, economy, lookup-systems, shops, particles]

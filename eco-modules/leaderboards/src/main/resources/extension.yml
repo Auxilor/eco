@@ -1,0 +1,4 @@
+id: leaderboards
+main: wiki.ecohub.modules.leaderboards.LeaderboardsModule
+version: ${version}
+authors: [Auxilor, Exanthiax, Callum]

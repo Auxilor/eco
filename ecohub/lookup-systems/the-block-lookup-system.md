@@ -33,7 +33,7 @@ If you want custom blocks to be accepted, place a `*` at the start, so `"oak_log
 
 Block tags are groups of blocks. A list of vanilla tags can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Tag.html), and you can use them with `#tag`, e.g. `#logs`. These are especially useful in filters and conditions where you may use the same lists of blocks in different places.
 
-You can create your own tags in [tags.yml](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system#item-tags) too, use `#libreforge:<tag_id>` to reference these.
+You can create your own tags in [tags.yml](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system#item-tags) too, use `#eco:<tag_id>` to reference these.
 
 ### Using blocks from third-party plugins
 

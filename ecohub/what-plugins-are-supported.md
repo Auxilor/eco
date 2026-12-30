@@ -5,7 +5,7 @@ sidebar_position: 1
 
 # 🔌 Supported Plugins
 
-Compatibility is a huge part of eco plugins, so we natively integrate with a large range of third-party plugins. These integrations are built directly into eco, libreforge, and the eco plugins themselves, so no extra configuration is needed. Just install the supported plugin alongside eco and everything will work automatically.
+Compatibility is a huge part of eco plugins, so we natively integrate with a large range of third-party plugins. These integrations are built directly into eco and the eco plugins themselves, so no extra configuration is needed. Just install the supported plugin alongside eco and everything will work automatically.
 
 :::tip Don't see your plugin?
 If a plugin isn't listed here, it doesn't necessarily mean it's incompatible; it just means there isn't a direct integration yet. Feel free to **request support** on the [Discord](https://hub.auxilor.io/discord)!
@@ -157,7 +157,7 @@ General-purpose integrations.
 
 ## ⚡ Effects System
 
-These plugins add **effects, conditions, filters, mutators, and triggers** to the [Effects System](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect), allowing you to create powerful custom gameplay mechanics with them.
+These plugins add **effects, conditions, filters, mutators, and triggers** to the [Effects System](https://hub.auxilor.io/wiki/eco/configuring-an-effect), allowing you to create powerful custom gameplay mechanics with them.
 
 | Plugin | Effects | Conditions | Filters | Mutators | Triggers |
 | --- | --- | --- | --- | --- | --- |
@@ -172,6 +172,7 @@ These plugins add **effects, conditions, filters, mutators, and triggers** to th
 | EcoBits | | | | | ✅ |
 | EdPrison | ✅ | ✅ | | | |
 | FancyNpcs | | | ✅ | | ✅ |
+| FastAsyncWorldEdit | ✅ | | | | |
 | HuskClaims | | ✅ | | | ✅ |
 | HuskTowns | | ✅ | ✅ | | ✅ |
 | Jobs Reborn | ✅ | | | | ✅ |
@@ -185,7 +186,6 @@ These plugins add **effects, conditions, filters, mutators, and triggers** to th
 | PhoenixNPCs | | | ✅ | | ✅ |
 | PlotSquared | | ✅ | ✅ | | ✅ |
 | PyroFishingPro | | | ✅ | | ✅ |
-| Scyther | | | | | ✅ |
 | Shopkeepers | | | | | ✅ |
 | SkinsRestorer | ✅ | ✅ | ✅ | ✅ | ✅ |
 | SmartPets | ✅ | ✅ | ✅ | | ✅ |
@@ -200,7 +200,7 @@ AuraSkills also adds the `mana_cost` argument.
 
 ### Server Software
 
-When running on these server platforms, libreforge unlocks extra effects, conditions, and triggers that aren't available on Spigot.
+When running on these server platforms, eco unlocks extra effects, conditions, and triggers that aren't available on Spigot.
 
 - **Paper** (and forks)
 - **Purpur**
@@ -209,7 +209,7 @@ When running on these server platforms, libreforge unlocks extra effects, condit
 
 ## ⛔ Disabling an integration
 
-To stop eco, libreforge and the eco plugins hooking into a plugin, add its name to `disabled-integrations` in `/plugins/eco/config.yml` and restart the server.
+To stop eco and the eco plugins hooking into a plugin, add its name to `disabled-integrations` in `/plugins/eco/config.yml` and restart the server.
 
 ```yaml
 disabled-integrations:
@@ -226,5 +226,5 @@ Eco plugins can't be disabled this way. Listing one, such as EcoSkills, does not
 ---
 
 :::info Total integrations
-eco, libreforge, and the eco plugins natively support **75+ plugins** across all categories, and the list keeps growing!
+eco and the eco plugins natively support **75+ plugins** across all categories, and the list keeps growing!
 :::

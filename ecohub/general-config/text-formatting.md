@@ -30,7 +30,7 @@ lore:
   - "<head:Notch> <gray>Crafted by Notch."
 ```
 
-Sprites and heads need Minecraft 1.21.9 or newer. On 1.21.8 they are removed and the rest of the line is kept.
+Sprites and heads need Minecraft 1.21.9 or newer. On older versions they are removed and the rest of the line is kept.
 
 :::info
 Sprites and heads show in lore from EcoItems, Talismans, Reforges, EcoScrolls, EcoCrates and EcoMobs. Enchantment descriptions and EcoArmor lore do not support them.

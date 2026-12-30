@@ -1,0 +1,269 @@
+name: eco
+version: ${projectVersion}
+main: wiki.ecohub.plugin.EcoSpigotPlugin
+api-version: "1.21"
+authors: [ Auxilor, Exanthiax, Callum ]
+website: willfp.com
+load: STARTUP
+provides: [ libreforge ]
+folia-supported: true
+
+# Fixes some plugins breaking load order
+loadbefore:
+  - Spartan
+  - CustomCrafting
+  - EconomyShopGUI
+  - EconomyShopGUI-Premium
+  - CMI
+  - DeluxeCombat
+  - ShopGUIPlus
+  - DeluxeMenus
+softdepend:
+  - ItemBridge
+  - HuskClaims
+  - HuskTowns
+  - Terra
+  - WorldGuard
+  - GriefPrevention
+  - Towny
+  - PlotSquared
+  - FactionsUUID
+  - Kingdoms
+  - Vulcan
+  - PlaceholderAPI
+  - mcMMO
+  - CombatLogX
+  - ItemsAdder
+  - Nexo
+  - HeadDatabase
+  - Multiverse-Inventories
+  - Essentials
+  - Vault
+  - BentoBox
+  - IridiumSkyblock
+  - SuperiorSkyblock2
+  - FabledSkyBlock
+  - MythicMobs
+  - RPGHorses
+  - zShop
+  - DeluxeSellwands
+  - ModelEngine
+  - BetterModel
+  - PvPManager
+  - DeluxeMenus
+  - UltraEconomy
+  - PlayerPoints
+  - Denizen
+  - RoyaleEconomy
+  - CraftEngine
+  - ExcellentEconomy
+  - ExcellentShop
+  - RedisEconomy
+  - LevelledMobs
+  - TMMobcoins
+  - Citizens
+  - TAB
+  - TerraformGenerator
+  - AxEnvoy
+  - Votifier
+  - FancyNpcs
+  - PhoenixNPCs
+  - CustomCrops
+  - Lands
+  - EdPrison
+  - SmartPets
+
+libraries:
+  - com.mysql:mysql-connector-j:9.6.0
+  - org.mariadb.jdbc:mariadb-java-client:2.7.12
+  - org.postgresql:postgresql:42.7.7
+  - org.xerial:sqlite-jdbc:3.51.0.0
+  - com.zaxxer:HikariCP:7.0.2
+  - net.kyori:adventure-platform-bukkit:4.4.1
+  - redis.clients:jedis:5.2.0
+  - io.hotmoka:toml4j:0.7.3
+  - net.kyori:adventure-api:5.0.1
+  - net.kyori:adventure-text-serializer-gson:5.0.1
+  - net.kyori:adventure-text-serializer-legacy:5.0.1
+  - net.kyori:adventure-text-minimessage:5.0.1
+  - com.github.ben-manes.caffeine:caffeine:3.2.3
+
+commands:
+  ecocore:
+    description: Base eco command
+    aliases: [ecoplugin, ecoc]
+    permission: eco.command.ecocore
+
+permissions:
+  eco.*:
+    description: All eco permissions
+    default: op
+    children:
+      eco.command.*: true
+  eco.command.*:
+    description: All commands
+    default: op
+    children:
+      eco.command.ecocore: true
+      eco.command.reload: true
+      eco.command.debug: true
+      eco.command.trigger: true
+      eco.command.getitemdata: true
+      eco.command.points.*: true
+      eco.command.item_level.*: true
+  eco.command.points.*:
+    description: All points commands
+    default: op
+    children:
+      eco.command.points: true
+      eco.command.points.get: true
+      eco.command.points.give: true
+      eco.command.points.set: true
+      eco.command.points.take: true
+      eco.command.points.reset: true
+  eco.command.item_level.*:
+    description: All item level commands
+    default: op
+    children:
+      eco.command.item_level: true
+      eco.command.item_level.give_xp: true
+      eco.command.item_level.give_level: true
+  eco.command.ecocore:
+    description: Allows the use of /ecocore
+    default: op
+  eco.command.reload:
+    description: Allows the use of /ecocore reload
+    default: op
+  eco.command.debug:
+    description: Allows the use of /ecocore debug
+    default: op
+  eco.command.trigger:
+    description: Allows the use of /ecocore trigger
+    default: op
+  eco.command.getitemdata:
+    description: Allows the use of /ecocore getitemdata
+    default: op
+  eco.command.points:
+    description: Allows the use of /ecocore points
+    default: op
+  eco.command.points.get:
+    description: Allows the use of /ecocore points get
+    default: op
+  eco.command.points.give:
+    description: Allows the use of /ecocore points give
+    default: op
+  eco.command.points.set:
+    description: Allows the use of /ecocore points set
+    default: op
+  eco.command.points.take:
+    description: Allows the use of /ecocore points take
+    default: op
+  eco.command.points.reset:
+    description: Allows the use of /ecocore points reset
+    default: op
+  eco.command.item_level:
+    description: Allows the use of /ecocore item_level
+    default: op
+  eco.command.item_level.give_xp:
+    description: Allows the use of /ecocore item_level give_xp
+    default: op
+  eco.command.item_level.give_level:
+    description: Allows the use of /ecocore item_level give_level
+    default: op
+
+  # Deprecated names from when libreforge was its own plugin. Each one gives the eco permission that replaced it.
+  libreforge.*:
+    description: Deprecated, use eco.*
+    default: op
+    children:
+      eco.*: true
+  libreforge.command.*:
+    description: Deprecated, use eco.command.*
+    default: op
+    children:
+      eco.command.*: true
+  libreforge.command.points.*:
+    description: Deprecated, use eco.command.points.*
+    default: op
+    children:
+      eco.command.points.*: true
+  libreforge.command.item_level.*:
+    description: Deprecated, use eco.command.item_level.*
+    default: op
+    children:
+      eco.command.item_level.*: true
+  libreforge.command.libreforge:
+    description: Deprecated, use eco.command.ecocore
+    default: op
+    children:
+      eco.command.ecocore: true
+  libreforge.command.eco:
+    description: Deprecated, use eco.command.ecocore
+    default: op
+    children:
+      eco.command.ecocore: true
+  libreforge.command.reload:
+    description: Deprecated, use eco.command.reload
+    default: op
+    children:
+      eco.command.reload: true
+  libreforge.command.debug:
+    description: Deprecated, use eco.command.debug
+    default: op
+    children:
+      eco.command.debug: true
+  libreforge.command.trigger:
+    description: Deprecated, use eco.command.trigger
+    default: op
+    children:
+      eco.command.trigger: true
+  libreforge.command.getitemdata:
+    description: Deprecated, use eco.command.getitemdata
+    default: op
+    children:
+      eco.command.getitemdata: true
+  libreforge.command.points:
+    description: Deprecated, use eco.command.points
+    default: op
+    children:
+      eco.command.points: true
+  libreforge.command.points.get:
+    description: Deprecated, use eco.command.points.get
+    default: op
+    children:
+      eco.command.points.get: true
+  libreforge.command.points.give:
+    description: Deprecated, use eco.command.points.give
+    default: op
+    children:
+      eco.command.points.give: true
+  libreforge.command.points.set:
+    description: Deprecated, use eco.command.points.set
+    default: op
+    children:
+      eco.command.points.set: true
+  libreforge.command.points.take:
+    description: Deprecated, use eco.command.points.take
+    default: op
+    children:
+      eco.command.points.take: true
+  libreforge.command.points.reset:
+    description: Deprecated, use eco.command.points.reset
+    default: op
+    children:
+      eco.command.points.reset: true
+  libreforge.command.item_level:
+    description: Deprecated, use eco.command.item_level
+    default: op
+    children:
+      eco.command.item_level: true
+  libreforge.command.item_level.give_xp:
+    description: Deprecated, use eco.command.item_level.give_xp
+    default: op
+    children:
+      eco.command.item_level.give_xp: true
+  libreforge.command.item_level.give_level:
+    description: Deprecated, use eco.command.item_level.give_level
+    default: op
+    children:
+      eco.command.item_level.give_level: true
