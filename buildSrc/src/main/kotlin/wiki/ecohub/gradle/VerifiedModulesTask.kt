@@ -17,9 +17,7 @@ import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
-import java.security.MessageDigest
 import java.time.Duration
-import java.util.HexFormat
 import java.util.zip.ZipFile
 
 /** The manifest every module jar carries, read by eco's ExtensionManifest. */
@@ -106,7 +104,4 @@ abstract class VerifiedModulesTask : DefaultTask() {
 
         field("id") to field("version")
     }
-
-    private fun sha256(file: File): String =
-        HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(file.readBytes()))
 }

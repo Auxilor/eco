@@ -1,3 +1,4 @@
+import wiki.ecohub.gradle.BuiltModulesTask
 import wiki.ecohub.gradle.EcoRelocations
 import wiki.ecohub.gradle.JarLinkageCheckTask
 import wiki.ecohub.gradle.VerifiedModulesTask
@@ -81,7 +82,21 @@ tasks {
         }
     }
 
+    val moduleJars = moduleProjects.map { module ->
+        module.tasks.named<Jar>("shadowJar").flatMap { it.archiveFile }
+    }
+
+    val writeBuiltModules by registering(BuiltModulesTask::class) {
+        group = "eco modules"
+        description = "Writes the SHA-256 of every eco module, for eco to trust the modules it was built with."
+
+        modules.from(moduleJars)
+        output.set(layout.buildDirectory.file("built-modules/built-modules.txt"))
+    }
+
     shadowJar {
+        from(writeBuiltModules)
+
         exclude("META-INF/**")
         // Comes in with the stdlib's JetBrains annotations, and nothing references it.
         exclude("org/intellij/**")
@@ -116,16 +131,14 @@ tasks {
         group = "eco modules"
         description = "Builds every eco module and adds any new jar SHA-256 to the verified modules on EcoHub."
 
-        modules.from(moduleProjects.map { module ->
-            module.tasks.named<Jar>("shadowJar").flatMap { it.archiveFile }
-        })
+        modules.from(moduleJars)
         apiKey.set(providers.gradleProperty("ecohubModulesKey"))
 
         // Don't trust jars that are about to be refused for a missed version bump.
         mustRunAfter(":eco-modules:checkModuleVersions")
     }
 
-    // Servers refuse a module whose hash is not on EcoHub, so publishing sends the hashes too.
+    // Other eco versions refuse a module whose hash is not on EcoHub, so publishing sends the hashes too.
     matching { it.name.startsWith("publish") }.configureEach {
         dependsOn("updateVerifiedModules")
     }

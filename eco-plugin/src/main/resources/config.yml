@@ -184,7 +184,8 @@ no-update-checker: false
 
 modules:
   # If modules bundled inside eco plugins should be checked against the SHA-256 hashes eco trusts,
-  # which are fetched from EcoHub on startup. The last list fetched is used if EcoHub is offline.
+  # which are the ones this eco was built with, and the ones fetched from EcoHub on startup.
+  # The last list fetched is used if EcoHub is offline.
   verify-shas: true
 
   # If bundled modules that fail the check should be skipped with an error.

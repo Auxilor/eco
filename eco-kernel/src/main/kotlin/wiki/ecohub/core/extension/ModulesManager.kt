@@ -20,8 +20,8 @@ import java.util.logging.Level
  * several plugins bundle the same module, only the newest version is used, and an older
  * copy already in the directory is replaced by it.
  *
- * Bundled jars are checked against the SHA-256 hashes listed on EcoHub, as set by the
- * `modules` section of eco's config:
+ * Bundled jars are checked against the SHA-256 hashes of the modules built with this eco jar and
+ * the ones listed on EcoHub, as set by the `modules` section of eco's config:
  * - `require-verified-shas` (default true): an unverified jar is skipped with an error.
  * - `allow-custom-modules` (default false): an unverified jar loads as a custom module.
  * - `verify-shas` (default true): when off, and `require-verified-shas` is off, no jar is checked.
@@ -31,11 +31,13 @@ import java.util.logging.Level
  * @param plugin    The eco plugin.
  * @param directory The directory the bundled jars are moved to.
  * @param verifiedModules The lookup of the hashes bundled jars are checked against.
+ * @param builtShas The SHA-256 hashes of the modules built with this eco jar, trusted without a lookup.
  */
 class ModulesManager internal constructor(
     private val plugin: EcoPlugin,
     private val directory: File,
-    private val verifiedModules: VerifiedModules
+    private val verifiedModules: VerifiedModules,
+    private val builtShas: Set<String> = emptySet()
 ) {
     private class InstalledJar(val file: File, val manifest: ExtensionManifest)
 
@@ -45,7 +47,8 @@ class ModulesManager internal constructor(
     constructor(plugin: EcoPlugin) : this(
         plugin,
         plugin.modules.directory,
-        VerifiedModules(plugin.logger, File(plugin.dataFolder, VerifiedModules.CACHE_FILE))
+        VerifiedModules(plugin.logger, File(plugin.dataFolder, VerifiedModules.CACHE_FILE)),
+        BuiltModules.read()
     )
 
     /**
@@ -98,18 +101,20 @@ class ModulesManager internal constructor(
         allowCustomModules: Boolean,
         verifiedShas: () -> Set<String>
     ) {
-        var jarsToLoad = getModulesToLoad(jars.flatMap(::bundledIn))
+        val (built, others) = getModulesToLoad(jars.flatMap(::bundledIn)).partition { it.sha in builtShas }
 
-        if (verifyShas && jarsToLoad.isNotEmpty()) {
-            jarsToLoad = verifyShas(
-                jars = jarsToLoad,
+        val allowed = if (verifyShas && others.isNotEmpty()) {
+            verifyShas(
+                jars = others,
                 verifiedShas = verifiedShas(),
                 requireVerified = requireVerifiedShas,
                 allowCustom = allowCustomModules
             )
+        } else {
+            others
         }
 
-        installToModulesDirectory(jarsToLoad)
+        installToModulesDirectory(built + allowed)
     }
 
     private fun bundledIn(pluginJar: File): List<ModuleJar> = runCatching {
@@ -139,11 +144,14 @@ class ModulesManager internal constructor(
         emptyList()
     }
 
+    /**
+     * Pick the newest jar of each module, preferring the one built with this eco jar on a tie.
+     */
     private fun getModulesToLoad(bundled: List<ModuleJar>): List<ModuleJar> =
         bundled
             .groupBy { it.name }
             .values
-            .map { jars -> jars.maxBy { Version(it.version) } }
+            .map { jars -> jars.maxWith(compareBy({ Version(it.version) }, { it.sha in builtShas })) }
 
     private fun verifyShas(
         jars: List<ModuleJar>,
@@ -157,7 +165,7 @@ class ModulesManager internal constructor(
             }
 
             requireVerified -> {
-                plugin.logger.severe("Skipping bundled module $jar from ${jar.source.name}: its SHA-256 is not verified")
+                plugin.logger.severe("Skipping bundled module $jar from ${jar.source.name}: its SHA-256 is not on EcoHub and it was not built with this eco jar")
                 plugin.modules.markUnavailable(id = jar.name, reason = "SHA-256 not verified")
                 false
             }
@@ -177,7 +185,8 @@ class ModulesManager internal constructor(
 
     /**
      * Copy each jar into the directory, unless the directory already has the same or a newer
-     * version of it. Older copies are deleted, so a module is never there twice.
+     * version of it. A copy with the same version is still replaced by the module built with this
+     * eco jar if they differ. Older copies are deleted, so a module is never there twice.
      */
     private fun installToModulesDirectory(jars: List<ModuleJar>) {
         if (jars.isEmpty()) {
@@ -190,7 +199,7 @@ class ModulesManager internal constructor(
 
         for (jar in jars) {
             val existing = installed[jar.name].orEmpty()
-            if (existing.any { Version(it.manifest.version) >= Version(jar.version) }) {
+            if (existing.any { it.supersedes(jar) }) {
                 continue
             }
 
@@ -210,6 +219,11 @@ class ModulesManager internal constructor(
                 plugin.logger.log(Level.SEVERE, "Could not install bundled module $jar from ${jar.source.name}", it)
             }
         }
+    }
+
+    private fun InstalledJar.supersedes(jar: ModuleJar): Boolean {
+        val order = Version(manifest.version).compareTo(Version(jar.version))
+        return order > 0 || order == 0 && (jar.sha !in builtShas || sha256(file.readBytes()) == jar.sha)
     }
 
     private fun installedModules(): Map<String, List<InstalledJar>> =

@@ -195,4 +195,74 @@ class ModulesManagerTests {
 
         verify(exactly = 0) { verifiedModules.fetch() }
     }
+
+    private fun loadBuilt(built: ByteArray, vararg bundled: ByteArray) {
+        val eco = ecoPlugin("eco", emptyMap())
+        bundled.forEachIndexed { index, jar -> ecoPlugin("Plugin$index", mapOf("menus.jar" to jar)) }
+        val owner = mockk<EcoPlugin>(relaxed = true)
+        every { owner.logger } returns logger.logger
+        every { owner.file } returns eco.file
+        every { owner.configYml.getBoolOrNull(any()) } returns true
+
+        ModulesManager(owner, directory, verifiedModules, setOf(sha256(built))).load()
+    }
+
+    private fun variant(version: String, content: String): ByteArray = jarBytes(
+        mapOf(
+            ExtensionManifest.FILE_NAME to "id: menus\nmain: com.example.Main\nversion: $version\n".toByteArray(),
+            "content.txt" to content.toByteArray()
+        )
+    )
+
+    private fun installedShas(): List<String> = directory.listFiles().orEmpty().map { sha256(it.readBytes()) }
+
+    @Test
+    fun `built module needs no lookup`() {
+        val built = variant(version = "7", content = "local")
+
+        loadBuilt(built, built)
+
+        assertEquals(listOf(sha256(built)), installedShas())
+        verify(exactly = 0) { verifiedModules.fetch() }
+    }
+
+    @Test
+    fun `dev label is not trusted`() {
+        every { verifiedModules.fetch() } returns emptySet()
+
+        loadBuilt(variant(version = "7", content = "local"), variant(version = "99-DEV", content = "tampered"))
+
+        assertEquals(emptyList<String>(), installedShas())
+    }
+
+    @Test
+    fun `built module wins a tie`() {
+        val built = variant(version = "7", content = "local")
+
+        loadBuilt(built, variant(version = "7", content = "published"), built)
+
+        assertEquals(listOf(sha256(built)), installedShas())
+    }
+
+    @Test
+    fun `release beats built dev module`() {
+        val release = variant(version = "7", content = "published")
+        val built = variant(version = "6-dev", content = "local")
+        every { verifiedModules.fetch() } returns setOf(sha256(release))
+
+        loadBuilt(built, built, release)
+
+        assertEquals(listOf(sha256(release)), installedShas())
+    }
+
+    @Test
+    fun `rebuilt module is reinstalled`() {
+        val built = variant(version = "7", content = "new")
+        directory.mkdirs()
+        File(directory, "old-name.jar").writeBytes(variant(version = "7", content = "old"))
+
+        loadBuilt(built, built)
+
+        assertEquals(listOf(sha256(built)), installedShas())
+    }
 }
