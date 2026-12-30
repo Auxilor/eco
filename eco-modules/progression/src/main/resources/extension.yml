@@ -1,0 +1,5 @@
+id: progression
+main: wiki.ecohub.modules.progression.ProgressionModule
+version: ${version}
+authors: [Auxilor, Exanthiax, Callum]
+depends: [menus]

@@ -1,0 +1,4 @@
+id: afk
+main: wiki.ecohub.modules.afk.AfkModule
+version: ${version}
+authors: [Auxilor, Exanthiax, Callum]

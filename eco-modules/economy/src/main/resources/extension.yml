@@ -1,0 +1,4 @@
+id: economy
+main: wiki.ecohub.modules.economy.EconomyModule
+version: ${version}
+authors: [Auxilor, Exanthiax, Callum]

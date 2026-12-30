@@ -1,0 +1,107 @@
+# jvm-lint default Detekt configuration.
+# Used with --build-upon-default-config --all-rules: every rule is on unless turned off here.
+# Codes for built-in rules come from codes/src/main/resources/com/auxilor/jvmlint/codes/codes.toml.
+
+config:
+  validation: true
+
+comments:
+  AbsentOrWrongFileLicense:
+    active: false
+  DocumentationOverPrivateFunction:
+    active: false
+  DocumentationOverPrivateProperty:
+    active: false
+  EndOfSentenceFormat:
+    active: false
+  UndocumentedPublicClass:
+    active: false
+  UndocumentedPublicFunction:
+    active: false
+  UndocumentedPublicProperty:
+    active: false
+
+complexity:
+  LongParameterList:
+    active: false
+  NamedArguments:
+    active: false
+  StringLiteralDuplication:
+    active: false
+  TooManyFunctions:
+    active: false
+
+coroutines:
+  InjectDispatcher:
+    active: false
+
+naming:
+  BooleanPropertyNaming:
+    active: false
+  ConstructorParameterNaming:
+    parameterPattern: '[a-z][A-Za-z0-9-]*'
+  PackageNaming:
+    active: false
+
+potential-bugs:
+  Deprecation:
+    active: false
+  HasPlatformType:
+    active: false
+  LateinitUsage:
+    active: false
+  MissingUseCall:
+    active: true
+    # These stay open for as long as the server, the plugin or an extension runs, and are closed when it stops.
+    ignoreClass:
+      - 'com.zaxxer.hikari.HikariDataSource'
+      - 'java.io.ByteArrayInputStream'
+      - 'java.io.ByteArrayOutputStream'
+      - 'java.util.concurrent.ExecutorService'
+      - 'kr.toxicity.model.api.tracker.EntityTracker'
+      - 'net.kyori.adventure.platform.bukkit.BukkitAudiences'
+      - 'net.luckperms.api.event.EventSubscription'
+      - 'net.minecraft.server.MinecraftServer'
+      - 'net.minecraft.server.level.ServerLevel'
+      - 'net.minecraft.world.level.Level'
+      - 'redis.clients.jedis.JedisPool'
+      - 'redis.clients.jedis.JedisSentinelPool'
+      - 'wiki.ecohub.core.extension.ExtensionClassLoader'
+      - 'wiki.ecohub.core.extension.PaperExtensionClassLoader'
+
+style:
+  ReturnCount:
+    active: false
+  ClassOrdering:
+    active: false
+  DataClassContainsFunctions:
+    active: false
+  DataClassShouldBeImmutable:
+    active: false
+  ForbiddenComment:
+    active: true
+    comments:
+      - value: 'TODO'
+        reason: 'TODO without a ticket reference.'
+      - value: 'FIXME'
+        reason: 'FIXME without a ticket reference.'
+      - value: 'STOPSHIP'
+        reason: 'STOPSHIP marker.'
+    allowedPatterns: '[A-Z][A-Za-z]+-\d+'
+  MaxLineLength:
+    active: true
+    maxLineLength: 500
+  StringShouldBeRawString:
+    active: false
+  UnnecessaryFullyQualifiedName:
+    active: false
+  UseDataClass:
+    active: false
+  WildcardImport:
+    active: true
+    excludeImports: []
+
+jvm-lint:
+  CX016:
+    active: false
+  active: true

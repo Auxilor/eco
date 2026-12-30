@@ -1,0 +1,14 @@
+# Header.
+
+# About a.
+a: 1
+
+# About section.
+section:
+  # About first.
+  first: true
+  # About second.
+  second: false
+
+# About b.
+b: 2

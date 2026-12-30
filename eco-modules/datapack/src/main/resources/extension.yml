@@ -1,0 +1,4 @@
+id: datapack
+main: wiki.ecohub.modules.datapack.DatapackModule
+version: ${version}
+authors: [Auxilor, Exanthiax, Callum]

@@ -1,0 +1,79 @@
+# Russian text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&a&leco&r &8» &r"
+  no-permission: "&cУ вас нет прав на это!"
+  not-player: "&cЭту команду может выполнить только игрок"
+  invalid-command: "&cНеизвестная подкоманда!"
+  reloaded: "Перезагружено за %time% мс!"
+
+  cannot-afford: "&cВам это не по карману! &fСтоимость: &a$$%cost%"
+  cannot-afford-type: "&cВам это не по карману! &fСтоимость: &a%cost% %type%"
+  cannot-afford-price: "&cВам это не по карману! &fЦена: %price%"
+  on-cooldown: "&cЭтот эффект перезаряжается! &fОсталось: &a%seconds% сек."
+  cannot-transmit: "&cЗдесь нельзя передавать!"
+
+  must-specify-player: "&cУкажите игрока!"
+  invalid-player: "&cНеверный ник игрока!"
+
+  must-specify-slot: "&cУкажите слот!"
+  invalid-slot: "&cНеверный слот &f%slot%&c! Используйте любой слот, который принимает in_slot, например &fmainhand&c, &foffhand&c, &farmor&c, &fany&c, номера слотов или их комбинации через запятую."
+  empty-slot: "&cСлот &f%slot%&c игрока %player% пуст!"
+  item-data-header: "&aДанные предмета игрока %player%, слот %slot%"
+
+  must-specify-point: "&cУкажите тип очков!"
+
+  must-specify-level-id: "&cУкажите ID уровня!"
+  invalid-level-id: "&cНеверный ID уровня!"
+  must-have-item: "&cЭтот игрок должен держать предмет!"
+  item-level-xp-given: "&a%amount% &fопыта добавлено предмету в руке &a%playername% &fдля уровня &a%level%&f!"
+  item-level-given: "&a%amount% &fуров. добавлено предмету в руке &a%playername% &fдля уровня &a%level%&f!"
+
+  must-specify-amount: "&cУкажите количество!"
+  invalid-amount: "&cНеверное количество!"
+
+  points-reset: "&fОчки &a%point% &fигрока &a%playername%&f сброшены!"
+  points-given: "&a%amount% &a%point% &fдобавлено игроку &a%playername%&f!"
+  points-taken: "&a%amount% &a%point% &fзабрано у игрока &a%playername%&f!"
+  points-set: "&fУ игрока &a%playername%&f теперь &a%amount% &a%point%&f!"
+  points-amount: "&rУ &6%playername% &e%amount% &a%point%&r!"
+
+  points-taken-all: "&a%amount% &a%point% &fзабрано у всех игроков!"
+  points-set-all: "&fУ всех игроков теперь &a%amount% &a%point%&f!"
+  points-given-all: "&a%amount% &a%point% &fдобавлено всем игрокам!"
+  points-reset-all: "&fОчки &a%point% &fвсех игроков сброшены!"
+
+  must-specify-dispatcher: "&cУкажите dispatcher!"
+  invalid-dispatcher: "&cНеверный dispatcher!"
+  must-specify-trigger: "&cУкажите триггер!"
+  triggered: "custom_%id% сработал!"
+
+  debug: "Информация записана в консоль сервера"
+
+  deprecated-command: "&c/%command% устарела и будет удалена %date%. Используйте &f/%replacement%&c."
+
+infinity: "∞"
+multiple-in-craft: "&l&c! &fЭтот рецепт требует &a%amount%&f этого предмета."
+
+# Specify default display names for prices made through ConfiguredPrice#create
+# These will override any custom configured price display names.
+# You can use %value% and %value_commas% as placeholders.
+price-display:
+  - type: example_type
+    display: "&eЦена: %value%"
+
+# Shown by a plugin's leaderboard command in place of the entries when the leaderboard has no
+# records to display. A plugin that sets this key in its own lang.yml overrides it.
+no-leaderboard-records: "&cВ таблице лидеров нет записей"

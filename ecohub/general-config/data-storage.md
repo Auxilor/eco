@@ -18,10 +18,9 @@ data-handler: sqlite
 | `mysql` | SQL database | Networks (BungeeCord/Velocity) | Yes |
 | `mariadb` | SQL database | Networks (BungeeCord/Velocity) | Yes |
 | `postgresql` (or `postgres`) | SQL database | Networks (BungeeCord/Velocity) | Yes |
-| `mongodb` (or `mongo`) | Document database | Networks (BungeeCord/Velocity) | Yes |
 | `redis` | In-memory database, standalone or Sentinel | Networks (BungeeCord/Velocity) | Yes |
 
-If you run one server, keep `sqlite`: there is nothing to set up. If you run a network and want players to keep their data across servers, point every server at the same MySQL, MariaDB, PostgreSQL, MongoDB or Redis database.
+If you run one server, keep `sqlite`: there is nothing to set up. If you run a network and want players to keep their data across servers, point every server at the same MySQL, MariaDB, PostgreSQL or Redis database.
 
 `yaml` is no longer a storage type. A config that still says `yaml` is treated as `sqlite`, and any data left in `data.yml` is moved across automatically.
 
@@ -84,22 +83,6 @@ postgresql:
   database: database
   user: username
   password: p4ssw0rd
-```
-
-## MongoDB
-
-```yaml
-data-handler: mongodb
-
-mongodb:
-  # The full MongoDB connection URL.
-  url: "mongodb://user:password@localhost:27017"
-
-  # The name of the database to use.
-  database: eco
-
-  # The collection to use for player data.
-  collection: profiles
 ```
 
 ## Redis

@@ -1,7 +1,39 @@
 # How to contribute to eco
 
-Please open any Pull Requests into the `develop` branch or ideally into a new branch for your changes. PRs that go into `master` won't be ignored, but I have to checkout and merge manually, which makes your PR show as being closed.
+Open pull requests into `master`, from a new branch for each change. For anything large, ask in the
+[Discord](https://discord.gg/ZcwpSsE) first.
 
-Do not write any Kotlin-only APIs; all API components should be written in Java, Kotlin extensions should not have functionality that isn't available in java. The same applies the other way round, do not write any backend code in Java, it should be Kotlin-exclusive.
+## Setup
 
-If you have any questions about contributing, feel free to ask in the [Discord](https://discord.gg/ZcwpSsE)!
+```bash
+git clone https://github.com/Auxilor/eco
+cd eco
+./gradlew build
+```
+
+The build needs JDK 25. The plugin jar is copied to `bin/`. The [README](README.md#work-on-eco) lists what each folder
+contains.
+
+## Code
+
+- Write everything in Kotlin.
+- Add KDoc to everything that is not `private`. Use full, readable names.
+- eco runs on Spigot, Paper and Folia, from Minecraft 1.21. Code that uses Paper-only API needs a Spigot path or a
+  runtime check.
+- eco compiles against the newest server API. Check the version with `Prerequisite.hasVersion` before you use anything
+  that older versions do not have. Do not use reflection for this.
+- Code for one Minecraft version belongs in `eco-nms`.
+- Code for one feature or one group of integrations belongs in a module in `eco-modules`. Shared API belongs in
+  `eco-kernel`.
+- Add tests for new behaviour, and for bugs you fix.
+
+## Module versions
+
+Each module has its own `moduleVersion` in its `gradle.properties`. If your change alters the jar of a module that is
+already released, raise its `moduleVersion` by one. The Build workflow lists the modules that need this.
+
+## Pull requests
+
+- Start the title with `feat:`, `fix:`, `chore:` or `docs:`.
+- The Build and jvm-lint workflows must pass.
+- If you change a config option, command, placeholder or permission, update the pages in `ecohub` too.

@@ -1,0 +1,4 @@
+id: anti-grief
+main: wiki.ecohub.modules.antigrief.AntiGriefModule
+version: ${version}
+authors: [Auxilor, Exanthiax, Callum]

@@ -1,0 +1,63 @@
+# GUI items.
+close:
+  item: barrier
+  name: "&cClose"
+blocked:
+  item: black_stained_glass_pane
+  name: "&cBlocked"
+next-page:
+  item:
+    active: arrow
+    inactive: gray_dye
+  name:
+    active: "&fNext"
+    inactive: "&7Next"
+marker:
+  item:
+    active: green_dye
+    inactive: red_dye
+  name:
+    active: "&aOn"
+    inactive: "&cOff"
+buttons:
+  - item: stone
+    name: "&fAdd 1"
+    amount: 1
+other: 5
+info:
+  item: book
+  name: "&fInfo"
+bag:
+  blocked-item:
+    item: black_stained_glass_pane
+    name: "&cBlocked"
+    lore:
+      - "&7Upgrade your bag"
+  upgrade:
+    max-item:
+      item: barrier
+      name: "&cMax"
+      lore:
+        - "&7Largest size"
+toggle:
+  item:
+    active: lime_dye
+    inactive: gray_dye
+  name:
+    active: "&aOn"
+    inactive: "&7Off"
+  lore:
+    active:
+      - "&7Click"
+    inactive:
+      - "&7Click"
+settings:
+  item:
+    row: 1
+    column: 2
+  lore:
+    - "&7Settings"
+menu:
+  mask:
+    items:
+      - black_stained_glass_pane

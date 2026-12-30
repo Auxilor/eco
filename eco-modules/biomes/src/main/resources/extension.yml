@@ -1,0 +1,4 @@
+id: biomes
+main: wiki.ecohub.modules.biomes.BiomesModule
+version: ${version}
+authors: [Auxilor, Exanthiax, Callum]

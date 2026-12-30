@@ -1,0 +1,19 @@
+package wiki.ecohub.modules.effectssystem.internal.condition.item
+
+import org.bukkit.entity.LivingEntity
+import org.bukkit.inventory.EquipmentSlot
+import org.bukkit.inventory.ItemStack
+import wiki.ecohub.game.entity.getEquippedItem
+import wiki.ecohub.rules.condition.ItemCondition
+
+/**
+ * Passes when the entity is wearing the specified boots.
+ *
+ * Registered as the `wearing_boots` condition. Reads `items` (or `item`).
+ */
+object ConditionWearingBoots : ItemCondition("wearing_boots") {
+    override val description = "Passes when the entity is wearing the specified boots."
+    override val categories = setOf("inventory")
+
+    override fun getItems(entity: LivingEntity): Collection<ItemStack?> = listOfNotNull(entity.getEquippedItem(EquipmentSlot.FEET))
+}

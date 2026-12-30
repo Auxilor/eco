@@ -1,0 +1,79 @@
+# Simplified Chinese text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&a&leco&r &8» &r"
+  no-permission: "&c你没有权限这样做！"
+  not-player: "&c此命令只能由玩家执行"
+  invalid-command: "&c未知的子命令！"
+  reloaded: "重载完成，用时 %time%ms！"
+
+  cannot-afford: "&c你负担不起！&f花费：&a$$%cost%"
+  cannot-afford-type: "&c你负担不起！&f花费：&a%cost% %type%"
+  cannot-afford-price: "&c你负担不起！&f价格：%price%"
+  on-cooldown: "&c此效果正在冷却中！&f剩余时间：&a%seconds% 秒"
+  cannot-transmit: "&c你不能在这里进行传输！"
+
+  must-specify-player: "&c你必须指定玩家！"
+  invalid-player: "&c无效的玩家名称！"
+
+  must-specify-slot: "&c你必须指定栏位！"
+  invalid-slot: "&c无效的栏位 &f%slot%&c！请使用 in_slot 接受的任意栏位，例如 &fmainhand&c、&foffhand&c、&farmor&c、&fany&c、数字栏位或以逗号分隔的组合。"
+  empty-slot: "&c%player% 的栏位 &f%slot%&c 是空的！"
+  item-data-header: "&a%player% 栏位 %slot% 的物品数据"
+
+  must-specify-point: "&c你必须指定点数类型！"
+
+  must-specify-level-id: "&c你必须指定等级 ID！"
+  invalid-level-id: "&c无效的等级 ID！"
+  must-have-item: "&c该玩家必须手持物品！"
+  item-level-xp-given: "&f已为 &a%playername% &f手持物品的等级 &a%level% &f添加 &a%amount% &f经验！"
+  item-level-given: "&f已为 &a%playername% &f手持物品的等级 &a%level% &f添加 &a%amount% &f级！"
+
+  must-specify-amount: "&c你必须指定数量！"
+  invalid-amount: "&c无效的数量！"
+
+  points-reset: "&f已重置 &a%playername% &f的 &a%point% &f点数！"
+  points-given: "&f已为 &a%playername%&f 添加 &a%amount% &a%point%&f！"
+  points-taken: "&f已从 &a%playername%&f 移除 &a%amount% &a%point%&f！"
+  points-set: "&f已将 &a%playername%&f 的 &a%point% &f设为 &a%amount%&f！"
+  points-amount: "&6%playername% &r拥有 &e%amount% &a%point%&r！"
+
+  points-taken-all: "&f已从所有玩家移除 &a%amount% &a%point%&f！"
+  points-set-all: "&f已将所有玩家的 &a%point% &f设为 &a%amount%&f！"
+  points-given-all: "&f已为所有玩家添加 &a%amount% &a%point%&f！"
+  points-reset-all: "&f已重置所有玩家的 &a%point%&f！"
+
+  must-specify-dispatcher: "&c你必须指定 dispatcher！"
+  invalid-dispatcher: "&c无效的 dispatcher！"
+  must-specify-trigger: "&c你必须指定触发器！"
+  triggered: "custom_%id% 已触发！"
+
+  debug: "已将信息记录到服务器控制台"
+
+  deprecated-command: "&c/%command% 已弃用，将于 %date% 移除。请改用 &f/%replacement%&c。"
+
+infinity: "∞"
+multiple-in-craft: "&l&c! &f此配方需要 &a%amount%&f 个此物品。"
+
+# Specify default display names for prices made through ConfiguredPrice#create
+# These will override any custom configured price display names.
+# You can use %value% and %value_commas% as placeholders.
+price-display:
+  - type: example_type
+    display: "&e价格：%value%"
+
+# Shown by a plugin's leaderboard command in place of the entries when the leaderboard has no
+# records to display. A plugin that sets this key in its own lang.yml overrides it.
+no-leaderboard-records: "&c暂无排行榜记录"

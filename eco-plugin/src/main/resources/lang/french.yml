@@ -1,0 +1,79 @@
+# French text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&a&leco&r &8» &r"
+  no-permission: "&cVous n'avez pas la permission de faire ça !"
+  not-player: "&cCette commande doit être exécutée par un joueur"
+  invalid-command: "&cSous-commande inconnue !"
+  reloaded: "Rechargé en %time%ms !"
+
+  cannot-afford: "&cVous n'avez pas les moyens de faire ça ! &fCoût : &a$$%cost%"
+  cannot-afford-type: "&cVous n'avez pas les moyens de faire ça ! &fCoût : &a%cost% %type%"
+  cannot-afford-price: "&cVous n'avez pas les moyens de faire ça ! &fPrix : %price%"
+  on-cooldown: "&cCet effet est en recharge ! &fTemps restant : &a%seconds% secondes"
+  cannot-transmit: "&cVous ne pouvez pas transmettre ici !"
+
+  must-specify-player: "&cVous devez indiquer le joueur !"
+  invalid-player: "&cNom de joueur invalide !"
+
+  must-specify-slot: "&cVous devez indiquer l'emplacement !"
+  invalid-slot: "&cEmplacement &f%slot%&c invalide ! Utilisez un emplacement accepté par in_slot, comme &fmainhand&c, &foffhand&c, &farmor&c, &fany&c, des emplacements numériques ou des combinaisons séparées par des virgules."
+  empty-slot: "&cL'emplacement &f%slot%&c de %player% est vide !"
+  item-data-header: "&aDonnées de l'objet de %player%, emplacement %slot%"
+
+  must-specify-point: "&cVous devez indiquer le point !"
+
+  must-specify-level-id: "&cVous devez indiquer un ID de niveau !"
+  invalid-level-id: "&cID de niveau invalide !"
+  must-have-item: "&cCe joueur doit tenir un objet !"
+  item-level-xp-given: "&a%amount% &fXP ajoutés à l'objet tenu par &a%playername% &fpour le niveau &a%level%&f !"
+  item-level-given: "&a%amount% &fniveau(x) ajouté(s) à l'objet tenu par &a%playername% &fpour le niveau &a%level%&f !"
+
+  must-specify-amount: "&cVous devez indiquer la quantité !"
+  invalid-amount: "&cQuantité invalide !"
+
+  points-reset: "&fLes &apoints &f%point% de &a%playername%&f ont été réinitialisés !"
+  points-given: "&a%amount% &a%point% &font été ajoutés à &a%playername%&f !"
+  points-taken: "&a%amount% &a%point% &font été retirés à &a%playername%&f !"
+  points-set: "&a%playername%&f a maintenant &a%amount% &a%point%&f !"
+  points-amount: "&6%playername% &ra &e%amount% &a%point%&r !"
+
+  points-taken-all: "&a%amount% &a%point% &font été retirés à tous les joueurs !"
+  points-set-all: "&fTous les joueurs ont maintenant &a%amount% &a%point%&f !"
+  points-given-all: "&a%amount% &a%point% &font été ajoutés à tous les joueurs !"
+  points-reset-all: "&fLes &a%point% &fde tous les joueurs ont été réinitialisés !"
+
+  must-specify-dispatcher: "&cVous devez indiquer le dispatcher !"
+  invalid-dispatcher: "&cDispatcher invalide !"
+  must-specify-trigger: "&cVous devez indiquer le trigger !"
+  triggered: "custom_%id% a été déclenché !"
+
+  debug: "Informations enregistrées dans la console du serveur"
+
+  deprecated-command: "&c/%command% est obsolète et sera supprimé le %date%. Utilisez &f/%replacement%&c à la place."
+
+infinity: "∞"
+multiple-in-craft: "&l&c! &fCette recette nécessite &a%amount%&f de cet objet."
+
+# Specify default display names for prices made through ConfiguredPrice#create
+# These will override any custom configured price display names.
+# You can use %value% and %value_commas% as placeholders.
+price-display:
+  - type: example_type
+    display: "&ePrix : %value%"
+
+# Shown by a plugin's leaderboard command in place of the entries when the leaderboard has no
+# records to display. A plugin that sets this key in its own lang.yml overrides it.
+no-leaderboard-records: "&cAucune entrée dans le classement"

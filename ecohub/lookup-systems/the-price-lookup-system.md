@@ -5,7 +5,7 @@ sidebar_position: 3
 
 ## What are Prices?
 
-Lots of servers have lots of different types of economies. Maybe you have a standard vault economy, maybe you have an item-based economy, maybe you're using [points](https://hub.auxilor.io/wiki/libreforge/points), or something else entirely.
+Lots of servers have lots of different types of economies. Maybe you have a standard vault economy, maybe you have an item-based economy, maybe you're using [points](https://hub.auxilor.io/wiki/eco/points), or something else entirely.
 
 To simplify this, there's a unified way to handle all of this: the price system.
 For price values, you can use [math](https://hub.auxilor.io/wiki/eco/math) to create adaptive/versatile pricing systems.
@@ -18,7 +18,7 @@ Below are the different Price types you can use.
 | Standard Economy                                                     | `$`, `coins`                                                                         |
 | XP Points                                                            | `xp`, `exp`, `experience`                                                            |
 | XP Levels                                                            | `l`, `levels`, `xplevels`, `explevels`                                               |
-| [Points](https://hub.auxilor.io/wiki/libreforge/points)                  | `<point_id>`, eg `souls`                                                             |
+| [Points](https://hub.auxilor.io/wiki/eco/points)                  | `<point_id>`, eg `souls`                                                             |
 | [Magic](https://hub.auxilor.io/wiki/ecoskills/how-to-configure-magic) | `<magic_id>`, eg `mana`                                                              |
 | Player Points (External)                                             | `p_points`, `player_points`                                                          |
 | [EcoBits](https://hub.auxilor.io/wiki/ecobits/ecobits)                        | `<ecobits_id>`                                                                       |
@@ -29,7 +29,7 @@ Below are the different Price types you can use.
 | [Items](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system)           | Use the [item-lookup-system](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system) here |
 
 ## Effects System
-Prices work with the libreforge effects and conditions that give, take, or check a price, such as `give_price`, `pay_price` and `can_afford_price`. See the [libreforge wiki](https://hub.auxilor.io/wiki/libreforge/give_price?category=effects) for their options.
+Prices work with the effects and conditions that give, take, or check a price, such as `give_price`, `pay_price` and `can_afford_price`. See the [effects list](https://hub.auxilor.io/wiki/eco/give_price?category=effects) for their options.
 
 ## Display Names
 

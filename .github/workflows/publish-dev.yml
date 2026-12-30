@@ -1,0 +1,41 @@
+name: Publish dev build
+on:
+  push:
+    branches:
+      - master
+# One at a time, as each build's number comes from what the last one published.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+jobs:
+  publish-dev:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout latest code
+        uses: actions/checkout@v4
+        with:
+          # Not the pushed commit, or re-running an old build would give old code the newest number.
+          ref: master
+      - name: Work out version
+        id: version
+        run: |
+          version="$(bash .github/scripts/dev-version.sh)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Publish artifact
+        # No ecohubModulesKey: only releases add their module hashes to the ones servers trust.
+        env:
+          ORG_GRADLE_PROJECT_ecohubUsername: ${{ secrets.ECOHUB_MAVEN_USERNAME }}
+          ORG_GRADLE_PROJECT_ecohubKey: ${{ secrets.ECOHUB_MAVEN_PASSWORD }}
+          NEW_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          echo "New version: ${NEW_VERSION}"
+          ./gradlew "-Pversion=${NEW_VERSION}" publishToEcoHub

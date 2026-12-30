@@ -39,7 +39,7 @@ default configs for performance reasons.
 
 Item tags are groups of items. A list of vanilla tags can be found [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Tag.html), and you can use them with `#tag`, e.g. `#items_pickaxes`. These are especially useful in filters and recipes where you may use the same lists of items in different places.
 
-You can create your own tags in [tags.yml](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system#item-tags) too, use `#libreforge:<tag_id>` to reference these.
+You can create your own tags in [tags.yml](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system#item-tags) too, use `#eco:<tag_id>` to reference these.
 ```yaml
 tags:
   - id: example_tag # The ID, used in the item-lookup-system.
@@ -114,10 +114,10 @@ Items can  have modifiers applied to them. For example, lets say you're configur
 - **Skull Texture:** If the material is a player head, you can specify the texture with `texture:"<base64>"`. A list of skulls and textures can be found [here](https://minecraft-heads.com/).
 - **Reforge:** You can specify the reforge by adding `reforge:<id>` to the key.
 - **Spawner Entity:** You can specify the spawner entity with `entity:<id>`
-- **Glider:** You can make any chestplate slot item a glider (work like an elytra) with `glider`
-- **Item Model:** You can set the item model (different to custom-model-data) with `item_model:<namespace>:<id>`, e.g. `item_model:nexo:dragon_helmet`. For minecraft items, you can skip the namespace
-- **Tooltip Style:** You can set the tooltip style with `tooltip_style:<namespace>:<id>`, e.g. `tooltip_style:nexo:epic_tooltip`.
-- **Use Cooldown:** You can give an item a cooldown after it is used with `use_cooldown:<seconds>:[namespace:id]`, e.g. `use_cooldown:5` or `use_cooldown:2.5:myserver:dash`. The cooldown group is optional; items in the same group share one cooldown. Without a group, the cooldown applies to that item type only
+- **Glider:** You can make any chestplate slot item a glider (work like an elytra) with `glider`. Requires 1.21.2+
+- **Item Model:** You can set the item model (different to custom-model-data) with `item_model:<namespace>:<id>`, e.g. `item_model:nexo:dragon_helmet`. For minecraft items, you can skip the namespace. Requires 1.21.2+
+- **Tooltip Style:** You can set the tooltip style with `tooltip_style:<namespace>:<id>`, e.g. `tooltip_style:nexo:epic_tooltip`. Requires 1.21.2+
+- **Use Cooldown:** You can give an item a cooldown after it is used with `use_cooldown:<seconds>:[namespace:id]`, e.g. `use_cooldown:5` or `use_cooldown:2.5:myserver:dash`. The cooldown group is optional; items in the same group share one cooldown. Without a group, the cooldown applies to that item type only. Requires 1.21.2+
 - **Item Name:** You can set the item name (different to display name) with `item_name:<name>`
 - **Cooking Fuel (26.3+):** You can make any item furnace, smoker and blast furnace fuel with `cooking_fuel:<burn ticks>:[speed]`, e.g. `cooking_fuel:3200` or `cooking_fuel:800:2`. The speed multiplier is optional and defaults to 1
 - **Brewing Fuel (26.3+):** You can make any item brewing stand fuel with `brewing_fuel:<uses>:[speed]`, e.g. `magma_cream brewing_fuel:8:1.5`. Blaze powder gives 20 uses
