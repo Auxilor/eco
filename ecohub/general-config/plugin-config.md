@@ -99,7 +99,7 @@ Leaderboards are built in the background and read from a snapshot, so these opti
 
 :::danger Options that can break a server
 - `datapacks.remove-orphaned` deletes datapacks from plugins that are no longer installed. This can permanently break worlds that were generated with them. Take a backup first.
-- `modules.require-verified-shas` and `modules.verify-shas` check the modules bundled in eco plugins against the hashes eco trusts. eco fetches these from EcoHub on startup and saves them to `verified-modules.json` in its folder, which it uses if EcoHub is offline. Leave both options on.
+- `modules.require-verified-shas` and `modules.verify-shas` check the modules bundled in eco plugins against the hashes eco trusts. eco always trusts the modules it was built with. For any other module, it fetches the hashes from EcoHub on startup and saves them to `verified-modules.json` in its folder, which it uses if EcoHub is offline. Leave both options on.
 - `modules.allow-custom-modules` and `extensions.enabled` load code that eco has not checked, with full access to the server. Only enable them for files you trust.
 :::
 
