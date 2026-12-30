@@ -55,7 +55,7 @@ object OutdatedPlugins : Listener {
 
         plugin.logger.severe("These plugins failed to load, so their items and data are")
         plugin.logger.severe("unregistered, which can cause other plugins to delete them.")
-        plugin.logger.severe("Update eco here: https://polymart.org/product/773/eco")
+        plugin.logger.severe("Update eco here: https://ecohub.wiki/resources/eco")
         plugin.logger.severe("To start anyway, set shutdown-on-outdated-plugin to false in eco's config.yml.")
 
         Bukkit.getServer().shutdown()
