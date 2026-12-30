@@ -47,7 +47,7 @@ It is a small core plus 16 modules, and each plugin bundles only the modules it 
 
 | | |
 | --- | --- |
-| **Releases** | [Modrinth](https://modrinth.com/plugin/eco-plugin), [EcoHub](https://ecohub.wiki/resources/eco) [GitHub](https://github.com/Auxilor/eco/releases), [SpigotMC](https://www.spigotmc.org/resources/eco.133178/) or [VoxelShop](https://polymart.org/resource/eco.773) |
+| **Releases** | [Modrinth](https://modrinth.com/plugin/eco-plugin), [EcoHub](https://ecohub.wiki/resources/eco), [GitHub](https://github.com/Auxilor/eco/releases), [SpigotMC](https://www.spigotmc.org/resources/eco.133178/) or [VoxelShop](https://polymart.org/resource/eco.773) |
 | **Minecraft** | 1.21 or newer |
 | **Server** | Paper (recommended), Spigot or Folia |
 
