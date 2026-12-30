@@ -34,7 +34,7 @@ jobs:
         # No ecohubModulesKey: only releases add their module hashes to the ones servers trust.
         env:
           ORG_GRADLE_PROJECT_ecohubUsername: ${{ secrets.ECOHUB_MAVEN_USERNAME }}
-          ORG_GRADLE_PROJECT_ecohubKey: ${{ secrets.ECOHUB_MAVEN_KEY }}
+          ORG_GRADLE_PROJECT_ecohubKey: ${{ secrets.ECOHUB_MAVEN_PASSWORD }}
           NEW_VERSION: ${{ steps.version.outputs.version }}
         run: |
           echo "New version: ${NEW_VERSION}"

@@ -31,7 +31,7 @@ jobs:
       - name: Publish artifact
         env:
           ORG_GRADLE_PROJECT_ecohubUsername: ${{ secrets.ECOHUB_MAVEN_USERNAME }}
-          ORG_GRADLE_PROJECT_ecohubKey: ${{ secrets.ECOHUB_MAVEN_KEY }}
+          ORG_GRADLE_PROJECT_ecohubKey: ${{ secrets.ECOHUB_MAVEN_PASSWORD }}
           ORG_GRADLE_PROJECT_ecohubModulesKey: ${{ secrets.ECOHUB_MODULES_KEY }}
           NEW_VERSION: ${{ github.ref_name }}
         run: |
