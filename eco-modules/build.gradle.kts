@@ -83,7 +83,11 @@ subprojects {
         maven("https://repo.artillex-studios.com/releases/")
 
         // IridiumSkyblock
-        maven("https://nexus.iridiumdevelopment.net/repository/maven-releases/")
+        maven("https://nexus.iridiumdevelopment.net/repository/maven-releases/") {
+            content {
+                includeGroup("com.iridium")
+            }
+        }
 
         // Multiverse-Inventories
         maven("https://repo.onarandombox.com/content/groups/public/")
