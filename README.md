@@ -47,7 +47,7 @@ It is a small core plus 16 modules, and each plugin bundles only the modules it 
 
 | | |
 | --- | --- |
-| **Releases** | [GitHub](https://github.com/Auxilor/eco/releases) or [Polymart](https://polymart.org/resource/eco.773) |
+| **Releases** | [Modrinth](https://modrinth.com/plugin/eco-plugin), [GitHub](https://github.com/Auxilor/eco/releases) or [Polymart](https://polymart.org/resource/eco.773) |
 | **Minecraft** | 1.21 or newer |
 | **Server** | Paper (recommended), Spigot or Folia |
 
@@ -201,9 +201,8 @@ years after its release. Versions released before 27 December 2026 stay under th
 
 <div align="center">
 
-### Our partners
+### Our hosting partner
 
-<a href="https://gamersupps.gg/discount/Auxilor?afmc=Auxilor"><img src="https://i.imgur.com/7mFhlQO.png" alt="Gamer Supps" width="45%"></a>
-<a href="https://dedimc.promo/Auxilor"><img src="https://i.imgur.com/x9aeH38.png" alt="DedicatedMC" width="45%"></a>
+<a href="https://bearded.wtf/eco"><img src="https://hub.auxilor.io/api/public/media/beardedhost-wide" alt="BeardedHost"></a>
 
 </div>
