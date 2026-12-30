@@ -58,6 +58,8 @@ class RenderedInventory(
      */
     lateinit var inventory: Inventory
 
+    private val title by lazy { menu.getTitle().withPlaceholdersFor(player) }
+
     private fun isPlacedByPlayer(slot: Slot, item: ItemStack): Boolean = if (slot.isCaptiveFromEmpty()) {
         !item.isEcoEmpty
     } else {
@@ -78,7 +80,7 @@ class RenderedInventory(
     /**
      * Render the menu into the inventory.
      *
-     * Captive slots keep the item the player put there; other slots get their current item. Fires a [CaptiveItemChangeEvent] for each captive slot that changed, then runs the render handlers and updates the title. Does nothing, and unregisters the inventory, if this menu is no longer open.
+     * Captive slots keep the item the player put there; other slots get their current item, with the viewer's placeholders in its name and lore replaced. Fires a [CaptiveItemChangeEvent] for each captive slot that changed, then runs the render handlers and updates the title. Does nothing, and unregisters the inventory, if this menu is no longer open.
      */
     fun render() {
         if (!::inventory.isInitialized) {
@@ -105,7 +107,7 @@ class RenderedInventory(
                 captiveFlags[index] = true
                 inventory.getItem(index)?.takeIf { isPlacedByPlayer(slot, it) }?.let { newCaptive[position] = it }
             } else {
-                inventory.setItem(index, slot.getItemStack(player))
+                inventory.setItem(index, slot.getItemStack(player).withPlaceholdersFor(player))
             }
         }
 
@@ -119,7 +121,7 @@ class RenderedInventory(
             for (index in captiveFlags.indices.filterNot { captiveFlags[it] }) {
                 val slot = menu.getSlot(row = index / columns + 1, column = index % columns + 1, player)
 
-                inventory.setItem(index, slot.getItemStack(player))
+                inventory.setItem(index, slot.getItemStack(player).withPlaceholdersFor(player))
             }
         }
     }
@@ -147,18 +149,16 @@ class RenderedInventory(
     }
 
     /**
-     * Get the title with `%page%` and `%max_page%` replaced.
+     * Get the title with `%page%`, `%max_page%` and the viewer's placeholders replaced. The viewer's placeholders keep the value they had when the menu opened.
      *
-     * @return The resolved title, or null if the title has no page placeholders.
+     * @return The resolved title, or null if the title is the same for every viewer and page.
      */
     fun resolveDynamicTitle(): String? {
-        val template = menu.getTitle()
-
-        if (!template.contains("%page%") && !template.contains("%max_page%")) {
-            return null
+        if (!title.contains("%page%") && !title.contains("%max_page%")) {
+            return title.takeIf { it != menu.getTitle() }
         }
 
-        return template
+        return title
             .replace(oldValue = "%page%", newValue = menu.getPage(player).toString())
             .replace(oldValue = "%max_page%", newValue = menu.getMaxPage(player).toString())
     }

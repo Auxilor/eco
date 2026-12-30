@@ -24,8 +24,8 @@ fun Collection<String>.hasEnumName(name: String): Boolean =
  * placeholders.
  *
  * Each element is formatted individually, exactly as by [String.formatEco], which lists the
- * placeholder and colour code formats processed. Note that [formatPlaceholders] defaults to
- * false, so by default no placeholders are translated and [player] has no effect.
+ * placeholder and colour code formats processed. [formatPlaceholders] defaults to true when a
+ * [player] is given.
  *
  * @param player             The player to translate placeholders with respect to.
  * @param formatPlaceholders If placeholders should be translated as well as colour codes.
@@ -34,7 +34,7 @@ fun Collection<String>.hasEnumName(name: String): Boolean =
  */
 fun List<String>.formatEco(
     player: Player? = null,
-    formatPlaceholders: Boolean = false
+    formatPlaceholders: Boolean = player != null
 ): List<String> = StringUtils.formatList(
     this,
     player,

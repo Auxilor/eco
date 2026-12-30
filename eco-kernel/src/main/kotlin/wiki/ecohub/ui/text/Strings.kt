@@ -102,8 +102,7 @@ fun String.jsonToComponent(): Component =
  * Format this string for display, translating colour codes and, optionally, placeholders.
  *
  * When [formatPlaceholders] is true, `%placeholder%` placeholders (the PlaceholderAPI format)
- * are resolved against [player] first. Note that this defaults to false, so by default no
- * placeholders are translated and [player] has no effect.
+ * are resolved against [player] first. This is the default when a [player] is given.
  *
  * Colour codes are then processed in this order:
  * 1. MiniMessage tags, such as `<red>` and `<bold>`.
@@ -124,7 +123,7 @@ fun String.jsonToComponent(): Component =
  */
 fun String.formatEco(
     player: Player? = null,
-    formatPlaceholders: Boolean = false
+    formatPlaceholders: Boolean = player != null
 ) = StringUtils.format(
     this,
     player,
