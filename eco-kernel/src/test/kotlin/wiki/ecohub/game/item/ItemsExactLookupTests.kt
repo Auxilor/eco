@@ -176,7 +176,7 @@ class ItemsExactLookupTests {
     }
 
     @Test
-    fun `a provider whose plugin is broken provides nothing`() {
+    fun `broken provider gives nothing`() {
         var failures = 0
         Items.registerProvider(object : ItemProvider("broken") {
             override fun provideForKey(key: String): TestableItem? {

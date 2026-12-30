@@ -41,12 +41,15 @@ open class Version(version: String) : Comparable<Version> {
         this.parts = IntArray(segments.size) { segments[it].toIntOrNull() ?: 0 }
     }
 
-    /**
-     * Implementation notes:
-     * - `val thisHasQualifier = this.qualifier.isNotEmpty()`: No qualifier beats a qualifier (1.0 > 1.0-SNAPSHOT)
-     * - `val thisText = ...`: Every dev build has the same text, so they sort together among other qualifiers
-     */
     override fun compareTo(other: Version): Int {
+        val partsOrder = compareParts(other)
+        return if (partsOrder != 0) partsOrder else compareQualifiers(other)
+    }
+
+    /**
+     * Compare the numeric segments only, treating missing ones as zero.
+     */
+    private fun compareParts(other: Version): Int {
         val maxLength = maxOf(a = this.parts.size, b = other.parts.size)
         for (i in 0 until maxLength) {
             val a = if (i < this.parts.size) this.parts[i] else 0
@@ -55,6 +58,14 @@ open class Version(version: String) : Comparable<Version> {
                 return a.compareTo(b)
             }
         }
+        return 0
+    }
+
+    /**
+     * Compare the qualifiers only. No qualifier beats a qualifier (1.0 > 1.0-SNAPSHOT), and every dev build
+     * has the same text, so they sort together among other qualifiers.
+     */
+    private fun compareQualifiers(other: Version): Int {
         val thisHasQualifier = this.qualifier.isNotEmpty()
         val otherHasQualifier = other.qualifier.isNotEmpty()
         if (thisHasQualifier != otherHasQualifier) {
@@ -65,7 +76,7 @@ open class Version(version: String) : Comparable<Version> {
         if (thisText != otherText) {
             return thisText.compareTo(otherText)
         }
-        return compareValues(this.devBuild, other.devBuild)
+        return compareValues(a = this.devBuild, b = other.devBuild)
     }
 
     /**
@@ -77,17 +88,7 @@ open class Version(version: String) : Comparable<Version> {
      * @param required The minimum required version.
      * @return True if this version is at least the required version.
      */
-    fun isAtLeast(required: Version): Boolean {
-        val maxLength = maxOf(a = this.parts.size, b = required.parts.size)
-        for (i in 0 until maxLength) {
-            val a = if (i < this.parts.size) this.parts[i] else 0
-            val b = if (i < required.parts.size) required.parts[i] else 0
-            if (a != b) {
-                return a > b
-            }
-        }
-        return true
-    }
+    fun isAtLeast(required: Version): Boolean = compareParts(required) >= 0
 
     override fun toString(): String = raw
 

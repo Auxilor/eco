@@ -114,7 +114,7 @@ class ReconcileRaceTests {
 
     @Test
     @DisplayName("a player first saved after the playerbase was listed survives the sweep")
-    fun `write landing while listing players`() {
+    fun `write lands during listing`() {
         val eco = mockk<Eco>(relaxed = true)
         every { Eco.get() } returns eco
 
@@ -143,7 +143,7 @@ class ReconcileRaceTests {
 
     @Test
     @DisplayName("a failed listing of players does not leak into the next sweep")
-    fun `failed listing leaves leaderboard`() {
+    fun `failed listing does not leak`() {
         val eco = mockk<Eco>(relaxed = true)
         every { Eco.get() } returns eco
 

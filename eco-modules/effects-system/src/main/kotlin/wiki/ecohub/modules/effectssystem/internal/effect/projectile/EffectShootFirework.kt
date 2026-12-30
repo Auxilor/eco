@@ -2,15 +2,12 @@ package wiki.ecohub.modules.effectssystem.internal.effect.projectile
 
 import org.bukkit.FireworkEffect
 import org.bukkit.entity.Firework
-import org.bukkit.event.entity.EntityShootBowEvent
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.ViolationContext
 import wiki.ecohub.config.arguments
 import wiki.ecohub.config.section.getIntFromExpression
-import wiki.ecohub.game.entity.launchProjectileByKey
 import wiki.ecohub.game.entity.player.runExempted
-import wiki.ecohub.game.entity.teleportRegionAware
 import wiki.ecohub.game.item.component.fireworkEffect
 import wiki.ecohub.rules.effect.Effect
 import wiki.ecohub.rules.trigger.TriggerData
@@ -65,25 +62,11 @@ object EffectShootFirework : Effect<List<FireworkEffect>>("shoot_firework") {
     @Suppress("DEPRECATION")
     override fun onTrigger(config: Config, data: TriggerData, compileData: List<FireworkEffect>): Boolean {
         val player = data.player ?: return false
-        val velocity = data.velocity
-        val fire = (data.event as? EntityShootBowEvent)?.run { projectile.fireTicks } ?: 0 > 0
+        val settings = ProjectileSettings(config, data)
 
         player.runExempted {
-            val launched = if (velocity == null || !config.getBool("inherit_velocity")) {
-                player.launchProjectileByKey("minecraft:firework_rocket")
-            } else {
-                player.launchProjectileByKey("minecraft:firework_rocket", velocity)
-            }
-            val firework = (if (config.getBool("no_source")) launched.withoutShooter() else launched) as Firework
-
-            val launchLocation = data.location
-            if (config.getBool("launch-at-location") && launchLocation != null) {
-                firework.teleportRegionAware(launchLocation)
-            }
-
-            if (fire) {
-                firework.fireTicks = Int.MAX_VALUE
-            }
+            val firework = settings.launch(player, "minecraft:firework_rocket") as Firework
+            settings.applyTo(firework)
 
             val power = config.getIntFromExpression("power", data).let { if (it in 0..255) it else 0 }
 

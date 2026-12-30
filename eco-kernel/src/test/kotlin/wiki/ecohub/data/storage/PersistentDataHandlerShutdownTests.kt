@@ -58,7 +58,7 @@ class PersistentDataHandlerShutdownTests {
     }
 
     @Test
-    fun `awaiting writes waits for all submitted ones`() {
+    fun `awaits all submitted writes`() {
         val handler = RecordingHandler(maxDelayMillis = 20)
         val uuids = List(16) { UUID.randomUUID() }
 
@@ -70,7 +70,7 @@ class PersistentDataHandlerShutdownTests {
     }
 
     @Test
-    fun `awaiting writes returns after shutdown`() {
+    fun `await returns after shutdown`() {
         val handler = RecordingHandler(maxDelayMillis = 0)
         handler.shutdown()
 

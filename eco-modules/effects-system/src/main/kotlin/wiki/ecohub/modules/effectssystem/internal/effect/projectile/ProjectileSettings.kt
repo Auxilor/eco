@@ -29,11 +29,11 @@ internal fun Projectile.withoutShooter(): Projectile {
 
     val launched = this
     val type = type.entityClass ?: return this
-    val copy = world.spawn(location, type) {
-        if (it is Fireball && launched is Fireball) {
-            it.direction = launched.direction
+    val copy = world.spawn(location, type) { spawned ->
+        if (spawned is Fireball && launched is Fireball) {
+            spawned.direction = launched.direction
         }
-        it.velocity = launched.velocity
+        spawned.velocity = launched.velocity
     } as Projectile
 
     remove()

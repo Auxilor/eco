@@ -88,7 +88,7 @@ class VersionTests {
 
     @Test
     @DisplayName("other qualifiers are still compared as text")
-    fun `other qualifiers compared as text`() {
+    fun `others compared as text`() {
         assertTrue(Version("1.0-beta.10") < Version("1.0-beta.9"))
         assertTrue(Version("1.0-SNAPSHOT") < Version("1.0-local"))
         assertEquals(Version("1.0-local"), Version("1.0.0-local"))
@@ -98,6 +98,7 @@ class VersionTests {
     @DisplayName("dev builds sort together among other qualifiers")
     fun `dev builds sort together`() {
         val sorted = listOf("1.0-beta", "1.0-dev.9", "1.0-dev.10", "1.0-dev.5x", "1.0-local", "1.0")
-        assertEquals(sorted, sorted.reversed().map(::Version).sorted().map { it.toString() })
+        val unsorted = listOf("1.0", "1.0-local", "1.0-dev.5x", "1.0-dev.10", "1.0-dev.9", "1.0-beta")
+        assertEquals(sorted, unsorted.sortedBy(::Version))
     }
 }

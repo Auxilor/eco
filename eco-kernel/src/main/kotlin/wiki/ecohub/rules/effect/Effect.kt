@@ -272,7 +272,8 @@ open class Effect<T> protected constructor(
     /**
      * Trigger the effect.
      *
-     * Returns if the execution was successful.
+     * Returns if the execution was successful. A [LinkageError] counts as a failure, as another version of
+     * the plugin that the effect calls may have a different API.
      *
      * @param trigger The trigger.
      * @param config The config.
@@ -287,7 +288,6 @@ open class Effect<T> protected constructor(
             config.compileData
         )
     } catch (e: LinkageError) {
-        // Another version of the plugin that the effect calls may have a different API
         plugin.logger.log(Level.WARNING, "Failed to trigger effect $id", e)
         false
     }
