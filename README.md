@@ -15,15 +15,15 @@
 ![Kotlin](https://img.shields.io/badge/Kotlin-100%25%20of%20the%20core-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
 [![License](https://img.shields.io/badge/license-BSL%201.1-lightgrey?style=flat-square)](LICENSE.md)
 
-[Download](#download) · [Documentation](https://ecohub.wiki/wiki/eco) · [Build a plugin](#build-a-plugin) · [Modules](#modules) · [Discord](https://discord.gg/ZcwpSsE)
+[Download](#download) · [Documentation](https://ecohub.wiki/wiki/eco) · [Build a plugin](#build-a-plugin) · [Modules](#modules) · [Discord](https://ecohub.wiki/discord) · [Donate](https://ecohub.wiki/donate)
 
 </div>
 
 ---
 
-eco powers [EcoEnchants](https://polymart.org/resource/490), [EcoItems](https://polymart.org/resource/1247),
-[EcoSkills](https://polymart.org/resource/1351), [EcoArmor](https://polymart.org/resource/687),
-[Talismans](https://polymart.org/resource/611), [Reforges](https://polymart.org/resource/1330) and many more.
+eco powers [EcoEnchants](https://ecohub.wiki/resources/ecoenchants), [EcoItems](https://ecohub.wiki/resources/ecoitems),
+[EcoSkills](https://ecohub.wiki/resources/ecoskills), [EcoArmor](https://ecohub.wiki/resources/ecoarmor),
+[Talismans](https://ecohub.wiki/resources/talismans), [Reforges](https://ecohub.wiki/resources/reforges) and many more.
 It is a small core plus 16 modules, and each plugin bundles only the modules it needs.
 
 ## What's inside
@@ -47,7 +47,7 @@ It is a small core plus 16 modules, and each plugin bundles only the modules it 
 
 | | |
 | --- | --- |
-| **Releases** | [Modrinth](https://modrinth.com/plugin/eco-plugin), [GitHub](https://github.com/Auxilor/eco/releases) or [Polymart](https://polymart.org/resource/eco.773) |
+| **Releases** | [Modrinth](https://modrinth.com/plugin/eco-plugin), [EcoHub](https://ecohub.wiki/resources/eco) [GitHub](https://github.com/Auxilor/eco/releases), [SpigotMC](https://www.spigotmc.org/resources/eco.133178/) or [VoxelShop](https://polymart.org/resource/eco.773) |
 | **Minecraft** | 1.21 or newer |
 | **Server** | Paper (recommended), Spigot or Folia |
 
@@ -189,7 +189,7 @@ cd eco
 | [`eco-bom`](eco-bom) | Matching versions of eco and every module |
 | [`ecohub`](ecohub) | Source of the eco pages on the wiki |
 
-Questions are welcome in the [Discord](https://discord.gg/ZcwpSsE).
+Questions are welcome in the [Discord](https://ecohub.wiki/discord).
 
 ## License
 
@@ -203,6 +203,6 @@ years after its release. Versions released before 27 December 2026 stay under th
 
 ### Our hosting partner
 
-<a href="https://bearded.wtf/eco"><img src="https://hub.auxilor.io/api/public/media/beardedhost-wide" alt="BeardedHost"></a>
+<a href="https://bearded.wtf/eco"><img src="https://ecohub.wiki/api/public/media/beardedhost-wide" alt="BeardedHost"></a>
 
 </div>
