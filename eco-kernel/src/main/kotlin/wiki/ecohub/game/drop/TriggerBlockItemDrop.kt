@@ -51,7 +51,7 @@ object TriggerBlockItemDrop : Trigger("block_item_drop") {
     )
     /**
      * Implementation notes:
-     * - `val contributed = LibreforgeDrops.contributions(DropCause.BLOCK, conte...`: Contributed drops join the same event as the natural ones, so they're
+     * - `val contributed = DropPipeline.contributions(DropCause.BLOCK, conte...`: Contributed drops join the same event as the natural ones, so they're
      *   modified and cancellable like any other drop and the trigger still
      *   only fires once for the break.
      * - `val addedStacks = remainingDrops.filter { stack ->`: Drops added by effects (e.g. drop_item with add_to_drops) have no backing
@@ -79,7 +79,7 @@ object TriggerBlockItemDrop : Trigger("block_item_drop") {
             tool = player.inventory.itemInMainHand
         )
 
-        val contributed = LibreforgeDrops.contributions(DropCause.BLOCK, context, block.location)
+        val contributed = DropPipeline.contributions(DropCause.BLOCK, context, block.location)
         val originalDrops = itemEntityToStack.values.toList().filterNotEmpty() + contributed.items
 
         val editableEvent = EditableDropEvent(

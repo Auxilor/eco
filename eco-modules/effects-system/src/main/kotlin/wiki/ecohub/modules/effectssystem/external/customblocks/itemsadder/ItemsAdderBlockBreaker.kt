@@ -9,7 +9,7 @@ import org.bukkit.entity.Player
 import org.bukkit.event.block.BlockBreakEvent
 import org.bukkit.inventory.EquipmentSlot
 import wiki.ecohub.game.block.CustomBlockBreaker
-import wiki.ecohub.game.drop.LibreforgeDrops
+import wiki.ecohub.game.drop.DropPipeline
 import wiki.ecohub.game.item.DurabilityUtils
 import wiki.ecohub.game.item.enchant.enchantmentOf
 import wiki.ecohub.game.item.filterNotEmpty
@@ -45,7 +45,7 @@ object ItemsAdderBlockBreaker : CustomBlockBreaker {
         val location = block.location
         val context = DropContext(player = player, block = block, blockState = block.state, tool = tool.clone())
         val loot = if (event.isDropItems) customBlock.getLoot(tool, true).filterNotEmpty() else emptyList()
-        val contribution = LibreforgeDrops.contributions(DropCause.BLOCK, context, location)
+        val contribution = DropPipeline.contributions(DropCause.BLOCK, context, location)
 
         block.world.playEffect(location, Effect.STEP_SOUND, block.type)
         CustomBlock.remove(location)
@@ -59,6 +59,6 @@ object ItemsAdderBlockBreaker : CustomBlockBreaker {
             DurabilityUtils.damageItem(player, tool, damage = 1)
         }
 
-        LibreforgeDrops.dropAll(loot, DropCause.BLOCK, context, location, contribution, event.expToDrop)
+        DropPipeline.dropAll(loot, DropCause.BLOCK, context, location, contribution, event.expToDrop)
     }
 }

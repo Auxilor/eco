@@ -2,7 +2,7 @@ name: eco
 version: ${projectVersion}
 main: wiki.ecohub.plugin.EcoSpigotPlugin
 api-version: "1.21"
-authors: [ Auxilor, Exanthiax, Callum ]
+authors: [ Exanthiax, Callum, Auxilor ]
 website: willfp.com
 load: STARTUP
 provides: [ libreforge ]

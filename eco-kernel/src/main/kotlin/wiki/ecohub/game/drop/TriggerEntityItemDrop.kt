@@ -58,7 +58,7 @@ object TriggerEntityItemDrop : Trigger("entity_item_drop") {
             entity = entity
         )
 
-        val contributed = LibreforgeDrops.contributions(DropCause.ENTITY, context, entity.location)
+        val contributed = DropPipeline.contributions(DropCause.ENTITY, context, entity.location)
         val originalDrops = event.drops.filterNotEmpty() + contributed.items
 
         val editableEvent = EditableDropEvent(

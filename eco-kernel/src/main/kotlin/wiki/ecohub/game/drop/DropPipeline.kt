@@ -6,7 +6,7 @@ import org.bukkit.entity.LivingEntity
 import org.bukkit.event.Cancellable
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.core.plugin
-import wiki.ecohub.game.drop.LibreforgeDrops.dropAll
+import wiki.ecohub.game.drop.DropPipeline.dropAll
 import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.game.world.spawnEntityByKey
 import wiki.ecohub.rules.trigger.DropCause
@@ -71,7 +71,7 @@ fun interface DropContributor {
  * outside of vanilla events are still subject to drop effects
  * (multiply_drops, cancel_drops, autosmelt, silk_touch, sell_items, ...).
  */
-object LibreforgeDrops {
+object DropPipeline {
     private val DropCause.trigger: Trigger?
         get() = when (this) {
             DropCause.BLOCK -> TriggerBlockItemDrop

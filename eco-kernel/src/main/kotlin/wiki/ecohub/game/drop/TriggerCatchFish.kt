@@ -57,7 +57,7 @@ object TriggerCatchFish : Trigger("catch_fish") {
             tool = player.inventory.itemInMainHand
         )
 
-        val contributed = LibreforgeDrops.contributions(DropCause.FISHING, context, event.hook.location)
+        val contributed = DropPipeline.contributions(DropCause.FISHING, context, event.hook.location)
         val initialDrops = listOf(caughtStack) + contributed.items
 
         val editableEvent = EditableDropEvent(

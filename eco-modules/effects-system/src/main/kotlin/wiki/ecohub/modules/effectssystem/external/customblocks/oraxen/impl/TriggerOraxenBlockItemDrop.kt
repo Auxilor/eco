@@ -11,11 +11,11 @@ import org.bukkit.event.EventPriority
 import org.bukkit.event.Listener
 import org.bukkit.inventory.EquipmentSlot
 import org.bukkit.inventory.ItemStack
-import wiki.ecohub.game.drop.LibreforgeDrops
+import wiki.ecohub.game.drop.DropPipeline
 import wiki.ecohub.game.drop.TelekinesisUtils
+import wiki.ecohub.game.drop.TriggerBlockItemDrop
 import wiki.ecohub.game.item.filterNotEmpty
 import wiki.ecohub.provider.protection.ExternalAntigriefService
-import wiki.ecohub.game.drop.TriggerBlockItemDrop
 import wiki.ecohub.rules.trigger.DropCause
 import wiki.ecohub.rules.trigger.DropContext
 
@@ -55,7 +55,7 @@ object TriggerOraxenBlockItemDrop : Listener {
 
         clearDrop()
 
-        LibreforgeDrops.dropAll(
+        DropPipeline.dropAll(
             items,
             DropCause.BLOCK,
             DropContext(
