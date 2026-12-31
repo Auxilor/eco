@@ -26,8 +26,7 @@ class PriceFactoryRedisEconomy(private val currency: Currency) : PriceFactory {
     ) : Price {
         private val multipliers = ConcurrentHashMap<UUID, Double>()
 
-        /** Saved in EcoShop sell totals under the class name from before the package was renamed. */
-        override fun getIdentifier(): String = "com.willfp.eco.internal.spigot.integrations.price.PriceFactoryRedisEconomy\$PriceRedisEconomy"
+        override fun getIdentifier(): String = "eco:redis-economy:${currency.currencyName.lowercase()}"
 
         override fun canAfford(player: Player, multiplier: Double): Boolean = currency.getBalance(player) >= getValue(player, multiplier)
 
