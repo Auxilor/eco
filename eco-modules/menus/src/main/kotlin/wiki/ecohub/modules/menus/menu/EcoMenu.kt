@@ -21,7 +21,7 @@ import wiki.ecohub.modules.menus.slot.mask.FillerSlot
  * @param rows The number of rows.
  * @param columns The number of columns.
  * @param components The components, by layer.
- * @param title The title, which may contain `%page%` and `%max_page%`.
+ * @param title The title, which may contain `%page%`, `%max_page%` and placeholders of the viewer.
  * @param onClose Handlers run when the menu is closed.
  * @param onRender Handlers run on every render.
  * @param onOpen Handlers run when the menu is opened.

@@ -4,7 +4,11 @@ import wiki.ecohub.config.file.BaseConfig
 import wiki.ecohub.config.lang.LangYml.Companion.KEY_MESSAGES
 import wiki.ecohub.core.Eco
 import wiki.ecohub.core.plugin.EcoPlugin
+import wiki.ecohub.provider.ExternalPlaceholderService
 import wiki.ecohub.ui.text.StringUtils
+
+/** Messages are sent as they are, so placeholders that were kept because their value is empty are removed. */
+private fun String.withoutEmptyPlaceholders(): String = ExternalPlaceholderService.translate(this, null)
 
 /**
  * Default plugin lang.yml.
@@ -41,14 +45,14 @@ open class LangYml(plugin: EcoPlugin) : BaseConfig(Eco.get().createLangConfig(pl
      *
      * @return The prefix.
      */
-    open fun getPrefix(): String = this.getFormattedString(KEY_PREFIX)
+    open fun getPrefix(): String = getFormattedString(KEY_PREFIX).withoutEmptyPlaceholders()
 
     /**
      * Get the no permission message.
      *
      * @return The message, with the prefix prepended.
      */
-    open fun getNoPermission(): String = getPrefix() + this.getFormattedString(KEY_NO_PERMISSION)
+    open fun getNoPermission(): String = getPrefix() + getFormattedString(KEY_NO_PERMISSION).withoutEmptyPlaceholders()
 
     /**
      * Get a chat message, relative to [KEY_MESSAGES].
@@ -68,7 +72,11 @@ open class LangYml(plugin: EcoPlugin) : BaseConfig(Eco.get().createLangConfig(pl
     open fun getMessage(
         message: String,
         option: StringUtils.FormatOption
-    ): String = getPrefix() + this.getFormattedString("$KEY_MESSAGES.$message", option)
+    ): String = getPrefix() + if (option == StringUtils.FormatOption.WITH_PLACEHOLDERS) {
+        getFormattedString("$KEY_MESSAGES.$message").withoutEmptyPlaceholders()
+    } else {
+        this.getFormattedString("$KEY_MESSAGES.$message", option)
+    }
 
     /**
      * Static members of [LangYml].

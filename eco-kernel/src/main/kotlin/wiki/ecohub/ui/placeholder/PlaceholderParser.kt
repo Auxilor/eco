@@ -106,7 +106,7 @@ class PlaceholderParser(
         }
 
         processed = ExternalPlaceholderService.getImmutableProviders().fold(processed) { acc, integration ->
-            integration.translate(acc, context.player)
+            if (context.player == null) integration.translateKeepingEmpty(acc) else integration.translate(acc, context.player)
         }
 
         return injections.fold(processed) { acc, injection ->
@@ -125,6 +125,8 @@ class PlaceholderParser(
      *
      * Handles `{^{...}}` pretty math, `{{...}}` math and `{#{...}}` progress bars, where a progress bar expression is a percentage from 0 to 100.
      *
+     * Without a player, an expression with a placeholder that has no value is left as it is, so it can still be evaluated once the player is known.
+     *
      * @param text The text.
      * @param context The placeholder context.
      * @return The text with every expression replaced by its result.
@@ -134,19 +136,19 @@ class PlaceholderParser(
 
         if ('{' in processed) {
             if ('^' in processed) {
-                processed = prettyMathExpressionRegex.replace(processed) { matchResult ->
-                    evaluateExpression(matchResult.groupValues[1], context).toNiceString()
+                processed = prettyMathExpressionRegex.replaceEvaluable(processed, context) { expression ->
+                    evaluateExpression(expression, context).toNiceString()
                 }
             }
 
-            processed = mathExpressionRegex.replace(processed) { matchResult ->
-                val result: Double = evaluateExpression(matchResult.groupValues[1], context)
+            processed = mathExpressionRegex.replaceEvaluable(processed, context) { expression ->
+                val result: Double = evaluateExpression(expression, context)
                 result.toString()
             }
 
             if ('#' in processed) {
-                processed = progressBarExpressionRegex.replace(processed) { matchResult ->
-                    val percentage = evaluateExpression(matchResult.groupValues[1], context)
+                processed = progressBarExpressionRegex.replaceEvaluable(processed, context) { expression ->
+                    val percentage = evaluateExpression(expression, context)
                     val progress = (percentage / 100.0).coerceIn(minimumValue = 0.0, maximumValue = 1.0)
                     StringUtils.createProgressBar(
                         character = progressBarCharacter,
@@ -161,6 +163,20 @@ class PlaceholderParser(
         }
 
         return processed
+    }
+
+    private fun Regex.replaceEvaluable(
+        text: String,
+        context: PlaceholderContext,
+        evaluate: (String) -> String
+    ): String = replace(text) { matchResult ->
+        val expression = matchResult.groupValues[1]
+
+        if (context.player == null && placeholderRegex.containsMatchIn(translatePlacholders(expression, context))) {
+            matchResult.value
+        } else {
+            evaluate(expression)
+        }
     }
 
     /**

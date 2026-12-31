@@ -31,6 +31,18 @@ interface PlaceholderProvider : ServicedProvider<PlaceholderProvider> {
     ): String
 
     /**
+     * Translate the placeholders in a string without a player, keeping the ones with an empty value.
+     *
+     * Placeholders that need a player are often empty without one, so they are kept for when the player is known.
+     *
+     * Translates every placeholder unless overridden.
+     *
+     * @param text The text to translate.
+     * @return The string, translated.
+     */
+    fun translateKeepingEmpty(text: String): String = translate(text, null)
+
+    /**
      * Find all placeholders in a given text.
      *
      * Returns an empty list unless overridden.
