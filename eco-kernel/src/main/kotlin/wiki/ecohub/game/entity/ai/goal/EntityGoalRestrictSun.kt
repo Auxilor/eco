@@ -5,6 +5,7 @@ import org.bukkit.entity.Mob
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.serial.KeyedDeserializer
 import wiki.ecohub.game.entity.ai.EntityGoal
+import wiki.ecohub.game.entity.ai.EntityGoalDeserializer
 
 /**
  * Allows an entity to actively avoid direct sunlight.
@@ -19,10 +20,10 @@ class EntityGoalRestrictSun : EntityGoal<Mob> {
     /**
      * Deserialize configs into the goal.
      */
-    private class Deserializer : KeyedDeserializer<EntityGoalRestrictSun> {
-        override fun deserialize(config: Config): EntityGoalRestrictSun = EntityGoalRestrictSun()
+    private class Deserializer : EntityGoalDeserializer<EntityGoalRestrictSun>(NamespacedKey.minecraft("restrict_sun")) {
+        override val description = "Allows an entity to avoid direct sunlight."
 
-        override fun getKey(): NamespacedKey = NamespacedKey.minecraft("restrict_sun")
+        override fun create(config: Config): EntityGoalRestrictSun = EntityGoalRestrictSun()
     }
 
     /** Holds the goal deserializer. */

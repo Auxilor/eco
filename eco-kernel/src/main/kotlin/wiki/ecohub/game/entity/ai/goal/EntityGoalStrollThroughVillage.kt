@@ -2,9 +2,12 @@ package wiki.ecohub.game.entity.ai.goal
 
 import org.bukkit.NamespacedKey
 import org.bukkit.entity.Mob
+import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
+import wiki.ecohub.config.arguments
 import wiki.ecohub.config.serial.KeyedDeserializer
 import wiki.ecohub.game.entity.ai.EntityGoal
+import wiki.ecohub.game.entity.ai.EntityGoalDeserializer
 
 /**
  * Allows the entity to create paths around the village.
@@ -17,18 +20,24 @@ data class EntityGoalStrollThroughVillage(
     /**
      * Deserialize configs into the goal.
      */
-    private class Deserializer : KeyedDeserializer<EntityGoalStrollThroughVillage> {
-        override fun deserialize(config: Config): EntityGoalStrollThroughVillage? {
-            if (!config.has("searchRange")) {
-                return null
-            }
+    private class Deserializer : EntityGoalDeserializer<EntityGoalStrollThroughVillage>(NamespacedKey.minecraft("stroll_through_village")) {
+        override val description = "Allows an entity to stroll around a village."
 
+        override val arguments = arguments {
+            require(
+                name = "searchRange",
+                message = "You must specify the search range!",
+                description = "The search range.",
+                type = ArgType.INT,
+                example = "16"
+            )
+        }
+
+        override fun create(config: Config): EntityGoalStrollThroughVillage {
             return EntityGoalStrollThroughVillage(
                 config.getInt("searchRange")
             )
         }
-
-        override fun getKey(): NamespacedKey = NamespacedKey.minecraft("stroll_through_village")
     }
 
     /** Holds the goal deserializer. */

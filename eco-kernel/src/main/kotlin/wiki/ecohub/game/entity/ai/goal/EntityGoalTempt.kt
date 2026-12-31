@@ -2,9 +2,12 @@ package wiki.ecohub.game.entity.ai.goal
 
 import org.bukkit.NamespacedKey
 import org.bukkit.entity.Mob
+import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
+import wiki.ecohub.config.arguments
 import wiki.ecohub.config.serial.KeyedDeserializer
 import wiki.ecohub.game.entity.ai.EntityGoal
+import wiki.ecohub.game.entity.ai.EntityGoalDeserializer
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.lookup.EmptyTestableItem
 import wiki.ecohub.game.item.lookup.TestableItem
@@ -37,12 +40,34 @@ data class EntityGoalTempt(
     /**
      * Deserialize configs into the goal.
      */
-    private class Deserializer : KeyedDeserializer<EntityGoalTempt> {
-        override fun deserialize(config: Config): EntityGoalTempt? {
-            if (!(config.has("speed") && config.has("items") && config.has("canBeScared"))) {
-                return null
-            }
+    private class Deserializer : EntityGoalDeserializer<EntityGoalTempt>(NamespacedKey.minecraft("tempt")) {
+        override val description = "Allows an entity to be tempted by an item."
 
+        override val arguments = arguments {
+            require(
+                name = "speed",
+                message = "You must specify the speed!",
+                description = "The speed at which the entity follows the item.",
+                type = ArgType.DOUBLE,
+                example = "0.8"
+            )
+            require(
+                name = "items",
+                message = "You must specify the items!",
+                description = "The items that the entity is tempted by.",
+                type = ArgType.ITEM_LIST,
+                example = listOf("ecoitems:dark_blade", "diamond 16")
+            )
+            require(
+                name = "canBeScared",
+                message = "You must specify if the entity can be scared and lose track of the item!",
+                description = "If the entity can be scared and lose track of the item.",
+                type = ArgType.BOOLEAN,
+                example = "true"
+            )
+        }
+
+        override fun create(config: Config): EntityGoalTempt {
             val items = config.getStrings("items")
                 .map(Items::lookup)
                 .filter { it !is EmptyTestableItem }
@@ -53,8 +78,6 @@ data class EntityGoalTempt(
                 config.getBool("canBeScared")
             )
         }
-
-        override fun getKey(): NamespacedKey = NamespacedKey.minecraft("tempt")
     }
 
     /** Holds the goal deserializer. */

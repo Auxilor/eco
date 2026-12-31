@@ -3,10 +3,13 @@ package wiki.ecohub.game.entity.ai.target
 import org.bukkit.NamespacedKey
 import org.bukkit.entity.LivingEntity
 import org.bukkit.entity.Raider
+import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
+import wiki.ecohub.config.arguments
 import wiki.ecohub.config.serial.KeyedDeserializer
 import wiki.ecohub.game.entity.Entities
 import wiki.ecohub.game.entity.ai.TargetGoal
+import wiki.ecohub.game.entity.ai.TargetGoalDeserializer
 import wiki.ecohub.game.entity.lookup.TestableEntity
 import java.util.function.Predicate
 
@@ -45,12 +48,48 @@ data class TargetGoalNearestAttackableWitch(
     /**
      * Deserialize configs into the goal.
      */
-    private class Deserializer : KeyedDeserializer<TargetGoalNearestAttackableWitch> {
-        override fun deserialize(config: Config): TargetGoalNearestAttackableWitch? {
-            if (listOf("target", "checkVisibility", "checkCanNavigate", "reciprocalChance").any { !config.has(it) }) {
-                return null
-            }
+    private class Deserializer : TargetGoalDeserializer<TargetGoalNearestAttackableWitch>(NamespacedKey.minecraft("nearest_attackable_witch")) {
+        override val description = "Allows a raider to attack the closest matching target, using the witch variant of the nearest attackable goal."
+        override val additionalInfo = listOf("Can only be applied to raiders.")
 
+        override val arguments = arguments {
+            require(
+                name = "target",
+                message = "You must specify the target!",
+                description = "An entity lookup string for the entities to attack.",
+                type = ArgType.ENTITY,
+                example = "player"
+            )
+            require(
+                name = "checkVisibility",
+                message = "You must specify if visibility should be checked!",
+                description = "If visibility should be checked.",
+                type = ArgType.BOOLEAN,
+                example = "true"
+            )
+            require(
+                name = "checkCanNavigate",
+                message = "You must specify if navigation should be checked!",
+                description = "If navigation should be checked.",
+                type = ArgType.BOOLEAN,
+                example = "true"
+            )
+            require(
+                name = "reciprocalChance",
+                message = "You must specify the reciprocal chance!",
+                description = "The goal has a 1 in this number chance of activating on any given tick.",
+                type = ArgType.INT,
+                example = "5"
+            )
+            optional(
+                name = "targetFilter",
+                description = "An entity lookup string that targets must also match.",
+                type = ArgType.ENTITY,
+                example = "player health:10"
+            )
+        }
+
+        override fun create(config: Config): TargetGoalNearestAttackableWitch {
             if (config.has("targetFilter")) {
                 val filter = Entities.lookup(config.getString("targetFilter"))
 
@@ -70,8 +109,6 @@ data class TargetGoalNearestAttackableWitch(
                 )
             }
         }
-
-        override fun getKey(): NamespacedKey = NamespacedKey.minecraft("nearest_attackable_witch")
     }
 
     /** Holds the goal deserializer. */

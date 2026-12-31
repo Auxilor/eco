@@ -2,10 +2,13 @@ package wiki.ecohub.game.entity.ai.goal
 
 import org.bukkit.NamespacedKey
 import org.bukkit.entity.Mob
+import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
+import wiki.ecohub.config.arguments
 import wiki.ecohub.config.serial.KeyedDeserializer
 import wiki.ecohub.game.entity.Entities
 import wiki.ecohub.game.entity.ai.EntityGoal
+import wiki.ecohub.game.entity.ai.EntityGoalDeserializer
 import wiki.ecohub.game.entity.lookup.TestableEntity
 
 /**
@@ -23,20 +26,40 @@ data class EntityGoalInteract(
     /**
      * Deserialize configs into the goal.
      */
-    private class Deserializer : KeyedDeserializer<EntityGoalInteract> {
-        override fun deserialize(config: Config): EntityGoalInteract? {
-            if (!(config.has("target") && config.has("range") && config.has("chance"))) {
-                return null
-            }
+    private class Deserializer : EntityGoalDeserializer<EntityGoalInteract>(NamespacedKey.minecraft("interact")) {
+        override val description = "Allows an entity to interact with other mobs."
 
+        override val arguments = arguments {
+            require(
+                name = "target",
+                message = "You must specify the target!",
+                description = "The type of entity to interact with.",
+                type = ArgType.ENTITY,
+                example = "cow"
+            )
+            require(
+                name = "range",
+                message = "You must specify the range!",
+                description = "The range at which to interact with other entities.",
+                type = ArgType.DOUBLE,
+                example = "5"
+            )
+            require(
+                name = "chance",
+                message = "You must specify the chance!",
+                description = "The chance to interact, between 0 and 1.",
+                type = ArgType.DOUBLE,
+                example = "0.1"
+            )
+        }
+
+        override fun create(config: Config): EntityGoalInteract {
             return EntityGoalInteract(
                 target = Entities.lookup(config.getString("target")),
                 range = config.getDouble("range"),
                 chance = config.getDouble("chance")
             )
         }
-
-        override fun getKey(): NamespacedKey = NamespacedKey.minecraft("interact")
     }
 
     /** Holds the goal deserializer. */

@@ -2,10 +2,13 @@ package wiki.ecohub.game.entity.ai.goal
 
 import org.bukkit.NamespacedKey
 import org.bukkit.entity.Mob
+import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
+import wiki.ecohub.config.arguments
 import wiki.ecohub.config.serial.KeyedDeserializer
 import wiki.ecohub.game.entity.Entities
 import wiki.ecohub.game.entity.ai.EntityGoal
+import wiki.ecohub.game.entity.ai.EntityGoalDeserializer
 import wiki.ecohub.game.entity.lookup.TestableEntity
 
 /**
@@ -25,12 +28,41 @@ data class EntityGoalAvoidEntity(
     /**
      * Deserialize configs into the goal.
      */
-    private class Deserializer : KeyedDeserializer<EntityGoalAvoidEntity> {
-        override fun deserialize(config: Config): EntityGoalAvoidEntity? {
-            if (listOf("entity", "distance", "slowSpeed", "fastSpeed").any { !config.has(it) }) {
-                return null
-            }
+    private class Deserializer : EntityGoalDeserializer<EntityGoalAvoidEntity>(NamespacedKey.minecraft("avoid_entity")) {
+        override val description = "Makes an entity avoid other entities."
 
+        override val arguments = arguments {
+            require(
+                name = "entity",
+                message = "You must specify the entity!",
+                description = "The entity to avoid.",
+                type = ArgType.ENTITY,
+                example = "ecomobs:steel_golem"
+            )
+            require(
+                name = "distance",
+                message = "You must specify the distance!",
+                description = "The distance at which to start avoiding the entity.",
+                type = ArgType.DOUBLE,
+                example = "10"
+            )
+            require(
+                name = "slowSpeed",
+                message = "You must specify the slow speed!",
+                description = "The speed at which to flee when the avoided entity is far away.",
+                type = ArgType.DOUBLE,
+                example = "0.8"
+            )
+            require(
+                name = "fastSpeed",
+                message = "You must specify the fast speed!",
+                description = "The speed at which to flee when the avoided entity is close.",
+                type = ArgType.DOUBLE,
+                example = "2.0"
+            )
+        }
+
+        override fun create(config: Config): EntityGoalAvoidEntity {
             val entity = Entities.lookup(config.getString("entity"))
 
             return EntityGoalAvoidEntity(
@@ -40,8 +72,6 @@ data class EntityGoalAvoidEntity(
                 fastSpeed = config.getDouble("fastSpeed")
             )
         }
-
-        override fun getKey(): NamespacedKey = NamespacedKey.minecraft("avoid_entity")
     }
 
     /** Holds the goal deserializer. */

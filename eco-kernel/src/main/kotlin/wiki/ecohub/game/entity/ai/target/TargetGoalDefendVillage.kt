@@ -5,6 +5,7 @@ import org.bukkit.entity.IronGolem
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.serial.KeyedDeserializer
 import wiki.ecohub.game.entity.ai.TargetGoal
+import wiki.ecohub.game.entity.ai.TargetGoalDeserializer
 
 /**
  * Allows an iron golem to defend a village by targeting entities that have attacked its villagers.
@@ -19,10 +20,10 @@ class TargetGoalDefendVillage : TargetGoal<IronGolem> {
     /**
      * Deserialize configs into the goal.
      */
-    private class Deserializer : KeyedDeserializer<TargetGoalDefendVillage> {
-        override fun deserialize(config: Config): TargetGoalDefendVillage = TargetGoalDefendVillage()
+    private class Deserializer : TargetGoalDeserializer<TargetGoalDefendVillage>(NamespacedKey.minecraft("defend_village")) {
+        override val description = "Makes an iron golem defend a village by targeting entities that have attacked its villagers."
 
-        override fun getKey(): NamespacedKey = NamespacedKey.minecraft("defend_village")
+        override fun create(config: Config): TargetGoalDefendVillage = TargetGoalDefendVillage()
     }
 
     /** Holds the goal deserializer. */

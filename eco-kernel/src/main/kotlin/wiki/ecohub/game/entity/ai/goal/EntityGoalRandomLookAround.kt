@@ -5,6 +5,7 @@ import org.bukkit.entity.Mob
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.serial.KeyedDeserializer
 import wiki.ecohub.game.entity.ai.EntityGoal
+import wiki.ecohub.game.entity.ai.EntityGoalDeserializer
 
 /**
  * Allows an entity to choose a random direction to look in for a random duration within a range.
@@ -19,10 +20,10 @@ class EntityGoalRandomLookAround : EntityGoal<Mob> {
     /**
      * Deserialize configs into the goal.
      */
-    private class Deserializer : KeyedDeserializer<EntityGoalRandomLookAround> {
-        override fun deserialize(config: Config): EntityGoalRandomLookAround = EntityGoalRandomLookAround()
+    private class Deserializer : EntityGoalDeserializer<EntityGoalRandomLookAround>(NamespacedKey.minecraft("random_look_around")) {
+        override val description = "Allows an entity to look in a random direction for a random duration."
 
-        override fun getKey(): NamespacedKey = NamespacedKey.minecraft("random_look_around")
+        override fun create(config: Config): EntityGoalRandomLookAround = EntityGoalRandomLookAround()
     }
 
     /** Holds the goal deserializer. */

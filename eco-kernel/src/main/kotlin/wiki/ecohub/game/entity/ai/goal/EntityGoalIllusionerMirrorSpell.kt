@@ -5,6 +5,7 @@ import org.bukkit.entity.Illusioner
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.serial.KeyedDeserializer
 import wiki.ecohub.game.entity.ai.EntityGoal
+import wiki.ecohub.game.entity.ai.EntityGoalDeserializer
 
 /**
  * Allows an illusioner to perform the mirror spell.
@@ -19,10 +20,10 @@ class EntityGoalIllusionerMirrorSpell : EntityGoal<Illusioner> {
     /**
      * Deserialize configs into the goal.
      */
-    private class Deserializer : KeyedDeserializer<EntityGoalIllusionerMirrorSpell> {
-        override fun deserialize(config: Config): EntityGoalIllusionerMirrorSpell = EntityGoalIllusionerMirrorSpell()
+    private class Deserializer : EntityGoalDeserializer<EntityGoalIllusionerMirrorSpell>(NamespacedKey.minecraft("illusioner_mirror_spell")) {
+        override val description = "Allows an illusioner to perform the mirror spell."
 
-        override fun getKey(): NamespacedKey = NamespacedKey.minecraft("illusioner_mirror_spell")
+        override fun create(config: Config): EntityGoalIllusionerMirrorSpell = EntityGoalIllusionerMirrorSpell()
     }
 
     /** Holds the goal deserializer. */
