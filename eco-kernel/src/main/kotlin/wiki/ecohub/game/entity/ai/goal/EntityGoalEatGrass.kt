@@ -5,6 +5,7 @@ import org.bukkit.entity.Mob
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.serial.KeyedDeserializer
 import wiki.ecohub.game.entity.ai.EntityGoal
+import wiki.ecohub.game.entity.ai.EntityGoalDeserializer
 
 /**
  * Allows an entity to eat the ground.
@@ -19,10 +20,10 @@ class EntityGoalEatGrass : EntityGoal<Mob> {
     /**
      * Deserialize configs into the goal.
      */
-    private class Deserializer : KeyedDeserializer<EntityGoalEatGrass> {
-        override fun deserialize(config: Config): EntityGoalEatGrass = EntityGoalEatGrass()
+    private class Deserializer : EntityGoalDeserializer<EntityGoalEatGrass>(NamespacedKey.minecraft("eat_grass")) {
+        override val description = "Allows an entity to eat grass."
 
-        override fun getKey(): NamespacedKey = NamespacedKey.minecraft("eat_grass")
+        override fun create(config: Config): EntityGoalEatGrass = EntityGoalEatGrass()
     }
 
     /** Holds the goal deserializer. */

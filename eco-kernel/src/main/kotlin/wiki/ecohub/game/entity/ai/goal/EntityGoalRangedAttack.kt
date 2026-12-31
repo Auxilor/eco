@@ -2,9 +2,12 @@ package wiki.ecohub.game.entity.ai.goal
 
 import org.bukkit.NamespacedKey
 import org.bukkit.entity.Mob
+import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
+import wiki.ecohub.config.arguments
 import wiki.ecohub.config.serial.KeyedDeserializer
 import wiki.ecohub.game.entity.ai.EntityGoal
+import wiki.ecohub.game.entity.ai.EntityGoalDeserializer
 
 /**
  * Ranged attack.
@@ -25,12 +28,42 @@ data class EntityGoalRangedAttack(
     /**
      * Deserialize configs into the goal.
      */
-    private class Deserializer : KeyedDeserializer<EntityGoalRangedAttack> {
-        override fun deserialize(config: Config): EntityGoalRangedAttack? {
-            if (listOf("speed", "minInterval", "maxInterval", "range").any { !config.has(it) }) {
-                return null
-            }
+    private class Deserializer : EntityGoalDeserializer<EntityGoalRangedAttack>(NamespacedKey.minecraft("ranged_attack")) {
+        override val description = "Allows an entity to perform ranged attacks."
+        override val additionalInfo = listOf("Can only be applied to mobs that have ranged attacks.")
 
+        override val arguments = arguments {
+            require(
+                name = "speed",
+                message = "You must specify the speed!",
+                description = "The speed at which to move while attacking.",
+                type = ArgType.DOUBLE,
+                example = "1.2"
+            )
+            require(
+                name = "minInterval",
+                message = "You must specify the min interval!",
+                description = "The minimum interval between attacks, in ticks.",
+                type = ArgType.INT,
+                example = "20"
+            )
+            require(
+                name = "maxInterval",
+                message = "You must specify the max interval!",
+                description = "The maximum interval between attacks, in ticks.",
+                type = ArgType.INT,
+                example = "40"
+            )
+            require(
+                name = "range",
+                message = "You must specify the range!",
+                description = "The maximum range at which to attack.",
+                type = ArgType.DOUBLE,
+                example = "30"
+            )
+        }
+
+        override fun create(config: Config): EntityGoalRangedAttack {
             return EntityGoalRangedAttack(
                 speed = config.getDouble("speed"),
                 minInterval = config.getInt("minInterval"),
@@ -38,8 +71,6 @@ data class EntityGoalRangedAttack(
                 maxRange = config.getDouble("range")
             )
         }
-
-        override fun getKey(): NamespacedKey = NamespacedKey.minecraft("ranged_attack")
     }
 
     /** Holds the goal deserializer. */

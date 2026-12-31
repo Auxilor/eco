@@ -2,9 +2,12 @@ package wiki.ecohub.game.entity.ai.goal
 
 import org.bukkit.NamespacedKey
 import org.bukkit.entity.Mob
+import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
+import wiki.ecohub.config.arguments
 import wiki.ecohub.config.serial.KeyedDeserializer
 import wiki.ecohub.game.entity.ai.EntityGoal
+import wiki.ecohub.game.entity.ai.EntityGoalDeserializer
 
 /**
  * Allows an entity to react when it receives damage.
@@ -17,18 +20,24 @@ data class EntityGoalPanic(
     /**
      * Deserialize configs into the goal.
      */
-    private class Deserializer : KeyedDeserializer<EntityGoalPanic> {
-        override fun deserialize(config: Config): EntityGoalPanic? {
-            if (!config.has("speed")) {
-                return null
-            }
+    private class Deserializer : EntityGoalDeserializer<EntityGoalPanic>(NamespacedKey.minecraft("panic")) {
+        override val description = "Makes an entity panic when it receives damage."
 
+        override val arguments = arguments {
+            require(
+                name = "speed",
+                message = "You must specify the speed!",
+                description = "The speed at which to panic.",
+                type = ArgType.DOUBLE,
+                example = "1.9"
+            )
+        }
+
+        override fun create(config: Config): EntityGoalPanic {
             return EntityGoalPanic(
                 config.getDouble("speed")
             )
         }
-
-        override fun getKey(): NamespacedKey = NamespacedKey.minecraft("panic")
     }
 
     /** Holds the goal deserializer. */

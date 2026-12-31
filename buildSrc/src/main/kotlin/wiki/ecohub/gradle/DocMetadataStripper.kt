@@ -43,6 +43,7 @@ private const val DEFAULT_SUFFIX = "\$default"
 /** The classes whose subclasses carry the wiki metadata. */
 private val ROOTS = setOf(
     "wiki/ecohub/core/registry/Compilable",
+    "wiki/ecohub/game/entity/ai/GoalDeserializer",
     "wiki/ecohub/rules/trigger/Trigger"
 )
 
@@ -97,8 +98,8 @@ private class Stats {
 }
 
 /**
- * Removes the wiki-only metadata from the compiled effects, conditions, triggers, filters and
- * mutators in a shaded jar: the description, categories, additional info, parameter description
+ * Removes the wiki-only metadata from the compiled effects, conditions, triggers, filters,
+ * mutators and mob AI goals in a shaded jar: the description, categories, additional info, parameter description
  * and filter value type overrides, the documentation arguments of every ConfigArgumentsBuilder
  * call, the describe calls, and schema classes that nothing references afterwards.
  *

@@ -5,6 +5,7 @@ import org.bukkit.entity.Mob
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.serial.KeyedDeserializer
 import wiki.ecohub.game.entity.ai.EntityGoal
+import wiki.ecohub.game.entity.ai.EntityGoalDeserializer
 
 /**
  * Allows an entity to move to water when on land.
@@ -19,10 +20,10 @@ class EntityGoalTryFindWater : EntityGoal<Mob> {
     /**
      * Deserialize configs into the goal.
      */
-    private class Deserializer : KeyedDeserializer<EntityGoalTryFindWater> {
-        override fun deserialize(config: Config): EntityGoalTryFindWater = EntityGoalTryFindWater()
+    private class Deserializer : EntityGoalDeserializer<EntityGoalTryFindWater>(NamespacedKey.minecraft("try_find_water")) {
+        override val description = "Allows an entity to move to water when on land."
 
-        override fun getKey(): NamespacedKey = NamespacedKey.minecraft("try_find_water")
+        override fun create(config: Config): EntityGoalTryFindWater = EntityGoalTryFindWater()
     }
 
     /** Holds the goal deserializer. */

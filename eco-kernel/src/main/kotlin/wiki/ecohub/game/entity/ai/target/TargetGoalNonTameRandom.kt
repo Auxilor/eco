@@ -3,10 +3,13 @@ package wiki.ecohub.game.entity.ai.target
 import org.bukkit.NamespacedKey
 import org.bukkit.entity.LivingEntity
 import org.bukkit.entity.Tameable
+import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
+import wiki.ecohub.config.arguments
 import wiki.ecohub.config.serial.KeyedDeserializer
 import wiki.ecohub.game.entity.Entities
 import wiki.ecohub.game.entity.ai.TargetGoal
+import wiki.ecohub.game.entity.ai.TargetGoalDeserializer
 import wiki.ecohub.game.entity.lookup.TestableEntity
 import java.util.function.Predicate
 
@@ -36,12 +39,34 @@ data class TargetGoalNonTameRandom(
     /**
      * Deserialize configs into the goal.
      */
-    private class Deserializer : KeyedDeserializer<TargetGoalNonTameRandom> {
-        override fun deserialize(config: Config): TargetGoalNonTameRandom? {
-            if (!(config.has("target") && config.has("checkVisibility"))) {
-                return null
-            }
+    private class Deserializer : TargetGoalDeserializer<TargetGoalNonTameRandom>(NamespacedKey.minecraft("non_tame_random")) {
+        override val description = "Makes a tameable entity target a random matching entity, as long as it is not tamed."
+        override val additionalInfo = listOf("Can only be applied to tameable mobs.")
 
+        override val arguments = arguments {
+            require(
+                name = "target",
+                message = "You must specify the target!",
+                description = "An entity lookup string for the entities to attack.",
+                type = ArgType.ENTITY,
+                example = "cow"
+            )
+            require(
+                name = "checkVisibility",
+                message = "You must specify if visibility should be checked!",
+                description = "If visibility should be checked.",
+                type = ArgType.BOOLEAN,
+                example = "true"
+            )
+            optional(
+                name = "targetFilter",
+                description = "An entity lookup string that targets must also match.",
+                type = ArgType.ENTITY,
+                example = "cow baby"
+            )
+        }
+
+        override fun create(config: Config): TargetGoalNonTameRandom {
             if (config.has("targetFilter")) {
                 val filter = Entities.lookup(config.getString("targetFilter"))
 
@@ -57,8 +82,6 @@ data class TargetGoalNonTameRandom(
                 )
             }
         }
-
-        override fun getKey(): NamespacedKey = NamespacedKey.minecraft("non_tame_random")
     }
 
     /** Holds the goal deserializer. */

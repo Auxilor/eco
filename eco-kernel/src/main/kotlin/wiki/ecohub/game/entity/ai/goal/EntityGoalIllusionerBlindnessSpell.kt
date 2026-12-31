@@ -5,6 +5,7 @@ import org.bukkit.entity.Illusioner
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.serial.KeyedDeserializer
 import wiki.ecohub.game.entity.ai.EntityGoal
+import wiki.ecohub.game.entity.ai.EntityGoalDeserializer
 
 /**
  * Allows an illusioner to perform the blindness spell.
@@ -19,10 +20,10 @@ class EntityGoalIllusionerBlindnessSpell : EntityGoal<Illusioner> {
     /**
      * Deserialize configs into the goal.
      */
-    private class Deserializer : KeyedDeserializer<EntityGoalIllusionerBlindnessSpell> {
-        override fun deserialize(config: Config): EntityGoalIllusionerBlindnessSpell = EntityGoalIllusionerBlindnessSpell()
+    private class Deserializer : EntityGoalDeserializer<EntityGoalIllusionerBlindnessSpell>(NamespacedKey.minecraft("illusioner_blindness_spell")) {
+        override val description = "Allows an illusioner to perform the blindness spell."
 
-        override fun getKey(): NamespacedKey = NamespacedKey.minecraft("illusioner_blindness_spell")
+        override fun create(config: Config): EntityGoalIllusionerBlindnessSpell = EntityGoalIllusionerBlindnessSpell()
     }
 
     /** Holds the goal deserializer. */

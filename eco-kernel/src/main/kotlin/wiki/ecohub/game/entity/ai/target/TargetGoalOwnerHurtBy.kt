@@ -5,6 +5,7 @@ import org.bukkit.entity.Tameable
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.serial.KeyedDeserializer
 import wiki.ecohub.game.entity.ai.TargetGoal
+import wiki.ecohub.game.entity.ai.TargetGoalDeserializer
 
 /**
  * Allows a tameable entity to target whatever hurt its owner.
@@ -19,10 +20,11 @@ class TargetGoalOwnerHurtBy : TargetGoal<Tameable> {
     /**
      * Deserialize configs into the goal.
      */
-    private class Deserializer : KeyedDeserializer<TargetGoalOwnerHurtBy> {
-        override fun deserialize(config: Config): TargetGoalOwnerHurtBy = TargetGoalOwnerHurtBy()
+    private class Deserializer : TargetGoalDeserializer<TargetGoalOwnerHurtBy>(NamespacedKey.minecraft("owner_hurt_by")) {
+        override val description = "Makes a tameable entity target whatever hurt its owner."
+        override val additionalInfo = listOf("Can only be applied to tameable mobs.")
 
-        override fun getKey(): NamespacedKey = NamespacedKey.minecraft("owner_hurt_by")
+        override fun create(config: Config): TargetGoalOwnerHurtBy = TargetGoalOwnerHurtBy()
     }
 
     /** Holds the goal deserializer. */

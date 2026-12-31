@@ -5,6 +5,7 @@ import org.bukkit.entity.Mob
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.serial.KeyedDeserializer
 import wiki.ecohub.game.entity.ai.EntityGoal
+import wiki.ecohub.game.entity.ai.EntityGoalDeserializer
 
 /**
  * Attack like an ocelot.
@@ -19,10 +20,10 @@ class EntityGoalOcelotAttack : EntityGoal<Mob> {
     /**
      * Deserialize configs into the goal.
      */
-    private class Deserializer : KeyedDeserializer<EntityGoalOcelotAttack> {
-        override fun deserialize(config: Config): EntityGoalOcelotAttack = EntityGoalOcelotAttack()
+    private class Deserializer : EntityGoalDeserializer<EntityGoalOcelotAttack>(NamespacedKey.minecraft("ocelot_attack")) {
+        override val description = "Makes an entity attack like an ocelot."
 
-        override fun getKey(): NamespacedKey = NamespacedKey.minecraft("ocelot_attack")
+        override fun create(config: Config): EntityGoalOcelotAttack = EntityGoalOcelotAttack()
     }
 
     /** Holds the goal deserializer. */

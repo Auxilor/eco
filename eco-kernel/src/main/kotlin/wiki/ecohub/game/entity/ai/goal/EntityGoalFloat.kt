@@ -5,6 +5,7 @@ import org.bukkit.entity.Mob
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.serial.KeyedDeserializer
 import wiki.ecohub.game.entity.ai.EntityGoal
+import wiki.ecohub.game.entity.ai.EntityGoalDeserializer
 
 /**
  * Allows an entity to float on water.
@@ -19,10 +20,10 @@ class EntityGoalFloat : EntityGoal<Mob> {
     /**
      * Deserialize configs into the goal.
      */
-    private class Deserializer : KeyedDeserializer<EntityGoalFloat> {
-        override fun deserialize(config: Config): EntityGoalFloat = EntityGoalFloat()
+    private class Deserializer : EntityGoalDeserializer<EntityGoalFloat>(NamespacedKey.minecraft("float")) {
+        override val description = "Allows an entity to float in water."
 
-        override fun getKey(): NamespacedKey = NamespacedKey.minecraft("float")
+        override fun create(config: Config): EntityGoalFloat = EntityGoalFloat()
     }
 
     /** Holds the goal deserializer. */

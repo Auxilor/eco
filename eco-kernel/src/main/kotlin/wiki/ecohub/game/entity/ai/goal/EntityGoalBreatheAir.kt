@@ -5,6 +5,7 @@ import org.bukkit.entity.Mob
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.serial.KeyedDeserializer
 import wiki.ecohub.game.entity.ai.EntityGoal
+import wiki.ecohub.game.entity.ai.EntityGoalDeserializer
 
 /**
  * Breathe air.
@@ -19,10 +20,10 @@ class EntityGoalBreatheAir : EntityGoal<Mob> {
     /**
      * Deserialize configs into the goal.
      */
-    private class Deserializer : KeyedDeserializer<EntityGoalBreatheAir> {
-        override fun deserialize(config: Config): EntityGoalBreatheAir = EntityGoalBreatheAir()
+    private class Deserializer : EntityGoalDeserializer<EntityGoalBreatheAir>(NamespacedKey.minecraft("breathe_air")) {
+        override val description = "Allows an entity to breathe air."
 
-        override fun getKey(): NamespacedKey = NamespacedKey.minecraft("breathe_air")
+        override fun create(config: Config): EntityGoalBreatheAir = EntityGoalBreatheAir()
     }
 
     /** Holds the goal deserializer. */
