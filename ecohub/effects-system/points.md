@@ -11,7 +11,7 @@ You can have as many points as you want; the plugins track them automatically. P
 
 | Point type | Placeholder | Description |
 | --- | --- | --- |
-| **Points** | `%eco_points_<point>%` | A general per-player point (e.g. times jumped, zombies killed). You can also use these within [Prices](https://hub.auxilor.io/wiki/eco/the-price-lookup-system) to build cost-based systems. |
+| **Points** | `%eco_points_<point>%` | A general per-player point (e.g. times jumped, zombies killed). You can also use these within [Prices](https://ecohub.wiki/wiki/eco/the-price-lookup-system) to build cost-based systems. |
 | **Global points** | `%eco_global_points_<point>%` | A point tracked globally for all players (e.g. zombies killed by everyone). |
 | **Item points** | `%eco_item_points_<point>%` | A point tied to a specific item, tracking data on that item. Useful for custom durability or per-item stats (e.g. zombies killed with this sword). |
 
@@ -44,5 +44,5 @@ Points are integrated into the effects system: effects give, take and multiply p
 ## Where to go next
 
 - **Effects:** [Configuring an Effect](configuring-an-effect) to wire points into triggered or permanent effects.
-- **Prices:** [Prices](https://hub.auxilor.io/wiki/eco/the-price-lookup-system) to use points as a currency.
+- **Prices:** [Prices](https://ecohub.wiki/wiki/eco/the-price-lookup-system) to use points as a currency.
 - **Item levels:** [Item Levels](item-levels) for the related per-item data system.

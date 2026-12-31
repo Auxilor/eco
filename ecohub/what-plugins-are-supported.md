@@ -8,7 +8,7 @@ sidebar_position: 1
 Compatibility is a huge part of eco plugins, so we natively integrate with a large range of third-party plugins. These integrations are built directly into eco and the eco plugins themselves, so no extra configuration is needed. Just install the supported plugin alongside eco and everything will work automatically.
 
 :::tip Don't see your plugin?
-If a plugin isn't listed here, it doesn't necessarily mean it's incompatible; it just means there isn't a direct integration yet. Feel free to **request support** on the [Discord](https://hub.auxilor.io/discord)!
+If a plugin isn't listed here, it doesn't necessarily mean it's incompatible; it just means there isn't a direct integration yet. Feel free to **request support** on the [Discord](https://ecohub.wiki/discord)!
 :::
 
 ---
@@ -41,7 +41,7 @@ Use custom mobs, models, and disguises from these plugins inside eco plugins.
 
 ### Integration into the Item Lookup System
 
-Items from these plugins can be used anywhere eco accepts an [Item Lookup](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system), such as in recipes, loot tables, GUIs, and more.
+Items from these plugins can be used anywhere eco accepts an [Item Lookup](https://ecohub.wiki/wiki/eco/the-item-lookup-system-the-item-lookup-system), such as in recipes, loot tables, GUIs, and more.
 
 <!-- scanned-integrations: items -->
 
@@ -111,11 +111,11 @@ General-purpose integrations.
 
 ## ⚡ Effects System
 
-These plugins add **effects, conditions, filters, mutators, and triggers** to the [Effects System](https://hub.auxilor.io/wiki/eco/configuring-an-effect), allowing you to create powerful custom gameplay mechanics with them.
+These plugins add **effects, conditions, filters, mutators, and triggers** to the [Effects System](https://ecohub.wiki/wiki/eco/configuring-an-effect), allowing you to create powerful custom gameplay mechanics with them.
 
 <!-- scanned-integrations: effects -->
 
-AuraSkills also adds the `mana_cost` argument. Money gained through Vault can fire the `gain_currency` trigger. eco checks Vault balances at an interval, and the trigger fires if a balance is higher than at the last check. Money that is gained and spent between two checks does not fire it, and several gains between two checks count as one. Set the interval, or turn the checks off, with `triggers.gain-currency.vault-poll-interval` in eco's [`config.yml`](https://hub.auxilor.io/wiki/eco/plugin-config).
+AuraSkills also adds the `mana_cost` argument. Money gained through Vault can fire the `gain_currency` trigger. eco checks Vault balances at an interval, and the trigger fires if a balance is higher than at the last check. Money that is gained and spent between two checks does not fire it, and several gains between two checks count as one. Set the interval, or turn the checks off, with `triggers.gain-currency.vault-poll-interval` in eco's [`config.yml`](https://ecohub.wiki/wiki/eco/plugin-config).
 
 ### Server Software
 

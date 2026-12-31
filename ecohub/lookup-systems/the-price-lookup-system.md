@@ -5,10 +5,10 @@ sidebar_position: 3
 
 ## What are Prices?
 
-Lots of servers have lots of different types of economies. Maybe you have a standard vault economy, maybe you have an item-based economy, maybe you're using [points](https://hub.auxilor.io/wiki/eco/points), or something else entirely.
+Lots of servers have lots of different types of economies. Maybe you have a standard vault economy, maybe you have an item-based economy, maybe you're using [points](https://ecohub.wiki/wiki/eco/points), or something else entirely.
 
 To simplify this, there's a unified way to handle all of this: the price system.
-For price values, you can use [math](https://hub.auxilor.io/wiki/eco/math) to create adaptive/versatile pricing systems.
+For price values, you can use [math](https://ecohub.wiki/wiki/eco/math) to create adaptive/versatile pricing systems.
 
 ## Types
 Below are the different Price types you can use.
@@ -16,7 +16,7 @@ Below are the different Price types you can use.
 <!-- scanned-keys: price -->
 
 ## Effects System
-Prices work with the effects and conditions that give, take, or check a price, such as `give_price`, `pay_price` and `can_afford_price`. See the [effects list](https://hub.auxilor.io/wiki/eco/give_price?category=effects) for their options.
+Prices work with the effects and conditions that give, take, or check a price, such as `give_price`, `pay_price` and `can_afford_price`. See the [effects list](https://ecohub.wiki/wiki/eco/give_price?category=effects) for their options.
 
 ## Display Names
 

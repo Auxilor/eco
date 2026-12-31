@@ -25,7 +25,7 @@ import java.util.regex.Pattern
  *
  * @param type The point type, used as the price name.
  */
-@LookupKey("<point>", name = "[Points](https://hub.auxilor.io/wiki/eco/points)", description = "such as `souls`.")
+@LookupKey("<point>", name = "[Points](https://ecohub.wiki/wiki/eco/points)", description = "such as `souls`.")
 class PointPriceFactory(private val type: String) : PriceFactory {
     override fun getNames() = listOf(type)
 

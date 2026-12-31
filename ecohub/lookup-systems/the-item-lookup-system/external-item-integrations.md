@@ -14,7 +14,7 @@ To use external items within The Item Lookup System, you need to use the relevan
 :::tip Other Plugins
 Using NBT data can be a great way to use items from any other plugin within eco, even where there is no direct integration. When configuring items in YAML files, you need to escape NBT strings to prevent syntax errors.
 
-The simplest way to do this is to use the [`/ecocore getitemdata`](https://hub.auxilor.io/wiki/eco/commands-and-permissions) command to get the NBT data of an item in a slot.
+The simplest way to do this is to use the [`/ecocore getitemdata`](https://ecohub.wiki/wiki/eco/commands-and-permissions) command to get the NBT data of an item in a slot.
 
 Once the command is run, you can click-to-copy the chat output, and paste into your configs. The NBT string will be properly escaped for use in YAML files, so you don't have to worry about syntax errors.
 
