@@ -24,7 +24,7 @@ private val REFRESH_NANOS = Duration.ofSeconds(5).toNanos()
  * another server shows once the value is read again.
  */
 internal object OfflineValues {
-    private val values = EcoCache.builder<UUID, ConcurrentHashMap<Function<OfflinePlayer, String?>, OfflineValue>>()
+    private val values = EcoCache.builder<UUID, ConcurrentHashMap<ValueKey, OfflineValue>>()
         .expireAfterWrite(Duration.ofSeconds(EXPIRY_SECONDS))
         .build()
 
@@ -42,15 +42,16 @@ internal object OfflineValues {
     fun get(plugin: EcoPlugin, player: OfflinePlayer, function: Function<OfflinePlayer, String?>): String? {
         val profile = Eco.get().getPlayerProfileResolver().resolve(player)
         val playerValues = values.get(profile) { ConcurrentHashMap() }
-        val known = playerValues[function]
+        val key = ValueKey(player.uniqueId, function)
+        val known = playerValues[key]
 
         if (known == null) {
-            return read(profile, player, function).also { playerValues[function] = OfflineValue(it) }
+            return read(profile, player, function).also { playerValues[key] = OfflineValue(it) }
         }
 
         if (known.shouldRefresh()) {
             plugin.scheduler.async().run {
-                playerValues[function] = OfflineValue(read(profile, player, function))
+                playerValues[key] = OfflineValue(read(profile, player, function))
             }
         }
 
@@ -59,10 +60,22 @@ internal object OfflineValues {
 
     private fun read(profile: UUID, player: OfflinePlayer, function: Function<OfflinePlayer, String?>): String? {
         var text: String? = null
-        Eco.get().runWithTransientProfile(profile) { text = function.apply(player) }
+        val readText = Runnable { text = function.apply(player) }
+
+        if (profile == player.uniqueId) {
+            Eco.get().runWithTransientProfile(profile, readText)
+        } else {
+            Eco.get().runWithTransientProfile(profile) {
+                Eco.get().runWithTransientProfile(player.uniqueId, readText)
+            }
+        }
+
         return text
     }
 }
+
+/** Identifies a value. Players can share a profile, so the player is part of it. */
+private data class ValueKey(val player: UUID, val function: Function<OfflinePlayer, String?>)
 
 /** A value and when it was read. [shouldRefresh] is true once, when the value is old enough to read again. */
 private class OfflineValue(val text: String?) {

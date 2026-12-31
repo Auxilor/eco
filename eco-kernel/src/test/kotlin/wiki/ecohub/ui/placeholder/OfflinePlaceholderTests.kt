@@ -24,6 +24,7 @@ import java.util.concurrent.ConcurrentHashMap
 internal class OfflinePlaceholderTests {
     companion object {
         private val transientReads: MutableSet<UUID> = ConcurrentHashMap.newKeySet()
+        private val sharedProfiles = ConcurrentHashMap<UUID, UUID>()
         private lateinit var onWrite: (UUID, PersistentDataKey<*>, Any) -> Unit
 
         @JvmStatic
@@ -37,7 +38,9 @@ internal class OfflinePlaceholderTests {
 
             val eco = mockk<Eco>()
             every { eco.getEcoPlugin() } returns ecoPlugin
-            every { eco.getPlayerProfileResolver() } returns PlayerProfileResolver { it.uniqueId }
+            every { eco.getPlayerProfileResolver() } returns PlayerProfileResolver {
+                sharedProfiles[it.uniqueId] ?: it.uniqueId
+            }
             every { eco.addProfileWriteListener(any()) } answers { onWrite = firstArg() }
             every { eco.runWithTransientProfile(any(), any()) } answers {
                 transientReads += firstArg<UUID>()
@@ -86,6 +89,18 @@ internal class OfflinePlaceholderTests {
         onWrite(uuid, mockk(), balance)
 
         assertEquals("$uuid 6", value(PlaceholderContext.ofOffline(offline)))
+    }
+
+    @Test
+    fun `shared profiles stay separate`() {
+        val profile = UUID.randomUUID()
+        val other = mockk<OfflinePlayer> { every { uniqueId } returns UUID.randomUUID() }
+        sharedProfiles[uuid] = profile
+        sharedProfiles[other.uniqueId] = profile
+
+        assertEquals("$uuid 5", value(PlaceholderContext.ofOffline(offline)))
+        assertEquals("${other.uniqueId} 5", value(PlaceholderContext.ofOffline(other)))
+        assertEquals(true, transientReads.containsAll(listOf(profile, uuid, other.uniqueId)))
     }
 
     @Test
