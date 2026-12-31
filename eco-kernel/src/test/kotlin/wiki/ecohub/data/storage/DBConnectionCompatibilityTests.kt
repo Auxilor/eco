@@ -249,6 +249,47 @@ class DBConnectionCompatibilityTests {
         )
     }
 
+    private fun AbstractDBConnection.replaceEachWay() {
+        replaceString(PROFILE, "k", expected = null, value = "a")
+        replaceString(PROFILE, "k", expected = "a", value = "b")
+        replaceString(PROFILE, "k", expected = "b", value = null)
+    }
+
+    @Test
+    fun `mysql replaces in one statement`() {
+        val recording = Recording("8.0.36")
+
+        MySQLDBConnection(recording.dataSource, "eco_").replaceEachWay()
+
+        val isExpected = "WHERE profileUUID = ? AND dataKey = ? AND CAST(dataValue AS BINARY) = CAST(? AS BINARY)"
+        assertEquals(
+            listOf(
+                "INSERT IGNORE INTO eco_string (profileUUID, dataKey, dataValue) VALUES (?, ?, ?)",
+                "UPDATE eco_string SET dataValue = ? $isExpected",
+                "DELETE FROM eco_string $isExpected"
+            ),
+            recording.statements
+        )
+    }
+
+    @Test
+    fun `postgresql replaces in one statement`() {
+        val recording = Recording()
+
+        PostgreSQLDBConnection(recording.dataSource, "eco_").replaceEachWay()
+
+        val isExpected = "WHERE \"profileUUID\" = ? AND \"dataKey\" = ? AND \"dataValue\" = ?"
+        assertEquals(
+            listOf(
+                "INSERT INTO eco_string (\"profileUUID\", \"dataKey\", \"dataValue\") VALUES (?, ?, ?) " +
+                        "ON CONFLICT (\"profileUUID\", \"dataKey\") DO NOTHING",
+                "UPDATE eco_string SET \"dataValue\" = ? $isExpected",
+                "DELETE FROM eco_string $isExpected"
+            ),
+            recording.statements
+        )
+    }
+
     @Test
     @DisplayName("mysql stores a profile id as 16 big endian bytes")
     fun `mysql stores profile id as 16`() {

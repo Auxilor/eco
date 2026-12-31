@@ -6,7 +6,9 @@ import io.mockk.mockkObject
 import io.mockk.unmockkObject
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
@@ -20,6 +22,7 @@ import wiki.ecohub.data.storage.sql.SQLiteDBConnection
 import java.io.File
 import java.nio.file.Files
 import java.util.UUID
+import java.util.concurrent.CompletableFuture
 
 /**
  * The base handler carries every serializer and batched read for every database at once, so a
@@ -99,6 +102,46 @@ class DatabaseHandlerContractTests {
 
         assertEquals(listOf("a", "b"), value)
         assertNull(KeyRegistry.getKey(key.key))
+    }
+
+    @Test
+    fun `replaces only the expected value`() {
+        val uuid = UUID.randomUUID()
+        val handler = TestHandler(tempDatabase())
+
+        try {
+            assertFalse(handler.replace(uuid, stringKey, expected = "a", value = "b"))
+            assertTrue(handler.replace(uuid, stringKey, expected = null, value = "a"))
+            assertFalse(handler.replace(uuid, stringKey, expected = null, value = "b"))
+            assertFalse(handler.replace(uuid, stringKey, expected = "A", value = "b"))
+            assertEquals("a", handler.read(uuid, stringKey))
+
+            assertTrue(handler.replace(uuid, stringKey, expected = "a", value = "b"))
+            assertEquals("b", handler.read(uuid, stringKey))
+
+            assertFalse(handler.replace(uuid, stringKey, expected = "a", value = null))
+            assertTrue(handler.replace(uuid, stringKey, expected = "b", value = null))
+            assertNull(handler.read(uuid, stringKey))
+            assertTrue(handler.replace(uuid, stringKey, expected = null, value = null))
+        } finally {
+            handler.shutdown()
+        }
+    }
+
+    @Test
+    fun `only one of many replaces wins`() {
+        val uuid = UUID.randomUUID()
+        val handler = TestHandler(tempDatabase())
+
+        try {
+            val attempts = List(16) { index ->
+                CompletableFuture.supplyAsync { handler.replace(uuid, stringKey, expected = null, value = "$index") }
+            }
+
+            assertEquals(1, attempts.count { it.join() })
+        } finally {
+            handler.shutdown()
+        }
     }
 
     @Test

@@ -132,6 +132,29 @@ class RedisPersistentDataHandler(
         }
     }
 
+    override fun replace(uuid: UUID, key: PersistentDataKey<String>, expected: String?, value: String?): Boolean {
+        val field = key.key.toString()
+        val recordedType = if (KeyRegistry.getKey(key.key) == null) key.type.name() else ""
+
+        val replaced = withConnection { jedis ->
+            jedis.eval(
+                REPLACE_SCRIPT,
+                listOf(profileKey(uuid), indexKey, typesKey),
+                listOf(
+                    field,
+                    uuid.toString(),
+                    recordedType,
+                    if (expected == null) "0" else "1",
+                    expected.orEmpty(),
+                    if (value == null) "0" else "1",
+                    value.orEmpty()
+                )
+            )
+        }
+
+        return replaced == 1L
+    }
+
     override fun hasStoredProfile(uuid: UUID): Boolean = withConnection { it.sismember(indexKey, uuid.toString()) }
 
     override fun <T> readAll(uuids: Set<UUID>, key: PersistentDataKey<T>): Map<UUID, T> {
@@ -285,6 +308,36 @@ class RedisPersistentDataHandler(
      */
     companion object {
         private const val PIPELINE_CHUNK = 1000
+
+        // Redis runs a script as one step. Its arguments cannot be null, so a flag before each of
+        // the two values says whether there is one.
+        private val REPLACE_SCRIPT = """
+            local current = redis.call('HGET', KEYS[1], ARGV[1])
+            local matches
+
+            if ARGV[4] == '1' then
+                matches = current == ARGV[5]
+            else
+                matches = not current
+            end
+
+            if not matches then
+                return 0
+            end
+
+            if ARGV[6] == '1' then
+                redis.call('HSET', KEYS[1], ARGV[1], ARGV[7])
+                redis.call('SADD', KEYS[2], ARGV[2])
+
+                if ARGV[3] ~= '' then
+                    redis.call('HSET', KEYS[3], ARGV[1], ARGV[3])
+                end
+            else
+                redis.call('HDEL', KEYS[1], ARGV[1])
+            end
+
+            return 1
+        """.trimIndent()
 
         /**
          * Connect from the `redis` section of config.yml.

@@ -118,6 +118,9 @@ open class DatabasePersistentDataHandler protected constructor(
                 .mapNotNull { storedKey(it, type) }
         }
 
+    override fun replace(uuid: UUID, key: PersistentDataKey<String>, expected: String?, value: String?): Boolean =
+        connection.replaceString(uuid, key.key.toString(), expected, value)
+
     private fun storedTypeOf(type: PersistentDataKeyType<*>): StoredType =
         (type.getSerializer(this) as DatabaseSerializer<*>).type
 

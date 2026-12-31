@@ -66,6 +66,16 @@ open class MySQLDBConnection(dataSource: DataSource, prefix: String) : AbstractD
         }
     }
 
+    override fun insertIfAbsentStatement(table: String, keyColumns: List<String>, valueColumn: String): String {
+        val columns = keyColumns + valueColumn
+
+        return "INSERT IGNORE INTO $table (${columns.joinToString(", ")}) " +
+                "VALUES (${columns.joinToString(", ") { "?" }})"
+    }
+
+    /** The default collations ignore case. */
+    override fun equalsExactly(column: String): String = "CAST($column AS BINARY) = CAST(? AS BINARY)"
+
     /**
      * An index name is scoped to its table here, and there is no DROP INDEX IF EXISTS.
      *

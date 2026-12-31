@@ -862,6 +862,23 @@ class EcoSpigotPlugin :
         return values
     }
 
+    /**
+     * Implementation notes:
+     * - `profileHandler.ensureMigrated(uuid)`: A profile with anything stored counts as migrated, so storing a value before the
+     *   rest has been carried out of data.yml would leave the rest behind.
+     */
+    override fun replaceProfileValue(
+        uuid: UUID,
+        key: PersistentDataKey<String>,
+        expected: String?,
+        value: String?
+    ): Boolean {
+        profileHandler.ensureMigrated(uuid)
+
+        val handler = if (key.isSavedLocally) profileHandler.localHandler else profileHandler.defaultHandler
+        return handler.replace(uuid, key, expected, value)
+    }
+
     override fun addProfileWriteListener(listener: (UUID, PersistentDataKey<*>, Any) -> Unit) {
         profileWriteListeners += listener
     }

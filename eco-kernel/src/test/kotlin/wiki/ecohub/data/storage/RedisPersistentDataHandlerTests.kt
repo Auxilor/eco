@@ -4,7 +4,9 @@ import com.github.fppt.jedismock.RedisServer
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
@@ -19,6 +21,7 @@ import wiki.ecohub.data.PersistentDataKey
 import wiki.ecohub.data.PersistentDataKeyType
 import java.math.BigDecimal
 import java.util.UUID
+import java.util.concurrent.CompletableFuture
 
 /**
  * Redis is a shared store for a whole network, so each key type's round trip is pinned against a
@@ -94,6 +97,46 @@ class RedisPersistentDataHandlerTests {
             return read(reader)
         } finally {
             reader.shutdown()
+        }
+    }
+
+    @Test
+    fun `replaces only the expected value`() {
+        val uuid = UUID.randomUUID()
+        val handler = handler()
+
+        try {
+            assertFalse(handler.replace(uuid, stringKey, expected = "a", value = "b"))
+            assertTrue(handler.replace(uuid, stringKey, expected = null, value = "a"))
+            assertFalse(handler.replace(uuid, stringKey, expected = null, value = "b"))
+            assertFalse(handler.replace(uuid, stringKey, expected = "A", value = "b"))
+            assertEquals("a", handler.read(uuid, stringKey))
+
+            assertTrue(handler.replace(uuid, stringKey, expected = "a", value = "b"))
+            assertEquals("b", handler.read(uuid, stringKey))
+
+            assertFalse(handler.replace(uuid, stringKey, expected = "a", value = null))
+            assertTrue(handler.replace(uuid, stringKey, expected = "b", value = null))
+            assertNull(handler.read(uuid, stringKey))
+            assertTrue(handler.replace(uuid, stringKey, expected = null, value = null))
+        } finally {
+            handler.shutdown()
+        }
+    }
+
+    @Test
+    fun `only one of many replaces wins`() {
+        val uuid = UUID.randomUUID()
+        val handler = handler()
+
+        try {
+            val attempts = List(16) { index ->
+                CompletableFuture.supplyAsync { handler.replace(uuid, stringKey, expected = null, value = "$index") }
+            }
+
+            assertEquals(1, attempts.count { it.join() })
+        } finally {
+            handler.shutdown()
         }
     }
 

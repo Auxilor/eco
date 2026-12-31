@@ -101,6 +101,17 @@ abstract class AbstractDBConnection(
     /** Insert a row, or update [valueColumn] of the row already holding [keyColumns]. */
     protected abstract fun upsertStatement(table: String, keyColumns: List<String>, valueColumn: String): String
 
+    /** Insert a row, or do nothing if there already is one with the same [keyColumns]. */
+    protected open fun insertIfAbsentStatement(table: String, keyColumns: List<String>, valueColumn: String): String {
+        val columns = keyColumns + valueColumn
+
+        return "INSERT INTO $table (${columns.joinToString(", ")}) VALUES (${placeholders(columns.size)}) " +
+                "ON CONFLICT (${keyColumns.joinToString(", ")}) DO NOTHING"
+    }
+
+    /** A condition that a text column is exactly the bound value, including its case. */
+    protected open fun equalsExactly(column: String): String = "$column = ?"
+
     /**
      * The type a value column is created with for a stored type.
      *
@@ -472,6 +483,52 @@ abstract class AbstractDBConnection(
                 setObject(2, key)
                 bindValue(this, THIRD_PARAMETER, type, value)
             }
+        }
+    }
+
+    /**
+     * Replace the string this profile holds under [key], if it is [expected], in a single statement.
+     *
+     * @param expected The string to replace, or null if there must be none.
+     * @param value The new string, or null to remove it.
+     * @return Whether it was replaced.
+     */
+    fun replaceString(uuid: UUID, key: String, expected: String?, value: String?): Boolean {
+        val table = tableFor(StoredString)
+        val keyColumns = listOf(column(UUID_COLUMN_NAME), column(KEY_COLUMN_NAME))
+        val valueColumn = column(VALUE_COLUMN_NAME)
+        val isExpected = "WHERE ${keyColumns.joinToString(" AND ") { "$it = ?" }} AND ${equalsExactly(valueColumn)}"
+
+        if (expected == null) {
+            value ?: return getValue(StoredString, uuid, key) == null
+
+            return changesRow(insertIfAbsentStatement(table, keyColumns, valueColumn)) {
+                bindProfileId(this, 1, uuid)
+                setObject(2, key)
+                setObject(THIRD_PARAMETER, value)
+            }
+        }
+
+        if (value == null) {
+            return changesRow("DELETE FROM $table $isExpected") {
+                bindProfileId(this, 1, uuid)
+                setObject(2, key)
+                setObject(THIRD_PARAMETER, expected)
+            }
+        }
+
+        return changesRow("UPDATE $table SET $valueColumn = ? $isExpected") {
+            setObject(1, value)
+            bindProfileId(this, 2, uuid)
+            setObject(THIRD_PARAMETER, key)
+            setObject(FOURTH_PARAMETER, expected)
+        }
+    }
+
+    private fun changesRow(statement: String, bind: PreparedStatement.() -> Unit): Boolean = transaction { connection ->
+        connection.prepareStatement(statement).use { query ->
+            query.bind()
+            query.executeUpdate() > 0
         }
     }
 
