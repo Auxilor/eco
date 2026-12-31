@@ -11,6 +11,7 @@ import wiki.ecohub.game.item.CustomItem
 import wiki.ecohub.game.item.ItemProvider
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.lookup.TestableItem
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.provider.content.CustomItemsProvider
 import java.util.function.Predicate
 
@@ -44,6 +45,11 @@ class CustomItemsItemsAdder(
         registerProvider()
     }
 
+    @LookupKey(
+        "itemsadder:<namespace>__<key>",
+        name = "ItemsAdder",
+        description = "The namespace and key are separated by a double underscore, `__`."
+    )
     private class ItemsAdderProvider : ItemProvider("itemsadder") {
         override fun provideForKey(key: String): TestableItem? {
             val internalId = if (key.contains(":")) key else "itemsadder:$key"

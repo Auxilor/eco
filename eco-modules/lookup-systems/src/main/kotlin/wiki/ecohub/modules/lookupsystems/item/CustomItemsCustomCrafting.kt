@@ -10,6 +10,7 @@ import wiki.ecohub.game.item.CustomItem
 import wiki.ecohub.game.item.ItemProvider
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.lookup.TestableItem
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.provider.content.CustomItemsProvider
 import java.util.function.Predicate
 import me.wolfyscript.utilities.api.inventory.custom_items.CustomItem as WolfyCustomItem
@@ -22,6 +23,7 @@ class CustomItemsCustomCrafting : CustomItemsProvider {
         Items.registerProvider(CustomCraftingProvider())
     }
 
+    @LookupKey("customcrafting:<id>", name = "CustomCrafting")
     private class CustomCraftingProvider : ItemProvider("customcrafting") {
         override fun provideForKey(key: String): TestableItem? {
             val nKey = key.replace(oldValue = "customcrafting:", newValue = "", ignoreCase = true)

@@ -7,6 +7,7 @@ import wiki.ecohub.game.item.CustomItem
 import wiki.ecohub.game.item.ItemProvider
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.lookup.TestableItem
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.provider.content.CustomItemsProvider
 
 /**
@@ -19,6 +20,8 @@ class CustomItemsItemBridge : CustomItemsProvider {
         Items.registerProvider(ItemBridgeProvider())
     }
 
+    @LookupKey("itembridge:saved__<id>", name = "ItemBridge", description = "for items you have saved.")
+    @LookupKey("itembridge:<prefix>__<id>", name = "ItemBridge", description = "for items of the plugins that ItemBridge supports.")
     private class ItemBridgeProvider : ItemProvider("itembridge") {
         override fun provideForKey(key: String): TestableItem? {
             val split = key.split(":").toMutableList()

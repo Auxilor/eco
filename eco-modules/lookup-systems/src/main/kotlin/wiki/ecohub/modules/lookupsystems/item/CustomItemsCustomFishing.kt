@@ -13,6 +13,7 @@ import wiki.ecohub.game.item.CustomItem
 import wiki.ecohub.game.item.ItemProvider
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.lookup.TestableItem
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.provider.content.CustomItemsProvider
 
 /**
@@ -40,6 +41,11 @@ class CustomItemsCustomFishing(
         Items.registerProvider(CustomFishingProvider())
     }
 
+    @LookupKey(
+        "customfishing:<id>",
+        name = "CustomFishing",
+        description = "Items with `tag: false` can be given, but are not recognised in recipes or conditions."
+    )
     private class CustomFishingProvider : ItemProvider("customfishing") {
         private val itemManager: ItemManager
             get() = BukkitCustomFishingPlugin.getInstance().itemManager

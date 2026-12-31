@@ -68,6 +68,7 @@ import wiki.ecohub.game.item.storedEnchantments
 import wiki.ecohub.game.item.tooltipStyle
 import wiki.ecohub.game.item.unbreakable
 import wiki.ecohub.game.item.useCooldown
+import wiki.ecohub.game.lookup.LookupArg
 import wiki.ecohub.ui.text.StringUtils
 import wiki.ecohub.ui.text.lastParsed
 import java.util.Locale
@@ -96,11 +97,21 @@ object ItemArgParsers {
         FireworkPowerArgParser,
         CustomModelDataArgParser,
         ItemFlagArgParser,
+        @LookupArg(
+            usage = "unbreakable",
+            description = "Makes the item unbreakable.",
+            example = "diamond_sword unbreakable"
+        )
         FlagArgParser(
             flag = "unbreakable",
             apply = { it.unbreakable = true },
             test = { it.unbreakable }
         ),
+        @LookupArg(
+            usage = "name:<name>",
+            description = "Sets the display name. Put names with spaces in quotes.",
+            example = "diamond name:\"&bShiny Diamond\""
+        )
         ValueArgParser<String>(
             flag = "name",
             parse = { it },
@@ -110,26 +121,54 @@ object ItemArgParsers {
         ),
         HeadArgParser,
         EntityArgParser,
+        @LookupArg(
+            usage = "fire_resistant",
+            description = "Makes the dropped item immune to fire and lava.",
+            example = "diamond_sword fire_resistant"
+        )
         FlagArgParser(
             flag = "fire_resistant",
             apply = { it.damageResistant = IS_FIRE },
             test = { it.damageResistant == IS_FIRE }
         ),
+        @LookupArg(
+            usage = "glider",
+            description = "Makes the item work like an elytra when worn on the chest.",
+            example = "diamond_chestplate glider",
+            appliesTo = "Chestplate slot items",
+            since = "1.21.2"
+        )
         FlagArgParser(
             flag = "glider",
             apply = { it.isGlider = true },
             test = { it.isGlider }
         ),
+        @LookupArg(
+            usage = "glint",
+            description = "Adds the enchantment glint.",
+            example = "stick glint"
+        )
         FlagArgParser(
             flag = "glint",
             apply = { item -> item.editItemMeta<ItemMeta> { it.setEnchantmentGlintOverride(true) } },
             test = { it.itemMeta?.hasEnchantmentGlintOverride() == true }
         ),
+        @LookupArg(
+            usage = "item_model:[namespace]:<id>",
+            description = "Sets the item model, which is different to custom model data. The namespace defaults to `minecraft`.",
+            example = "diamond_helmet item_model:nexo:dragon_helmet",
+            since = "1.21.2"
+        )
         NamespacedKeyArgParser(
             name = "item-model",
             get = { it.itemModel },
             set = { item, key -> item.itemModel = key }
         ),
+        @LookupArg(
+            usage = "item_name:<name>",
+            description = "Sets the item name, which is the default name under any display name. Put names with spaces in quotes.",
+            example = "diamond item_name:\"Shiny Diamond\""
+        )
         ValueArgParser<Component>(
             flag = "item_name",
             parse = { StringUtils.formatToComponent(it) },
@@ -140,18 +179,34 @@ object ItemArgParsers {
                 }
             }
         ),
+        @LookupArg(
+            usage = "max_damage:<durability>",
+            description = "Sets the durability.",
+            example = "diamond_pickaxe max_damage:5000"
+        )
         ValueArgParser<Int>(
             flag = "max_damage",
             parse = { it.toIntOrNull() },
             apply = { item, maxDamage -> item.setMaxDamage(maxDamage) },
             test = { if (it.hasMaxDamage()) it.maxDamage.toString() else null }
         ),
+        @LookupArg(
+            usage = "max_stack_size:<size>",
+            description = "Sets how many of the item fit in one stack.",
+            example = "ender_pearl max_stack_size:64"
+        )
         ValueArgParser<Int>(
             flag = "max_stack_size",
             parse = { it.toIntOrNull() },
             apply = { item, size -> item.editItemMeta<ItemMeta> { it.setMaxStackSize(size) } },
             test = { if (it.itemMeta?.hasMaxStackSize() == true) it.maxStackSize.toString() else null }
         ),
+        @LookupArg(
+            usage = "tooltip_style:[namespace]:<id>",
+            description = "Sets the tooltip style. The namespace defaults to `minecraft`.",
+            example = "diamond_sword tooltip_style:nexo:epic_tooltip",
+            since = "1.21.2"
+        )
         NamespacedKeyArgParser(
             name = "tooltip-style",
             get = { it.tooltipStyle },
@@ -159,8 +214,23 @@ object ItemArgParsers {
         ),
         TrimArgParser,
         AttributeArgParser,
+        @LookupArg(
+            usage = "unenchantable",
+            description = "Stops the item from being enchanted in an enchanting table or anvil. Combine it with `ungrindable` to lock an item's enchantments completely.",
+            example = "diamond_sword sharpness:5 unenchantable"
+        )
         unenchantable,
+        @LookupArg(
+            usage = "ungrindable",
+            description = "Stops the item from being disenchanted in a grindstone.",
+            example = "diamond_sword sharpness:5 ungrindable"
+        )
         ungrindable,
+        @LookupArg(
+            usage = "unconsumable",
+            description = "Stops the item from being eaten or drunk. Thrown items, such as ender pearls and splash potions, still work.",
+            example = "golden_apple unconsumable"
+        )
         unconsumable,
         UseCooldownArgParser,
         AttackAnimationArgParser,
@@ -278,6 +348,11 @@ private class NamespacedKeyArgParser(
     override fun serializeBack(item: ItemStack): String? = get(item)?.let { "$name:$it" }
 }
 
+@LookupArg(
+    usage = "<enchantment>:[level]",
+    description = "Adds an enchantment. The level defaults to the highest one the enchantment has.",
+    example = "diamond_sword sharpness:5 unbreaking:3"
+)
 private object EnchantmentArgParser : LookupArgParser {
     /** Enchanted books store their enchantments rather than applying them. */
     private val ItemStack.storesEnchantments: Boolean
@@ -317,6 +392,12 @@ private object EnchantmentArgParser : LookupArgParser {
     }
 }
 
+@LookupArg(
+    usage = "color:#<hex>",
+    description = "Sets the color.",
+    example = "leather_helmet color:#303030",
+    appliesTo = "Leather armor, potions, tipped arrows and firework stars"
+)
 private object ColorArgParser : LookupArgParser {
     /**
      * Only leather armor and potions hold a colour.
@@ -351,6 +432,12 @@ private object ColorArgParser : LookupArgParser {
         }
 }
 
+@LookupArg(
+    usage = "texture:<base64>",
+    description = "Sets the head texture. Heads and their textures are listed on [minecraft-heads.com](https://minecraft-heads.com/).",
+    example = "player_head texture:eyJ0ZXh0dXJlcyI6...",
+    appliesTo = "Player heads"
+)
 private object TextureArgParser : LookupArgParser {
     /**
      * Only heads hold a texture.
@@ -368,6 +455,12 @@ private object TextureArgParser : LookupArgParser {
     override fun serializeBack(item: ItemStack): String? = item.skullTexture?.let { "texture:$it" }
 }
 
+@LookupArg(
+    usage = "potion_effect:<effect>:<level>:<ticks>",
+    description = "Adds a potion effect. Use it more than once for more effects.",
+    example = "splash_potion potion_effect:speed:5:3600",
+    appliesTo = "Potions, splash potions, lingering potions and tipped arrows"
+)
 private object PotionArgParser : LookupArgParser {
     /** The items that hold custom potion effects. */
     private val POTIONS = setOf(
@@ -423,6 +516,12 @@ private object PotionArgParser : LookupArgParser {
 private val ItemStack.isFireworkRocket: Boolean
     get() = fireworkPower != null
 
+@LookupArg(
+    usage = "firework_effect:<index>:<type>:<colors>:<fade colors>:<trail>:<flicker>",
+    description = "Adds an explosion. See [Fireworks](#fireworks).",
+    example = "firework_rocket firework_effect:0:creeper:#FF0000:#0000FF:true:true",
+    appliesTo = "Firework rockets and firework stars"
+)
 private object FireworkEffectArgParser : LookupArgParser {
     private val ItemStack.isFireworkStar: Boolean
         get() = type.keyString == FIREWORK_STAR
@@ -514,6 +613,12 @@ private object FireworkEffectArgParser : LookupArgParser {
             first.hasFlicker() == second.hasFlicker()
 }
 
+@LookupArg(
+    usage = "firework_power:<power>",
+    description = "Sets the flight time, from `1` (short) to `3` (long).",
+    example = "firework_rocket firework_power:2",
+    appliesTo = "Firework rockets"
+)
 private object FireworkPowerArgParser : LookupArgParser {
     override fun parseArguments(args: Array<out String>, item: ItemStack): Predicate<ItemStack>? {
         if (!item.isFireworkRocket) return null
@@ -529,6 +634,11 @@ private object FireworkPowerArgParser : LookupArgParser {
         item.fireworkPower?.takeIf { it > 0 }?.let { "firework_power:$it" }
 }
 
+@LookupArg(
+    usage = "custom_model_data:<id>",
+    description = "Sets the custom model data.",
+    example = "diamond_sword custom_model_data:2"
+)
 private object CustomModelDataArgParser : LookupArgParser {
     override fun parseArguments(args: Array<out String>, item: ItemStack): Predicate<ItemStack>? {
         val arg = args.firstOrNull {
@@ -546,6 +656,11 @@ private object CustomModelDataArgParser : LookupArgParser {
         item.modelData?.takeIf { item.hasModelData() }?.let { "custom_model_data:$it" }
 }
 
+@LookupArg(
+    usage = "<item flag>",
+    description = "Adds an [item flag](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/inventory/ItemFlag.html), such as `hide_enchants`.",
+    example = "diamond_sword hide_attributes"
+)
 private object ItemFlagArgParser : LookupArgParser {
     override fun parseArguments(args: Array<out String>, item: ItemStack): Predicate<ItemStack>? {
         val known = ItemFlag.entries.map { it.name }.toSet()
@@ -562,6 +677,12 @@ private object ItemFlagArgParser : LookupArgParser {
         item.itemFlagNames.joinToString(" ") { it.lowercase() }.ifEmpty { null }
 }
 
+@LookupArg(
+    usage = "head:<player>",
+    description = "Sets the player whose head it is. Placeholders work too.",
+    example = "player_head head:%player%",
+    appliesTo = "Player heads"
+)
 private object HeadArgParser : LookupArgParser {
     /**
      * Only skulls have an owner.
@@ -585,6 +706,12 @@ private object HeadArgParser : LookupArgParser {
     }
 }
 
+@LookupArg(
+    usage = "entity:<id>",
+    description = "Sets the entity that the spawner spawns.",
+    example = "spawner entity:zombie",
+    appliesTo = "Spawners"
+)
 private object EntityArgParser : LookupArgParser {
     /**
      * Unknown entity types leave the spawner empty.
@@ -609,6 +736,12 @@ private object EntityArgParser : LookupArgParser {
     }
 }
 
+@LookupArg(
+    usage = "trim:<material>:<pattern>",
+    description = "Sets the armor trim.",
+    example = "diamond_helmet trim:emerald:snout",
+    appliesTo = "Armor"
+)
 private object TrimArgParser : LookupArgParser {
     /**
      * Only armor can be trimmed.
@@ -637,6 +770,11 @@ private object TrimArgParser : LookupArgParser {
     }
 }
 
+@LookupArg(
+    usage = "attribute:<attribute>:<operation>:<amount>:[slot]",
+    description = "Adds an attribute modifier. See [Attributes](#attributes).",
+    example = "diamond_sword attribute:attack_damage:add_number:5:mainhand"
+)
 private object AttributeArgParser : LookupArgParser {
     override fun parseArguments(args: Array<out String>, item: ItemStack): Predicate<ItemStack>? {
         val attributes = mutableMapOf<Attribute, MutableList<AttributeModifier>>()
@@ -700,6 +838,12 @@ private object AttributeArgParser : LookupArgParser {
         }.joinToString(" ").ifEmpty { null }
 }
 
+@LookupArg(
+    usage = "use_cooldown:<seconds>:[group]",
+    description = "Adds a cooldown after each use. Items with the same group, such as `myserver:dash`, share it. Without a group, it applies to that item type.",
+    example = "ender_pearl use_cooldown:2.5:myserver:dash",
+    since = "1.21.2"
+)
 private object UseCooldownArgParser : LookupArgParser {
     private val KEY = Regex("^(?:([a-z0-9_.-]+):)?([a-z0-9_./-]+)$")
 

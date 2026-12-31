@@ -3,6 +3,7 @@ package wiki.ecohub.game.entity.lookup
 import org.bukkit.FireworkEffect
 import org.bukkit.entity.Firework
 import wiki.ecohub.game.item.component.fireworkEffect
+import wiki.ecohub.game.lookup.LookupArg
 
 private const val HEX_RADIX = 16
 private const val PART_COUNT = 7
@@ -12,6 +13,12 @@ private const val PART_COUNT = 7
  *
  * Colours are comma separated `#rrggbb` values; fade colours may be `false` for none.
  */
+@LookupArg(
+    usage = "firework_effect:<index>:<type>:<colors>:<fade colors>:<trail>:<flicker>",
+    description = "Adds an explosion. See [Fireworks](#fireworks).",
+    example = "firework_rocket firework_effect:0:creeper:#FF0000:#0000FF:true:true",
+    appliesTo = "Firework rockets"
+)
 object EntityArgParserFirework : EntityArgParser {
 
     private fun parseColor(input: String): Int? {

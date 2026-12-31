@@ -8,6 +8,7 @@ import wiki.ecohub.game.block.BlockProvider
 import wiki.ecohub.game.block.Blocks
 import wiki.ecohub.game.block.CustomBlock
 import wiki.ecohub.game.block.lookup.TestableBlock
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.provider.content.CustomBlocksProvider
 import java.util.function.Predicate
 import dev.lone.itemsadder.api.CustomBlock as ItemsAdderCustomBlock
@@ -22,6 +23,11 @@ class CustomBlocksItemsAdder : CustomBlocksProvider {
         Blocks.registerProvider(ItemsAdderProvider())
     }
 
+    @LookupKey(
+        "itemsadder:<namespace>__<key>",
+        name = "ItemsAdder",
+        description = "The namespace and key are separated by a double underscore, `__`."
+    )
     private class ItemsAdderProvider : BlockProvider("itemsadder") {
         override fun provideForKey(key: String): TestableBlock? {
             val internalId = if (key.contains(":")) key else "itemsadder:$key"

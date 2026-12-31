@@ -12,6 +12,7 @@ import wiki.ecohub.game.item.CustomItem
 import wiki.ecohub.game.item.ItemProvider
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.lookup.TestableItem
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.provider.content.CustomItemsProvider
 
 /**
@@ -52,6 +53,7 @@ class CustomItemsOraxen(
         Items.registerProvider(OraxenProvider())
     }
 
+    @LookupKey("oraxen:<id>", name = "Oraxen")
     private class OraxenProvider : ItemProvider("oraxen") {
         override fun provideForKey(key: String): TestableItem? {
             val item = OraxenItems.getItemById(key) ?: return null

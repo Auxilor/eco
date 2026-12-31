@@ -7,11 +7,17 @@ import wiki.ecohub.game.entity.setEquippedItem
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.component.configName
 import wiki.ecohub.game.item.lookup.TestableItem
+import wiki.ecohub.game.lookup.LookupArg
 
 /**
  * Parses `<slot>:<item>` arguments, such as `head:diamond_helmet`, into equipment the entity must wear and is given on
  * spawn. The main hand is `hand` or `main_hand`.
  */
+@LookupArg(
+    usage = "<slot>:<item>",
+    description = "Sets the item in an equipment slot: `head`, `chest`, `legs`, `feet`, `hand` or `off_hand`. The item is a lookup too; put it in quotes if it has arguments.",
+    example = "zombie head:diamond_helmet hand:iron_sword"
+)
 object EntityArgParserEquipment : EntityArgParser {
     override fun parseArguments(args: Array<out String>): EntityArgParseResult? {
         val equipment = mutableMapOf<EquipmentSlot, TestableItem>()

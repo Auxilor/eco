@@ -3,6 +3,7 @@ package wiki.ecohub.modules.lookupsystems.entity
 import io.lumine.mythic.bukkit.MythicBukkit
 import org.bukkit.NamespacedKey
 import wiki.ecohub.game.entity.CustomEntity
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.provider.content.CustomEntitiesProvider
 
 /**
@@ -18,6 +19,7 @@ class CustomEntitiesMythicMobs : CustomEntitiesProvider {
         for (id in mobManager.mobNames) {
             val key = NamespacedKey.fromString("mythicmobs:${id.lowercase()}")
             key ?: continue
+            @LookupKey("mythicmobs:<id>", name = "MythicMobs")
             CustomEntity(
                 key,
                 { element ->

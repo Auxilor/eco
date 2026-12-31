@@ -15,30 +15,9 @@ Colored particles, written as a type followed by a colon and its options, e.g. `
 
 ## Colored Particles
 
-### Dust
-Written as `rgb:<color>`, `color:<color>`, `hex:<color>`, or `dust:<color>`.
+<!-- scanned-args: particle -->
 
-You can optionally pass a size after the color, which defaults to `1`:
-
-```yaml
-particle: rgb:0faab5      # A blue dust particle
-particle: dust:ff0000:3   # A large red dust particle
-```
-
-### Dust Transition
-A dust particle that fades from one color to another. Written as `dust_transition:<from>:<to>` or `transition:<from>:<to>`, with an optional size:
-
-```yaml
-particle: dust_transition:ff0000:0000ff     # Fades from red to blue
-particle: transition:ff0000:0000ff:3        # The same, but larger
-```
-
-### Entity Effect
-The swirling particle used by potion effects. Written as `entity_effect:<color>`:
-
-```yaml
-particle: entity_effect:15fe2f
-```
+Arguments in `<>` are needed, and arguments in `[]` are optional.
 
 ## Particles That Need Data
 

@@ -11,6 +11,7 @@ import wiki.ecohub.game.item.CustomItem
 import wiki.ecohub.game.item.ItemProvider
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.lookup.TestableItem
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.provider.content.CustomItemsProvider
 import java.util.function.Predicate
 
@@ -34,6 +35,7 @@ class CustomItemsHeadDatabase(
         Items.registerProvider(provider)
     }
 
+    @LookupKey("headdb:<id>", name = "HeadDatabase")
     private class HeadDBProvider : ItemProvider("headdb"), Listener {
         private lateinit var api: HeadDatabaseAPI
 

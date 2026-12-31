@@ -12,6 +12,7 @@ import wiki.ecohub.game.block.BlockProvider
 import wiki.ecohub.game.block.Blocks
 import wiki.ecohub.game.block.CustomBlock
 import wiki.ecohub.game.block.lookup.TestableBlock
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.provider.content.CustomBlocksProvider
 import java.util.function.Predicate
 
@@ -40,6 +41,11 @@ class CustomBlocksCraftEngine(
         Blocks.registerProvider(CraftEngineProvider())
     }
 
+    @LookupKey(
+        "craftengine:<namespace>__<key>",
+        name = "CraftEngine",
+        description = "The namespace and key are separated by a double underscore, `__`."
+    )
     private class CraftEngineProvider : BlockProvider("craftengine") {
         override fun provideForKey(key: String): TestableBlock? {
             val split = key.split(":").toMutableList()

@@ -3,6 +3,7 @@ package wiki.ecohub.modules.models.parser
 import org.bukkit.entity.Entity
 import wiki.ecohub.game.entity.lookup.EntityArgParseResult
 import wiki.ecohub.game.entity.lookup.EntityArgParser
+import wiki.ecohub.game.lookup.LookupArg
 import wiki.ecohub.provider.content.ExternalModelService
 import wiki.ecohub.provider.content.ModelAnimation
 import wiki.ecohub.provider.content.ModelProvider
@@ -11,6 +12,22 @@ import wiki.ecohub.provider.content.ModelProvider
  * Parses `<model plugin>:<id>[,<animation>]` (such as `model-engine:dragon,flap`) and
  * `model-hide-base`, for every registered model plugin.
  */
+@LookupArg(
+    usage = "model-engine:<id>,[animation]",
+    description = "Gives the entity a ModelEngine model, and loops an animation of it.",
+    example = "phantom model-engine:dragon,flap"
+)
+@LookupArg(
+    usage = "better-model:<id>,[animation]",
+    description = "Gives the entity a BetterModel model, and loops an animation of it.",
+    example = "phantom better-model:dragon,flap"
+)
+@LookupArg(
+    usage = "model-hide-base",
+    description = "Hides the entity under its model.",
+    example = "phantom model-engine:dragon model-hide-base",
+    appliesTo = "Lookups that also have a `model-engine` or `better-model` argument"
+)
 object EntityArgParserModel : EntityArgParser {
     private val loop = ModelAnimation.builder().loopMode(ModelAnimation.LoopMode.LOOP).build()
 

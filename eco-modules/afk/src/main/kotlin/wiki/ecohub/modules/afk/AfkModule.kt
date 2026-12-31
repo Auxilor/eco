@@ -6,6 +6,7 @@ import wiki.ecohub.core.extension.ExtensionManager
 import wiki.ecohub.modules.afk.provider.AFKProviderCMI
 import wiki.ecohub.modules.afk.provider.AFKProviderEssentials
 import wiki.ecohub.provider.ExternalProviderLoader
+import wiki.ecohub.provider.IntegrationInfo
 
 /**
  * AFK detection from other plugins, bundled as a module.
@@ -18,7 +19,9 @@ class AfkModule(context: ExtensionContext) : Extension(context) {
     }
 
     private fun getIntegrationLoaders(): List<ExternalProviderLoader> = listOf(
+        @IntegrationInfo(description = "AFK detection")
         ExternalProviderLoader("Essentials") { AFKProviderEssentials() },
+        @IntegrationInfo(description = "AFK detection")
         ExternalProviderLoader("CMI") { AFKProviderCMI() }
     )
 }

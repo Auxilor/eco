@@ -4,6 +4,7 @@ import org.black_ixx.playerpoints.PlayerPoints
 import org.bukkit.entity.Player
 import wiki.ecohub.core.price.Price
 import wiki.ecohub.core.price.PriceFactory
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.ui.placeholder.PlaceholderContext
 import wiki.ecohub.ui.placeholder.PlaceholderContextSupplier
 import java.util.UUID
@@ -15,6 +16,7 @@ import kotlin.math.roundToInt
  *
  * Values are rounded to whole points when paid or given.
  */
+@LookupKey("player_points", "p_points", name = "PlayerPoints")
 class PriceFactoryPlayerPoints : PriceFactory {
     override fun getNames() = listOf(
         "player_points",

@@ -12,6 +12,7 @@ import wiki.ecohub.game.item.CustomItem
 import wiki.ecohub.game.item.ItemProvider
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.lookup.TestableItem
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.provider.content.CustomItemsProvider
 import java.util.function.Predicate
 
@@ -40,6 +41,7 @@ class CustomItemsCraftEngine(
         Items.registerProvider(CraftEngineProvider())
     }
 
+    @LookupKey("craftengine:<namespace>__<key>", name = "CraftEngine", description = "The namespace and key are separated by a double underscore, `__`.")
     private class CraftEngineProvider : ItemProvider("craftengine") {
         override fun provideForKey(key: String): TestableItem? {
             val split = key.split(":").toMutableList()

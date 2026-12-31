@@ -17,18 +17,7 @@ If a plugin isn't listed here, it doesn't necessarily mean it's incompatible; it
 
 eco respects claim and protection regions from these plugins, preventing exploits and ensuring effects only apply where allowed.
 
-| Plugin | Plugin |
-| --- | --- |
-| BentoBox | Lands |
-| CombatLogX | PlotSquared |
-| DeluxeCombat | PvPManager |
-| FabledSkyblock | Residence |
-| FactionsUUID | RPGHorses |
-| GriefPrevention | SuperiorSkyblock2 |
-| HuskClaims | Towny |
-| HuskTowns | WorldGuard |
-| IridiumSkyblock | |
-| Kingdoms | |
+<!-- scanned-integrations: antigrief -->
 
 ---
 
@@ -36,9 +25,7 @@ eco respects claim and protection regions from these plugins, preventing exploit
 
 eco exempts its own gameplay mechanics from anticheat false-positives.
 
-| Plugin | Plugin |
-| --- | --- |
-| Spartan | Vulcan |
+<!-- scanned-integrations: anticheat -->
 
 ---
 
@@ -46,13 +33,7 @@ eco exempts its own gameplay mechanics from anticheat false-positives.
 
 Use custom mobs, models, and disguises from these plugins inside eco plugins.
 
-| Plugin | Support |
-| --- | --- |
-| MythicMobs | Custom entities in the Entity Lookup System |
-| ModelEngine | Entity Lookup, EcoMobs models, EcoPets pet models, EcoMinions models, animation effect |
-| BetterModel | Entity Lookup, EcoMobs models, EcoPets pet models, EcoMinions models, animation effect |
-| LevelledMobs | EcoMobs compatibility, mob level placeholders |
-| LibsDisguises | EcoMobs disguises |
+<!-- scanned-integrations: models entities -->
 
 ---
 
@@ -62,22 +43,13 @@ Use custom mobs, models, and disguises from these plugins inside eco plugins.
 
 Items from these plugins can be used anywhere eco accepts an [Item Lookup](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system), such as in recipes, loot tables, GUIs, and more.
 
-| Plugin | Plugin |
-| --- | --- |
-| CraftEngine | HeadDatabase |
-| CustomCrafting | ItemBridge |
-| CustomFishing | ItemsAdder |
-| Denizen | Nexo |
-| ExecutableItems | Oraxen |
+<!-- scanned-integrations: items -->
 
 ### Custom Blocks
 
 Custom blocks from these plugins are supported by eco, and work with block-based effects such as telekinesis.
 
-| Plugin | Plugin |
-| --- | --- |
-| CraftEngine | Nexo |
-| ItemsAdder | Oraxen |
+<!-- scanned-integrations: blocks -->
 
 CraftEngine blocks work in the Block Lookup System, but they do not work with drop effects such as telekinesis yet.
 
@@ -91,11 +63,7 @@ CraftEngine blocks work in the Block Lookup System, but they do not work with dr
 
 eco integrates with shop plugins for sell prices, sellwands, and more.
 
-| Plugin | Plugin |
-| --- | --- |
-| DeluxeSellwands | ShopGUIPlus |
-| EconomyShopGUI (+ Premium) | zShop |
-| ExcellentShop | |
+<!-- scanned-integrations: shops -->
 
 ---
 
@@ -103,11 +71,7 @@ eco integrates with shop plugins for sell prices, sellwands, and more.
 
 eco hooks into economy providers for all money-related features: prices, rewards, and requirements.
 
-| Plugin | Plugin |
-| --- | --- |
-| Vault | PlayerPoints |
-| ExcellentEconomy | RoyaleEconomy |
-| UltraEconomy | RedisEconomy |
+<!-- scanned-integrations: economy -->
 
 ---
 
@@ -115,8 +79,7 @@ eco hooks into economy providers for all money-related features: prices, rewards
 
 eco respects custom biomes and terrain from these world generators.
 
-- Terra
-- TerraformGenerator
+<!-- scanned-integrations: biomes -->
 
 ---
 
@@ -124,9 +87,9 @@ eco respects custom biomes and terrain from these world generators.
 
 Integrate with skills and jobs plugins for XP rewards, level requirements, and effects.
 
-- **AuraSkills** (v2)
-- **mcMMO**
-- **Jobs Reborn**
+<!-- scanned-integrations: skills -->
+
+AuraSkills needs to be version 2.
 
 ---
 
@@ -134,10 +97,7 @@ Integrate with skills and jobs plugins for XP rewards, level requirements, and e
 
 Use NPCs from these plugins in eco quests, shops, and more.
 
-- Citizens
-- FancyNpcs
-- PhoenixNPCs
-- Shopkeepers
+<!-- scanned-integrations: npcs -->
 
 ---
 
@@ -145,13 +105,7 @@ Use NPCs from these plugins in eco quests, shops, and more.
 
 General-purpose integrations.
 
-| Plugin | Support |
-| --- | --- |
-| PlaceholderAPI | Placeholders everywhere in eco plugins |
-| Essentials | AFK detection, EcoEnchants enchantments in `/enchant` |
-| CMI | AFK detection, EcoEnchants enchantments in `/enchant` |
-| Multiverse-Inventories | Armor effects update correctly when switching worlds |
-| RoseStacker | Stacked mobs correctly fire breed, death, and kill triggers; placeholders |
+<!-- scanned-integrations: placeholders afk other -->
 
 ---
 
@@ -159,44 +113,9 @@ General-purpose integrations.
 
 These plugins add **effects, conditions, filters, mutators, and triggers** to the [Effects System](https://hub.auxilor.io/wiki/eco/configuring-an-effect), allowing you to create powerful custom gameplay mechanics with them.
 
-| Plugin | Effects | Conditions | Filters | Mutators | Triggers |
-| --- | --- | --- | --- | --- | --- |
-| AuraSkills | ✅ | ✅ | | | |
-| AxEnvoy | | | ✅ | | ✅ |
-| AxTrade | | | | | ✅ |
-| BetterModel | ✅ | | | | |
-| Citizens | | | ✅ | | ✅ |
-| CMI | ✅ | ✅ | ✅ | ✅ | ✅ |
-| CustomCrops | | ✅ | ✅ | | ✅ |
-| CustomFishing | | | ✅ | | ✅ |
-| EcoBits | | | | | ✅ |
-| EdPrison | ✅ | ✅ | | | |
-| FancyNpcs | | | ✅ | | ✅ |
-| FastAsyncWorldEdit | ✅ | | | | |
-| HuskClaims | | ✅ | | | ✅ |
-| HuskTowns | | ✅ | ✅ | | ✅ |
-| Jobs Reborn | ✅ | | | | ✅ |
-| Lands | ✅ | ✅ | ✅ | | ✅ |
-| LuckPerms | ✅ | ✅ | ✅ | ✅ | ✅ |
-| mcMMO | ✅ | ✅ | ✅ | | ✅ |
-| ModelEngine | ✅ | | | | |
-| MythicMobs | ✅ | | | | ✅ |
-| NotBounties | ✅ | ✅ | | | ✅ |
-| NuVotifier | | | ✅ | | ✅ |
-| PhoenixNPCs | | | ✅ | | ✅ |
-| PlotSquared | | ✅ | ✅ | | ✅ |
-| PyroFishingPro | | | ✅ | | ✅ |
-| Shopkeepers | | | | | ✅ |
-| SkinsRestorer | ✅ | ✅ | ✅ | ✅ | ✅ |
-| SmartPets | ✅ | ✅ | ✅ | | ✅ |
-| TAB | | ✅ | | | |
-| TMMobcoins | ✅ | | | | |
-| UltimateMobCoins | ✅ | | | | |
-| Vault | ✅ | | | | ✅ |
-| WorldEdit / FastAsyncWorldEdit | ✅ | | | | |
-| WorldGuard | | ✅ | ✅ | | ✅ |
+<!-- scanned-integrations: effects -->
 
-AuraSkills also adds the `mana_cost` argument.
+AuraSkills also adds the `mana_cost` argument. Money gained through Vault can fire the `gain_currency` trigger. eco checks Vault balances at an interval, and the trigger fires if a balance is higher than at the last check. Money that is gained and spent between two checks does not fire it, and several gains between two checks count as one. Set the interval, or turn the checks off, with `triggers.gain-currency.vault-poll-interval` in eco's [`config.yml`](https://hub.auxilor.io/wiki/eco/plugin-config).
 
 ### Server Software
 
@@ -226,5 +145,7 @@ Eco plugins can't be disabled this way. Listing one, such as EcoSkills, does not
 ---
 
 :::info Total integrations
-eco and the eco plugins natively support **75+ plugins** across all categories, and the list keeps growing!
+eco and the eco plugins natively support this many plugins across all categories, and the list keeps growing:
+
+<!-- scanned-integrations: total -->
 :::

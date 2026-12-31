@@ -137,6 +137,7 @@ import wiki.ecohub.game.particle.Particles
 import wiki.ecohub.math.expression.EcoExpressionEnvironmentBuilder
 import wiki.ecohub.math.expression.ExpressionEvaluator
 import wiki.ecohub.provider.ExternalProviderLoader
+import wiki.ecohub.provider.IntegrationInfo
 import wiki.ecohub.provider.content.CustomItemsProvider
 import wiki.ecohub.provider.content.ExternalCustomBlocksService
 import wiki.ecohub.provider.content.ExternalCustomEntitiesService
@@ -536,6 +537,7 @@ class EcoSpigotPlugin :
 
     override fun getExternalProviderLoaders(): List<ExternalProviderLoader> {
         return listOf(
+            @IntegrationInfo(description = "Placeholders everywhere in eco plugins")
             ExternalProviderLoader("PlaceholderAPI") { PlaceholderProviderPAPI() }
         )
     }

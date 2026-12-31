@@ -4,6 +4,7 @@ import dev.unnm3d.rediseconomy.currency.Currency
 import org.bukkit.entity.Player
 import wiki.ecohub.core.price.Price
 import wiki.ecohub.core.price.PriceFactory
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.ui.placeholder.PlaceholderContext
 import wiki.ecohub.ui.placeholder.PlaceholderContextSupplier
 import java.util.UUID
@@ -14,6 +15,7 @@ import java.util.concurrent.ConcurrentHashMap
  *
  * @param currency The currency prices are paid in.
  */
+@LookupKey("<currency_name>", name = "RedisEconomy", description = "The currency name in lower case.")
 class PriceFactoryRedisEconomy(private val currency: Currency) : PriceFactory {
     override fun getNames(): List<String> = listOf(currency.currencyName.lowercase())
 

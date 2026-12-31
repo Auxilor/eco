@@ -6,6 +6,7 @@ import me.TechsCode.UltraEconomy.objects.Currency
 import org.bukkit.entity.Player
 import wiki.ecohub.core.price.Price
 import wiki.ecohub.core.price.PriceFactory
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.ui.placeholder.PlaceholderContext
 import wiki.ecohub.ui.placeholder.PlaceholderContextSupplier
 import java.util.UUID
@@ -18,6 +19,7 @@ import java.util.concurrent.ConcurrentHashMap
  *
  * @param currency The currency prices are paid in.
  */
+@LookupKey("<currency_name>", name = "UltraEconomy", description = "The currency name in lower case.")
 class PriceFactoryUltraEconomy(private val currency: Currency) : PriceFactory {
     override fun getNames(): List<String> = listOf(currency.name.lowercase())
 
