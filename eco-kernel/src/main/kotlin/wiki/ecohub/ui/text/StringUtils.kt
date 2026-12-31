@@ -409,7 +409,7 @@ object StringUtils {
      *
      * Placeholder values are inserted as components and never parsed as MiniMessage, so a player
      * can't inject click events or other tags through a name or any other value they control.
-     * Legacy colour codes in a value apply to that value only.
+     * Legacy colour codes in a value apply to that value only. Placeholders without a value are kept as they are.
      *
      * @param message The message to format.
      * @param context The context to translate placeholders with respect to.
@@ -432,18 +432,52 @@ object StringUtils {
         val resolver = TagResolver.builder()
 
         for ((index, placeholder) in placeholders.withIndex()) {
+            val value = PlaceholderManager.translatePlaceholders(placeholder, context)
+
+            if (value == placeholder) {
+                continue
+            }
+
             val tag = "eco_placeholder_$index"
             template = template.replace(oldValue = placeholder, newValue = "<$tag/>")
             resolver.resolver(
                 Placeholder.component(
                     tag,
-                    toComponent(translateLegacyCodes(PlaceholderManager.translatePlaceholders(placeholder, context)))
+                    toComponent(translateLegacyCodes(value))
                 )
             )
         }
 
         return MiniMessage.miniMessage().deserialize(checkNotNull(RICH_MINI_MESSAGE_CACHE[template]), resolver.build())
     }
+
+    /**
+     * Format a string to a component, if legacy strings can't hold all of it.
+     *
+     * Fonts, hover and click events, shadows, sprites and translatable text only exist in components.
+     *
+     * @param message The message to format.
+     * @param context The context to translate placeholders with respect to.
+     * @return The message as by [formatToRichComponent], or null if [format] keeps everything in it.
+     */
+    @JvmStatic
+    fun formatToRichComponentOrNull(
+        message: String,
+        context: PlaceholderContext
+    ): Component? {
+        if ('<' !in message) {
+            return null
+        }
+
+        return formatToRichComponent(message, context).takeIf { "<shadow:" in message || !it.fitsLegacy() }
+    }
+
+    private fun Component.fitsLegacy(): Boolean = this is TextComponent &&
+        font() == null &&
+        hoverEvent() == null &&
+        clickEvent() == null &&
+        insertion() == null &&
+        children().all { it.fitsLegacy() }
 
     /**
      * Format a string.

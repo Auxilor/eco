@@ -10,8 +10,9 @@ import wiki.ecohub.core.platform.Platform
 import wiki.ecohub.core.platform.dispatchCommand
 import wiki.ecohub.core.platform.dispatchConsoleCommand
 import wiki.ecohub.data.cache.EcoCache
-import wiki.ecohub.game.item.FastItemStack
 import wiki.ecohub.game.item.Items
+import wiki.ecohub.game.item.addLoreText
+import wiki.ecohub.game.item.setNameText
 import wiki.ecohub.ui.placeholder.PlaceholderContext
 import wiki.ecohub.ui.placeholder.PlaceholderManager
 import wiki.ecohub.ui.text.StringUtils
@@ -59,22 +60,13 @@ open class ConfigSlot(
             if (!config.has("name") && !config.has("lore")) {
                 item
             } else {
-                val fast = FastItemStack.wrap(item.clone())
-                config.getStringOrNull("name")?.let {
-                    fast.setDisplayName(StringUtils.format(it, player, StringUtils.FormatOption.WITH_PLACEHOLDERS))
+                item.clone().apply {
+                    config.getStringOrNull("name")?.let { setNameText(it, player) }
+
+                    if (config.has("lore")) {
+                        addLoreText(config.getStrings("lore"), player)
+                    }
                 }
-                if (config.has("lore")) {
-                    val newLore = fast.getLore().toMutableList()
-                    newLore.addAll(
-                        StringUtils.formatList(
-                            config.getStrings("lore"),
-                            player,
-                            StringUtils.FormatOption.WITH_PLACEHOLDERS
-                        )
-                    )
-                    fast.setLore(newLore)
-                }
-                fast.unwrap()
             }
         }
 

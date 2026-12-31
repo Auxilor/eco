@@ -1,10 +1,10 @@
 package wiki.ecohub.modules.menus.page
 
+import net.kyori.adventure.text.Component
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
-import wiki.ecohub.game.item.hasLegacyDisplayName
-import wiki.ecohub.game.item.legacyDisplayName
-import wiki.ecohub.game.item.legacyLore
+import wiki.ecohub.game.item.fast
+import wiki.ecohub.game.item.isEcoEmpty
 import wiki.ecohub.game.sound.AbstractPlayableSound
 import wiki.ecohub.modules.menus.component.GUIComponent
 import wiki.ecohub.modules.menus.menu.Menu
@@ -213,75 +213,51 @@ class PageChanger private constructor(
          * @param maxPage The max page.
          * @return The item with placeholders substituted.
          */
-        @Suppress("DEPRECATION")
         private fun withPagePlaceholders(
             item: ItemStack,
             page: Int,
             maxPage: Int
         ): ItemStack {
-            val meta = item
-
-            val name = if (meta.hasLegacyDisplayName()) meta.legacyDisplayName else null
-            val lore = meta.legacyLore
-
-            val nameHasTokens = name != null && hasTokens(name)
-            var loreHasTokens = false
-
-            if (lore != null) {
-                for (line in lore) {
-                    if (hasTokens(line)) {
-                        loreHasTokens = true
-                        break
-                    }
-                }
-            }
-
-            if (!nameHasTokens && !loreHasTokens) {
+            if (item.isEcoEmpty) {
                 return item
             }
 
-            val clone = item.clone()
-            val cloneMeta = clone
+            val fast = item.fast()
+            val name = fast.getDisplayNameComponent()
+            val lore = fast.getLoreComponents()
+            val newName = substitute(name, page, maxPage)
+            val newLore = lore.map { substitute(it, page, maxPage) }
 
-            if (nameHasTokens) {
-                cloneMeta.legacyDisplayName = substitute(name, page, maxPage)
+            if (newName == name && newLore == lore) {
+                return item
             }
 
-            if (loreHasTokens) {
-                val newLore = ArrayList<String>(lore.size)
-                for (line in lore) {
-                    newLore.add(substitute(line, page, maxPage))
+            return item.clone().fast().apply {
+                if (newName != name) {
+                    setDisplayName(newName)
                 }
-                cloneMeta.legacyLore = newLore
-            }
 
-            return clone
+                if (newLore != lore) {
+                    setLoreComponents(newLore)
+                }
+            }.unwrap()
         }
 
         /**
-         * Check whether a string contains a page placeholder.
+         * Substitute the page placeholders in a component.
          *
-         * @param string The string.
-         * @return If the string contains `%page%` or `%max_page%`.
-         */
-        private fun hasTokens(string: String): Boolean = string.contains("%page%") || string.contains("%max_page%")
-
-        /**
-         * Substitute the page placeholders in a string.
-         *
-         * @param string  The string.
-         * @param page    The current page.
-         * @param maxPage The max page.
-         * @return The substituted string.
+         * @param component The component.
+         * @param page      The current page.
+         * @param maxPage   The max page.
+         * @return The substituted component.
          */
         private fun substitute(
-            string: String,
+            component: Component,
             page: Int,
             maxPage: Int
-        ): String {
-            return string.replace(oldValue = "%page%", newValue = page.toString())
-                .replace(oldValue = "%max_page%", newValue = maxPage.toString())
-        }
+        ): Component = component
+            .replaceText { it.matchLiteral("%page%").replacement(page.toString()) }
+            .replaceText { it.matchLiteral("%max_page%").replacement(maxPage.toString()) }
 
         /**
          * Create a new page changer builder.

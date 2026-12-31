@@ -58,6 +58,7 @@ import wiki.ecohub.game.item.legacyDisplayName
 import wiki.ecohub.game.item.maxDamage
 import wiki.ecohub.game.item.modelData
 import wiki.ecohub.game.item.setMaxDamage
+import wiki.ecohub.game.item.setNameText
 import wiki.ecohub.game.item.setPersistentData
 import wiki.ecohub.game.item.skullOwner
 import wiki.ecohub.game.item.skullTexture
@@ -102,7 +103,7 @@ object ItemArgParsers {
         ValueArgParser<String>(
             flag = "name",
             parse = { it },
-            apply = { item, name -> item.legacyDisplayName = StringUtils.format(name) },
+            apply = { item, name -> item.setNameText(name) },
             test = { if (it.hasLegacyDisplayName()) it.legacyDisplayName else null }
         ),
         HeadArgParser,
