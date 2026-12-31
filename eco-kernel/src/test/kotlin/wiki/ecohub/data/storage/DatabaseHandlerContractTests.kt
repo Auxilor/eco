@@ -6,6 +6,7 @@ import io.mockk.mockkObject
 import io.mockk.unmockkObject
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
@@ -79,6 +80,25 @@ class DatabaseHandlerContractTests {
         } finally {
             reader.shutdown()
         }
+    }
+
+    @Test
+    fun `an unregistered key round trips`() {
+        val uuid = UUID.randomUUID()
+        val key = PersistentDataKey.unregistered(
+            namespacedKeyOf(namespace = "test", key = "unregistered"),
+            PersistentDataKeyType.STRING_LIST,
+            emptyList()
+        )
+
+        val value = writingThenReading(
+            tempDatabase(),
+            { it.write(uuid, key, listOf("a", "b")) },
+            { it.readAll(setOf(uuid), key)[uuid] }
+        )
+
+        assertEquals(listOf("a", "b"), value)
+        assertNull(KeyRegistry.getKey(key.key))
     }
 
     @Test
