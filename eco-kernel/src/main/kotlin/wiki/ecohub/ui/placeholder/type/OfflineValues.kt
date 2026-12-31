@@ -1,0 +1,75 @@
+package wiki.ecohub.ui.placeholder.type
+
+import org.bukkit.OfflinePlayer
+import wiki.ecohub.core.Eco
+import wiki.ecohub.core.plugin.EcoPlugin
+import wiki.ecohub.data.cache.EcoCache
+import java.time.Duration
+import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.function.Function
+
+private const val EXPIRY_SECONDS = 30L
+
+private val REFRESH_NANOS = Duration.ofSeconds(5).toNanos()
+
+/**
+ * Placeholder values of offline players, kept for a short time.
+ *
+ * Profiles are only loaded for the length of a read. A profile left in memory would go stale when
+ * another server changes the player's data, and a later write here would then undo that change.
+ *
+ * A value is dropped as soon as this server saves a change to the player's data. A change made by
+ * another server shows once the value is read again.
+ */
+internal object OfflineValues {
+    private val values = EcoCache.builder<UUID, ConcurrentHashMap<Function<OfflinePlayer, String?>, OfflineValue>>()
+        .expireAfterWrite(Duration.ofSeconds(EXPIRY_SECONDS))
+        .build()
+
+    init {
+        Eco.get().addProfileWriteListener { uuid, _, _ -> values.invalidate(uuid) }
+    }
+
+    /**
+     * Get the value of [function] for [player], reading it now only if there is no recent one.
+     *
+     * Implementation notes:
+     * - `val playerValues`: Taken before the read, so a value that a write made outdated in the meantime lands in a map that is
+     *   no longer in the cache.
+     */
+    fun get(plugin: EcoPlugin, player: OfflinePlayer, function: Function<OfflinePlayer, String?>): String? {
+        val profile = Eco.get().getPlayerProfileResolver().resolve(player)
+        val playerValues = values.get(profile) { ConcurrentHashMap() }
+        val known = playerValues[function]
+
+        if (known == null) {
+            return read(profile, player, function).also { playerValues[function] = OfflineValue(it) }
+        }
+
+        if (known.shouldRefresh()) {
+            plugin.scheduler.async().run {
+                playerValues[function] = OfflineValue(read(profile, player, function))
+            }
+        }
+
+        return known.text
+    }
+
+    private fun read(profile: UUID, player: OfflinePlayer, function: Function<OfflinePlayer, String?>): String? {
+        var text: String? = null
+        Eco.get().runWithTransientProfile(profile) { text = function.apply(player) }
+        return text
+    }
+}
+
+/** A value and when it was read. [shouldRefresh] is true once, when the value is old enough to read again. */
+private class OfflineValue(val text: String?) {
+    private val readAt = System.nanoTime()
+
+    private val isRefreshing = AtomicBoolean()
+
+    fun shouldRefresh(): Boolean =
+        System.nanoTime() - readAt >= REFRESH_NANOS && isRefreshing.compareAndSet(false, true)
+}
