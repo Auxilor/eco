@@ -55,7 +55,8 @@ class PluginProps private constructor() {
 
     /**
      * If every stored key in the plugin's namespace is carried over when the data handler changes,
-     * rather than only the registered ones. For plugins with unregistered keys.
+     * rather than only the registered ones. For plugins with unregistered keys. Has no effect on a
+     * migration out of data.yml, which does not record the type of a value.
      */
     var migratesAllKeys: Boolean = false
 

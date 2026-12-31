@@ -41,6 +41,7 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
 private const val REFRESH_DELAY_TICKS = 5L
+private const val MAX_REPORTED_KEYS = 10
 
 /** The bookkeeping flag set once legacy MySQL data has been migrated. */
 const val LEGACY_MIGRATED_KEY = "legacy-data-migrated"
@@ -438,9 +439,29 @@ class ProfileHandler(
                     plugin.logger.info("Carried across $repaired values the migration had missed")
                 }
 
+                if (kind != MigrationKind.LOCAL_HANDLER) {
+                    warnOfUnreadableKeys(source, backup.name)
+                }
+
                 finishLiveMigration(backup.name)
             }
         }
+    }
+
+    /** Report what `migrate-all-keys` asks for and data.yml cannot give, as it does not record types. */
+    private fun warnOfUnreadableKeys(source: YamlPersistentDataHandler, backupName: String) {
+        val unreadable = source.getUnreadableKeys(namespacesMigratingAllKeys(), KeyRegistry.getRegisteredKeys())
+
+        if (unreadable.isEmpty()) {
+            return
+        }
+
+        val examples = unreadable.take(MAX_REPORTED_KEYS).joinToString(", ")
+        val more = if (unreadable.size > MAX_REPORTED_KEYS) ", ..." else ""
+
+        plugin.logger.warning("${unreadable.size} keys in data.yml are not registered, so their values were not migrated:")
+        plugin.logger.warning("$examples$more")
+        plugin.logger.warning("They are kept in $backupName, and are carried across if a plugin registers them later.")
     }
 
     // Implementation notes:

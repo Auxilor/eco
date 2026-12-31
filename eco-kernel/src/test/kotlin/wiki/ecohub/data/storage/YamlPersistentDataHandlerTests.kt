@@ -106,6 +106,18 @@ class YamlPersistentDataHandlerTests {
     }
 
     @Test
+    fun `unreadable keys are found`() {
+        val dottedKey = PersistentDataKey(namespacedKeyOf(namespace = "yaml", key = "a.b"), PersistentDataKeyType.INT, 0)
+        val handler = handlerOf(
+            alice.toString() to mapOf("yaml:int" to 1, "yaml:list_1" to listOf("a"), "yaml:a" to mapOf("b" to 1)),
+            bob.toString() to mapOf("yaml:list_2" to listOf("b"), "other:list" to listOf("c"))
+        )
+
+        assertEquals(setOf("yaml:list_1", "yaml:list_2"), handler.getUnreadableKeys(setOf("yaml"), setOf(intKey, dottedKey)))
+        assertEquals(emptySet<String>(), handler.getUnreadableKeys(emptySet(), setOf(intKey)))
+    }
+
+    @Test
     fun `the handler does not autosave`() {
         assertFalse(handlerOf().shouldAutosave())
     }

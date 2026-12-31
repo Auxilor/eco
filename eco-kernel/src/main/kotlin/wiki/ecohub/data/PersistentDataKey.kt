@@ -83,7 +83,8 @@ class PersistentDataKey<T> private constructor(
          * An unregistered key reads and writes like any other, but nothing that goes through the
          * registered keys knows about it: it is not in [values], a cached value is not refreshed
          * when another server changes it, and it is only carried over when the data handler changes
-         * if the plugin sets `migrate-all-keys: true` in its eco.yml.
+         * if the plugin sets `migrate-all-keys: true` in its eco.yml. Even then it is not carried
+         * out of data.yml, which does not record the type of a value.
          *
          * @param T            The type of the data.
          * @param key          The key.
