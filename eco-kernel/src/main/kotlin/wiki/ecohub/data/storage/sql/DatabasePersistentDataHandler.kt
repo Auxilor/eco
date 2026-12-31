@@ -1,5 +1,6 @@
 package wiki.ecohub.data.storage.sql
 
+import org.bukkit.NamespacedKey
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.ConfigType
 import wiki.ecohub.config.readConfig
@@ -111,12 +112,29 @@ open class DatabasePersistentDataHandler protected constructor(
     override fun getAllSavedUUIDs(): Set<UUID> =
         PersistentDataKeyType.values().flatMapTo(mutableSetOf()) { connection.getProfileIds(storedTypeOf(it)) }
 
-    override fun getStoredKeys(uuid: UUID, namespaces: Set<String>): Set<PersistentDataKey<*>> =
-        PersistentDataKeyType.values().flatMapTo(mutableSetOf()) { type ->
-            connection.getKeys(storedTypeOf(type), uuid)
-                .filter { it.substringBefore(':') in namespaces }
-                .mapNotNull { storedKey(it, type) }
+    /**
+     * Each type has its own table, so a key whose type was changed can have a value in two of them.
+     * Nothing says which is current, and a key can only be one of them, so the clash is logged.
+     */
+    override fun getStoredKeys(uuid: UUID, namespaces: Set<String>): Set<PersistentDataKey<*>> {
+        val types = LinkedHashMap<String, PersistentDataKeyType<*>>()
+
+        for (type in PersistentDataKeyType.values()) {
+            for (name in connection.getKeys(storedTypeOf(type), uuid).filter { it.substringBefore(':') in namespaces }) {
+                val existing = types.putIfAbsent(name, type) ?: continue
+
+                // The migration reads a registered key by its own type instead.
+                if (NamespacedKey.fromString(name)?.let { KeyRegistry.getKey(it) } == null) {
+                    logger.warning(
+                        "$name of $uuid is stored as both ${existing.name()} and ${type.name()}. " +
+                                "Only the ${existing.name()} value will be migrated."
+                    )
+                }
+            }
         }
+
+        return types.entries.mapNotNullTo(mutableSetOf()) { (name, type) -> storedKey(name, type) }
+    }
 
     override fun replace(uuid: UUID, key: PersistentDataKey<String>, expected: String?, value: String?): Boolean =
         connection.replaceString(uuid, key.key.toString(), expected, value)

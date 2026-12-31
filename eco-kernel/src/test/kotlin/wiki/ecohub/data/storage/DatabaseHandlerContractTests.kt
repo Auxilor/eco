@@ -4,6 +4,7 @@ import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
 import io.mockk.unmockkObject
+import org.bukkit.NamespacedKey
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -23,6 +24,10 @@ import java.io.File
 import java.nio.file.Files
 import java.util.UUID
 import java.util.concurrent.CompletableFuture
+import java.util.logging.Handler
+import java.util.logging.Level
+import java.util.logging.LogRecord
+import java.util.logging.Logger
 
 /**
  * The base handler carries every serializer and batched read for every database at once, so a
@@ -102,6 +107,46 @@ class DatabaseHandlerContractTests {
 
         assertEquals(listOf("a", "b"), value)
         assertNull(KeyRegistry.getKey(key.key))
+    }
+
+    @Test
+    @DisplayName("a key stored as two types is reported, and found as the first")
+    fun `key stored as two types`() {
+        val uuid = UUID.randomUUID()
+        val name = NamespacedKey("test", "two_types")
+        val warnings = mutableListOf<String>()
+        val listener = object : Handler() {
+            override fun publish(record: LogRecord) {
+                if (record.level == Level.WARNING) {
+                    warnings += record.message
+                }
+            }
+
+            override fun flush() = Unit
+
+            override fun close() = Unit
+        }
+        val logger = Logger.getLogger("eco")
+        logger.addHandler(listener)
+
+        try {
+            val found = writingThenReading(
+                tempDatabase(),
+                {
+                    it.write(uuid, PersistentDataKey.unregistered(name, PersistentDataKeyType.STRING, ""), "old")
+                    it.write(uuid, PersistentDataKey.unregistered(name, PersistentDataKeyType.STRING_LIST, emptyList()), listOf("new"))
+                },
+                { it.getStoredKeys(uuid, setOf("test")) }
+            )
+
+            assertEquals(listOf<Any>(PersistentDataKeyType.STRING), found.map { it.type })
+            assertEquals(
+                listOf("$name of $uuid is stored as both STRING and STRING_LIST. Only the STRING value will be migrated."),
+                warnings
+            )
+        } finally {
+            logger.removeHandler(listener)
+        }
     }
 
     @Test
