@@ -36,7 +36,7 @@ internal class ViewerPlaceholdersTests {
         every { eco.formatMiniMessage(any()) } answers { firstArg() }
         every { eco.translatePlaceholders(any(), any()) } answers {
             val viewer = secondArg<PlaceholderContext>().player
-            if (viewer === player) firstArg<String>().replace(oldValue = "%rank%", newValue = "1") else firstArg()
+            if (viewer === player) firstArg<String>().replace(Regex("%rank(_of the week)?%"), replacement = "1") else firstArg()
         }
         every { item.type } returns mockk<Material>(relaxed = true)
         every { item.clone() } returns copy
@@ -73,6 +73,19 @@ internal class ViewerPlaceholdersTests {
         every { shared.getLoreComponents() } returns listOf(Component.text("Lore"), Component.text("%unknown%"))
 
         assertSame(item, item.withPlaceholdersFor(player))
+    }
+
+    @Test
+    fun `parameters can have spaces`() {
+        every { shared.getLoreComponents() } returns listOf(Component.text("100% of 50%, rank %rank_of the week%"))
+
+        val lore = slot<List<Component>>()
+        every { shown.setLoreComponents(capture(lore)) } returns Unit
+
+        item.withPlaceholdersFor(player)
+
+        assertEquals(listOf("100% of 50%, rank 1"), lore.captured.map { plainText().serialize(it) })
+        assertEquals("Rank 1 (%page%)", "Rank %rank_of the week% (%page%)".withPlaceholdersFor(player))
     }
 
     @Test

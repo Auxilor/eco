@@ -8,8 +8,8 @@ import wiki.ecohub.game.item.isEcoEmpty
 import wiki.ecohub.ui.text.StringUtils
 import java.util.regex.Pattern
 
-private val placeholder = Regex("%[^% ]+%")
-private val expressionOrPlaceholder = Pattern.compile("""\{[\^#]?\{.+?}}|%[^% ]+%""")
+private val placeholder = Regex("%[^%_ ]+(?:_[^%]*)?%")
+private val expressionOrPlaceholder = Pattern.compile("""\{[\^#]?\{.+?}}|%[^%_ ]+(?:_[^%]*)?%""")
 
 /** This text with the placeholders of [player] replaced, or the same text if it has none. */
 internal fun String.withPlaceholdersFor(player: Player): String =
