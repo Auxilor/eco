@@ -10,6 +10,7 @@ import wiki.ecohub.data.storage.StoredInt
 import wiki.ecohub.data.storage.StoredString
 import wiki.ecohub.data.storage.StoredStringList
 import wiki.ecohub.data.storage.StoredType
+import java.sql.SQLException
 import java.util.UUID
 import javax.sql.DataSource
 
@@ -66,12 +67,15 @@ open class MySQLDBConnection(dataSource: DataSource, prefix: String) : AbstractD
         }
     }
 
+    /** Not INSERT IGNORE, which also cuts a value that is too long down to size and reports success. */
     override fun insertIfAbsentStatement(table: String, keyColumns: List<String>, valueColumn: String): String {
         val columns = keyColumns + valueColumn
 
-        return "INSERT IGNORE INTO $table (${columns.joinToString(", ")}) " +
+        return "INSERT INTO $table (${columns.joinToString(", ")}) " +
                 "VALUES (${columns.joinToString(", ") { "?" }})"
     }
+
+    override fun isDuplicateRow(failure: SQLException): Boolean = failure.errorCode == DUPLICATE_ENTRY
 
     /** The default collations ignore case. */
     override fun equalsExactly(column: String): String = "CAST($column AS BINARY) = CAST(? AS BINARY)"
@@ -169,10 +173,11 @@ open class MySQLDBConnection(dataSource: DataSource, prefix: String) : AbstractD
     }
 
     /**
-     * Legacy table name and version thresholds.
+     * Legacy table name, error codes and version thresholds.
      */
     companion object {
         private const val LEGACY_TABLE = "eco_data"
+        private const val DUPLICATE_ENTRY = 1062
 
         // The first release accepting a row alias on an insert.
         private val ROW_ALIAS_MINIMUM = listOf(8, 0, 19)

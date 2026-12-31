@@ -101,13 +101,20 @@ abstract class AbstractDBConnection(
     /** Insert a row, or update [valueColumn] of the row already holding [keyColumns]. */
     protected abstract fun upsertStatement(table: String, keyColumns: List<String>, valueColumn: String): String
 
-    /** Insert a row, or do nothing if there already is one with the same [keyColumns]. */
+    /**
+     * Insert a row, or change nothing if there already is one with the same [keyColumns].
+     *
+     * A database that can only fail on such a row must recognise that failure in [isDuplicateRow].
+     */
     protected open fun insertIfAbsentStatement(table: String, keyColumns: List<String>, valueColumn: String): String {
         val columns = keyColumns + valueColumn
 
         return "INSERT INTO $table (${columns.joinToString(", ")}) VALUES (${placeholders(columns.size)}) " +
                 "ON CONFLICT (${keyColumns.joinToString(", ")}) DO NOTHING"
     }
+
+    /** Whether a statement failed only because a row with the same primary key already exists. */
+    protected open fun isDuplicateRow(failure: SQLException): Boolean = false
 
     /** A condition that a text column is exactly the bound value, including its case. */
     protected open fun equalsExactly(column: String): String = "$column = ?"
@@ -525,10 +532,20 @@ abstract class AbstractDBConnection(
         }
     }
 
+    // A duplicate row is caught inside the transaction, which would otherwise retry it.
     private fun changesRow(statement: String, bind: PreparedStatement.() -> Unit): Boolean = transaction { connection ->
         connection.prepareStatement(statement).use { query ->
             query.bind()
-            query.executeUpdate() > 0
+
+            try {
+                query.executeUpdate() > 0
+            } catch (e: SQLException) {
+                if (!isDuplicateRow(e)) {
+                    throw e
+                }
+
+                false
+            }
         }
     }
 
