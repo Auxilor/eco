@@ -12,7 +12,7 @@ import wiki.ecohub.core.platform.dispatchConsoleCommand
 import wiki.ecohub.data.cache.EcoCache
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.addLoreText
-import wiki.ecohub.game.item.setNameText
+import wiki.ecohub.game.item.fast
 import wiki.ecohub.ui.placeholder.PlaceholderContext
 import wiki.ecohub.ui.placeholder.PlaceholderManager
 import wiki.ecohub.ui.text.StringUtils
@@ -61,7 +61,7 @@ open class ConfigSlot(
                 item
             } else {
                 item.clone().apply {
-                    config.getStringOrNull("name")?.let { setNameText(it, player) }
+                    config.getStringOrNull("name")?.let { setShownName(it, player) }
 
                     if (config.has("lore")) {
                         addLoreText(config.getStrings("lore"), player)
@@ -82,6 +82,17 @@ open class ConfigSlot(
         }
 
         init(builder.build())
+    }
+
+    /**
+     * Unlike an item a player can hold, the item never has to stack, so a plain name is kept from showing in italics.
+     */
+    private fun ItemStack.setShownName(name: String, player: Player) {
+        val context = PlaceholderContext(player)
+
+        fast().setDisplayName(
+            StringUtils.formatToRichComponentOrNull(name, context) ?: StringUtils.formatToComponent(name, context)
+        )
     }
 
     /**

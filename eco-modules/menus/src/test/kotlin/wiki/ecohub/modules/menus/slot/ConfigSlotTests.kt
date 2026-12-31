@@ -6,6 +6,7 @@ import io.mockk.mockkObject
 import io.mockk.slot
 import io.mockk.unmockkObject
 import io.mockk.verify
+import net.kyori.adventure.text.Component
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import org.junit.jupiter.api.AfterEach
@@ -14,6 +15,7 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import wiki.ecohub.config.Config
 import wiki.ecohub.core.Eco
+import wiki.ecohub.game.item.FastItemStack
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.lookup.TestableItem
 import wiki.ecohub.modules.menus.menu.Menu
@@ -22,10 +24,10 @@ import wiki.ecohub.ui.placeholder.PlaceholderContext
 internal class ConfigSlotTests {
     private val provider = slot<SlotProvider>()
     private val menu = mockk<Menu>()
+    private val eco = mockk<Eco>(relaxed = true)
 
     @BeforeEach
     fun mockEco() {
-        val eco = mockk<Eco>(relaxed = true)
         mockkObject(Slot)
         every { Slot.builder(capture(provider)) } returns mockk(relaxed = true)
         every { eco.translatePlaceholders(any(), any()) } answers {
@@ -86,6 +88,24 @@ internal class ConfigSlotTests {
         assertSame(aliceHead, provider.captured.provide(playerNamed("Alice"), menu))
         assertSame(aliceHead, provider.captured.provide(playerNamed("Alice"), menu))
         verify(exactly = 1) { Items.lookup("player_head head:Alice") }
+    }
+
+    @Test
+    fun `plain names are not italic`() {
+        val copy = mockk<ItemStack>(relaxed = true)
+        val shown = mockk<FastItemStack>(relaxed = true)
+        val stone = stubLookup("stone")
+        val config = configWithItem("stone")
+        every { stone.clone() } returns copy
+        every { eco.createFastItemStack(copy) } returns shown
+        every { eco.formatMiniMessage(any()) } answers { firstArg() }
+        every { config.has("name") } returns true
+        every { config.getStringOrNull("name") } returns "Close"
+
+        ConfigSlot(config)
+
+        assertSame(copy, provider.captured.provide(playerNamed("Alice"), menu))
+        verify(exactly = 1) { shown.setDisplayName(Component.text("Close")) }
     }
 
     @Test
