@@ -90,7 +90,7 @@ Leaderboards are built in the background and read from a snapshot, so these opti
 | `conflicts.whitelist` | `[eco]` | Plugins that are never marked as conflicts. |
 | `use-fast-collated-drops` | `true` | Drop everything a player causes in one tick together. Disable it if it changes drops too much. |
 | `shutdown-on-outdated-plugin` | `true` | Shut the server down cleanly when a plugin needs a newer version of eco, so its items and data are not lost. |
-| `no-update-checker` | `false` | Stop eco plugins checking for updates. |
+| `no-update-checker` | `false` | Stop eco plugins checking EcoHub for updates. |
 | `enable-health-fix` | `true` | Restore players' health when they log in, instead of it being reset to 20. |
 | `health-fix-duration` | `3` | How long, in seconds, the health fix is applied for. |
 | `health-fix-interval` | `1` | How often, in seconds, the health fix is applied during that time. |

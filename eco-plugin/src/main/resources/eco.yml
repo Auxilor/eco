@@ -1,5 +1,5 @@
 options:
-  resource-id: 773
+  ecohub-id: eco
   bstats-id: 10043
   proxy-package: wiki.ecohub.internal.spigot.proxy
   color: '&a'

@@ -14,7 +14,7 @@ import java.io.InputStream
 /**
  * Parses [PluginProps] from a plugin's eco.yml.
  *
- * Reads `resource-id`, `bstats-id`, `proxy-package`, `color` and `eco-api-version`, from `options` if present, and the `environment` list of `name` and `value`.
+ * Reads `ecohub-id`, `bstats-id`, `proxy-package`, `color` and `eco-api-version`, from `options` if present, and the `environment` list of `name` and `value`.
  */
 object EcoPropsParser : PluginProps.PropsParser<Config> {
     override fun parseFrom(config: Config): PluginProps {
@@ -39,14 +39,14 @@ object EcoPropsParser : PluginProps.PropsParser<Config> {
     }
 
     private fun parseAndApplyOptions(props: PluginProps, config: Config) {
-        val resourceId = config.getIntOrNull("resource-id") ?: 0
+        val ecoHubId = config.getStringOrNull("ecohub-id")?.takeIf { it.isNotBlank() }
         val bStatsId = config.getIntOrNull("bstats-id") ?: 0
         val proxyPackage = config.getStringOrNull("proxy-package").orEmpty()
         val color = config.getStringOrNull("color") ?: "&f"
         val ecoApiVersion = config.getStringOrNull("eco-api-version")?.let { Version(it) }
 
         props.apply {
-            this.resourceId = resourceId
+            this.ecoHubId = ecoHubId
             this.bStatsId = bStatsId
             this.proxyPackage = proxyPackage
             this.color = color
@@ -98,7 +98,7 @@ internal fun readEcoConfig(stream: InputStream?): Config {
     val optionsNode = root.child("options") as? MappingNode ?: root
 
     val options = mutableMapOf<String, Any>()
-    optionsNode.child("resource-id").scalarOrNull()?.toIntOrNull()?.let { options["resource-id"] = it }
+    optionsNode.child("ecohub-id").scalarOrNull()?.let { options["ecohub-id"] = it }
     optionsNode.child("bstats-id").scalarOrNull()?.toIntOrNull()?.let { options["bstats-id"] = it }
     optionsNode.child("color").scalarOrNull()?.let { options["color"] = it }
     optionsNode.child("proxy-package").scalarOrNull()?.let { options["proxy-package"] = it }

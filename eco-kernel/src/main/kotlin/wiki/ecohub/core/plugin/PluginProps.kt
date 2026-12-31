@@ -1,5 +1,6 @@
 package wiki.ecohub.core.plugin
 
+import org.jetbrains.annotations.ApiStatus
 import wiki.ecohub.core.Version
 import java.util.concurrent.ConcurrentHashMap
 
@@ -17,9 +18,9 @@ import java.util.concurrent.ConcurrentHashMap
  */
 class PluginProps private constructor() {
     /**
-     * The polymart resource ID.
+     * The resource ID, which has no effect.
      */
-    private var resourceIdValue: Int? = null
+    private var resourceIdValue: Int = 0
 
     /**
      * The bStats ID.
@@ -48,10 +49,17 @@ class PluginProps private constructor() {
     private var usesReflectiveReload = false
 
     /**
-     * The polymart resource ID.
+     * The slug of the plugin's EcoHub page (e.g. `ecoenchants`), or null to not check for updates.
      */
+    var ecoHubId: String? = null
+
+    /**
+     * The resource ID, which has no effect.
+     */
+    @Deprecated("This has no effect, updates are checked on EcoHub. Use ecohub-id in eco.yml instead.")
+    @get:ApiStatus.ScheduledForRemoval(inVersion = "2028.01")
     var resourceId: Int
-        get() = checkNotNull(resourceIdValue)
+        get() = resourceIdValue
         set(resourceId) {
             this.resourceIdValue = resourceId
         }
@@ -135,7 +143,7 @@ class PluginProps private constructor() {
      * @throws IllegalStateException If any of the required props are missing.
      */
     fun validate() {
-        check(listOf(proxyPackageValue, colorValue, bStatsIdValue, resourceIdValue).none { it == null }) {
+        check(listOf(proxyPackageValue, colorValue, bStatsIdValue).none { it == null }) {
             "Missing required props!"
         }
     }
@@ -235,13 +243,14 @@ class PluginProps private constructor() {
          * are updated (e.g. if a new property is added) - so to prevent any potential
          * backwards-compatibility bugs, this method cannot be invoked outside eco itself.
          *
-         * @param resourceId   The ID of the plugin on polymart.
+         * @param resourceId   The resource ID, which has no effect.
          * @param bStatsId     The ID of the plugin on bStats.
          * @param proxyPackage The package where proxies can be found.
          * @param color        The primary color of the plugin.
          * @return The props.
          */
         @Deprecated("Moving to force the usage of eco.yml.")
+        @Suppress("DEPRECATION")
         fun createSimple(
             resourceId: Int,
             bStatsId: Int,

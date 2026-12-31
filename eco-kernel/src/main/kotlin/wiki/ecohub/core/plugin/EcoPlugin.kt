@@ -8,6 +8,7 @@ import org.bukkit.World
 import org.bukkit.configuration.file.FileConfiguration
 import org.bukkit.metadata.FixedMetadataValue
 import org.bukkit.plugin.java.JavaPlugin
+import org.jetbrains.annotations.ApiStatus
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.ConfigYml
 import wiki.ecohub.config.ViolationContext
@@ -144,8 +145,17 @@ open class EcoPlugin protected constructor(
     val props: PluginProps
 
     /**
-     * The polymart resource ID.
+     * The slug of the plugin's EcoHub page, or null to not check for updates.
      */
+    open val ecoHubId: String?
+        get() = this.props.ecoHubId
+
+    /**
+     * The resource ID, which has no effect.
+     */
+    @Deprecated("This has no effect, updates are checked on EcoHub. Use ecohub-id in eco.yml instead.")
+    @get:ApiStatus.ScheduledForRemoval(inVersion = "2028.01")
+    @Suppress("DEPRECATION")
     open val resourceId: Int
         get() = this.props.resourceId
 
@@ -315,7 +325,7 @@ open class EcoPlugin protected constructor(
             this.logger.severe("You are running an outdated version of eco!")
             this.logger.severe("You must be on at least $requiredVersion")
             this.logger.severe("Download the newest version here:")
-            this.logger.severe("https://polymart.org/product/773/eco")
+            this.logger.severe("https://ecohub.wiki/resources/eco")
 
             Eco.get().registerOutdatedPlugin(this.name, requiredVersion)
 
@@ -333,7 +343,7 @@ open class EcoPlugin protected constructor(
     protected constructor() : this(null as PluginProps?)
 
     /**
-     * Create a new plugin without proxy support, polymart, or bStats.
+     * Create a new plugin without proxy support, update checks, or bStats.
      *
      * @param color The color.
      */
@@ -341,7 +351,7 @@ open class EcoPlugin protected constructor(
     protected constructor(color: String) : this("", color)
 
     /**
-     * Create a new plugin unlinked to polymart and bStats.
+     * Create a new plugin without update checks or bStats.
      *
      * @param proxyPackage The package where proxy implementations are stored.
      * @param color        The color of the plugin (used in messages, using standard formatting)
@@ -355,7 +365,7 @@ open class EcoPlugin protected constructor(
     /**
      * Create a new plugin without proxy support.
      *
-     * @param resourceId The polymart resource ID for the plugin.
+     * @param resourceId The resource ID, which has no effect.
      * @param bStatsId   The bStats resource ID for the plugin.
      * @param color      The color of the plugin (used in messages, using standard formatting)
      */
@@ -369,7 +379,7 @@ open class EcoPlugin protected constructor(
     /**
      * Create a new plugin.
      *
-     * @param resourceId   The polymart resource ID for the plugin.
+     * @param resourceId   The resource ID, which has no effect.
      * @param bStatsId     The bStats resource ID for the plugin.
      * @param proxyPackage The package where proxy implementations are stored.
      * @param color        The color of the plugin (used in messages, using standard formatting)
@@ -403,7 +413,8 @@ open class EcoPlugin protected constructor(
 
         this.logger.info("Loading " + this.color + this.name)
 
-        if (this.resourceId != 0 && !Eco.get().getEcoPlugin().configYml.getBool("no-update-checker")) {
+        val ecoHubId = this.ecoHubId
+        if (ecoHubId != null && !Eco.get().getEcoPlugin().configYml.getBool("no-update-checker")) {
             UpdateChecker(this).getVersion { version ->
                 val currentVersion = Version(this.description.version)
                 val mostRecentVersion = Version(version)
@@ -411,7 +422,7 @@ open class EcoPlugin protected constructor(
                     this.outdated = true
                     this.logger.warning(this.name + " is out of date! (Version " + this.description.version + ")")
                     this.logger.warning("The newest version is $version")
-                    this.logger.warning("Download the new version!")
+                    this.logger.warning("Download the new version here: https://ecohub.wiki/resources/$ecoHubId")
                 }
             }
         }
