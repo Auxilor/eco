@@ -77,8 +77,12 @@ open class MySQLDBConnection(dataSource: DataSource, prefix: String) : AbstractD
 
     override fun isDuplicateRow(failure: SQLException): Boolean = failure.errorCode == DUPLICATE_ENTRY
 
-    /** The default collations ignore case. */
-    override fun equalsExactly(column: String): String = "CAST($column AS BINARY) = CAST(? AS BINARY)"
+    /**
+     * Compared as bytes, as the default collations ignore case. Both sides are converted first, as
+     * a table keeps the character set its database had, which may not be the connection's.
+     */
+    override fun equalsExactly(column: String): String =
+        "CAST(CONVERT($column USING utf8mb4) AS BINARY) = CAST(CONVERT(? USING utf8mb4) AS BINARY)"
 
     /**
      * An index name is scoped to its table here, and there is no DROP INDEX IF EXISTS.

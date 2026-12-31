@@ -269,7 +269,8 @@ class DBConnectionCompatibilityTests {
 
         MySQLDBConnection(recording.dataSource, "eco_").replaceEachWay()
 
-        val isExpected = "WHERE profileUUID = ? AND dataKey = ? AND CAST(dataValue AS BINARY) = CAST(? AS BINARY)"
+        val isExpected = "WHERE profileUUID = ? AND dataKey = ? AND " +
+                "CAST(CONVERT(dataValue USING utf8mb4) AS BINARY) = CAST(CONVERT(? USING utf8mb4) AS BINARY)"
         assertEquals(
             listOf(
                 "INSERT INTO eco_string (profileUUID, dataKey, dataValue) VALUES (?, ?, ?)",
