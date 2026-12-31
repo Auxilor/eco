@@ -12,12 +12,12 @@ import org.bukkit.inventory.EquipmentSlot
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.core.plugin
 import wiki.ecohub.game.drop.DropContribution
-import wiki.ecohub.game.drop.LibreforgeDrops
+import wiki.ecohub.game.drop.DropPipeline
 import wiki.ecohub.game.drop.TelekinesisUtils
+import wiki.ecohub.game.drop.TriggerBlockItemDrop
 import wiki.ecohub.game.item.filterNotEmpty
 import wiki.ecohub.game.world.worldName
 import wiki.ecohub.provider.protection.ExternalAntigriefService
-import wiki.ecohub.game.drop.TriggerBlockItemDrop
 import wiki.ecohub.rules.trigger.DropCause
 import wiki.ecohub.rules.trigger.DropContext
 import java.util.UUID
@@ -55,7 +55,7 @@ object TriggerNexoBlockItemDrop : Listener {
         if (!ExternalAntigriefService.canBreakBlock(player, event.block)) return
 
         val loc = event.block.location
-        val contribution = LibreforgeDrops.contributions(
+        val contribution = DropPipeline.contributions(
             DropCause.BLOCK,
             DropContext(
                 player = player,
@@ -118,7 +118,7 @@ object TriggerNexoBlockItemDrop : Listener {
 
         reDropping.set(true)
         try {
-            LibreforgeDrops.dropAll(
+            DropPipeline.dropAll(
                 items,
                 DropCause.BLOCK,
                 DropContext(
