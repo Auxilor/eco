@@ -104,6 +104,22 @@ internal class OfflinePlaceholderTests {
     }
 
     @Test
+    fun `own writes drop shared values`() {
+        val profile = UUID.randomUUID()
+        sharedProfiles[uuid] = profile
+        value(PlaceholderContext.ofOffline(offline))
+        balance = 6
+        onWrite(uuid, mockk(), balance)
+
+        assertEquals("$uuid 6", value(PlaceholderContext.ofOffline(offline)))
+
+        balance = 7
+        onWrite(profile, mockk(), balance)
+
+        assertEquals("$uuid 7", value(PlaceholderContext.ofOffline(offline)))
+    }
+
+    @Test
     fun `online values are live`() {
         value(PlaceholderContext(online))
         balance = 6

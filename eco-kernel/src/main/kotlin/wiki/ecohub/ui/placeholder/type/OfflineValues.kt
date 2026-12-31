@@ -10,7 +10,7 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.function.Function
 
-private const val EXPIRY_SECONDS = 30L
+private val EXPIRY = Duration.ofSeconds(30)
 
 private val REFRESH_NANOS = Duration.ofSeconds(5).toNanos()
 
@@ -24,12 +24,18 @@ private val REFRESH_NANOS = Duration.ofSeconds(5).toNanos()
  * another server shows once the value is read again.
  */
 internal object OfflineValues {
-    private val values = EcoCache.builder<UUID, ConcurrentHashMap<ValueKey, OfflineValue>>()
-        .expireAfterWrite(Duration.ofSeconds(EXPIRY_SECONDS))
+    private val values = EcoCache.builder<UUID, EcoCache<ValueKey, OfflineValue>>()
+        .expireAfterAccess(EXPIRY)
         .build()
 
+    /** The profile of each player who does not use their own. */
+    private val sharedProfiles = ConcurrentHashMap<UUID, UUID>()
+
     init {
-        Eco.get().addProfileWriteListener { uuid, _, _ -> values.invalidate(uuid) }
+        Eco.get().addProfileWriteListener { uuid, _, _ ->
+            values.invalidate(uuid)
+            sharedProfiles[uuid]?.let { values.invalidate(it) }
+        }
     }
 
     /**
@@ -41,17 +47,22 @@ internal object OfflineValues {
      */
     fun get(plugin: EcoPlugin, player: OfflinePlayer, function: Function<OfflinePlayer, String?>): String? {
         val profile = Eco.get().getPlayerProfileResolver().resolve(player)
-        val playerValues = values.get(profile) { ConcurrentHashMap() }
+
+        if (profile != player.uniqueId) {
+            sharedProfiles[player.uniqueId] = profile
+        }
+
+        val playerValues = values.get(profile) { EcoCache.builder<ValueKey, OfflineValue>().expireAfterWrite(EXPIRY).build() }
         val key = ValueKey(player.uniqueId, function)
         val known = playerValues[key]
 
         if (known == null) {
-            return read(profile, player, function).also { playerValues[key] = OfflineValue(it) }
+            return read(profile, player, function).also { playerValues.put(key, OfflineValue(it)) }
         }
 
         if (known.shouldRefresh()) {
             plugin.scheduler.async().run {
-                playerValues[key] = OfflineValue(read(profile, player, function))
+                playerValues.put(key, OfflineValue(read(profile, player, function)))
             }
         }
 
