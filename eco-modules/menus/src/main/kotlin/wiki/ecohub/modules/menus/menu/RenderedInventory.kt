@@ -60,10 +60,20 @@ class RenderedInventory(
 
     private val title by lazy { menu.getTitle().withPlaceholdersFor(player) }
 
-    private fun isPlacedByPlayer(slot: Slot, item: ItemStack): Boolean = if (slot.isCaptiveFromEmpty()) {
+    // Per-menu state on the viewer's thread, like the maps below.
+    private val shownItems: MutableMap<GUIPosition, ItemStack> = Collections.synchronizedMap(mutableMapOf())
+
+    private fun isPlacedByPlayer(slot: Slot, position: GUIPosition, item: ItemStack): Boolean = if (slot.isCaptiveFromEmpty()) {
         !item.isEcoEmpty
     } else {
-        item != slot.getItemStack(player) && !emptyTestableItem.matches(item)
+        item != slot.getItemStack(player) && item != shownItems[position] && !emptyTestableItem.matches(item)
+    }
+
+    private fun show(slot: Slot, position: GUIPosition, index: Int) {
+        val item = slot.getItemStack(player).withPlaceholdersFor(player)
+
+        shownItems[position] = item
+        inventory.setItem(index, item)
     }
 
     // Per-menu state on the viewer's thread; state holds null values, which ConcurrentHashMap rejects.
@@ -105,9 +115,9 @@ class RenderedInventory(
 
             if (slot.isCaptive(player, menu)) {
                 captiveFlags[index] = true
-                inventory.getItem(index)?.takeIf { isPlacedByPlayer(slot, it) }?.let { newCaptive[position] = it }
+                inventory.getItem(index)?.takeIf { isPlacedByPlayer(slot, position, it) }?.let { newCaptive[position] = it }
             } else {
-                inventory.setItem(index, slot.getItemStack(player).withPlaceholdersFor(player))
+                show(slot, position, index)
             }
         }
 
@@ -119,9 +129,9 @@ class RenderedInventory(
 
         if (hasCaptiveChanged) {
             for (index in captiveFlags.indices.filterNot { captiveFlags[it] }) {
-                val slot = menu.getSlot(row = index / columns + 1, column = index % columns + 1, player)
+                val position = GUIPosition(row = index / columns + 1, column = index % columns + 1)
 
-                inventory.setItem(index, slot.getItemStack(player).withPlaceholdersFor(player))
+                show(menu.getSlot(row = position.row, column = position.column, player), position, index)
             }
         }
     }
