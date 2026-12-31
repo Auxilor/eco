@@ -14,7 +14,7 @@ import wiki.ecohub.ui.text.toParticleSize
  * Creates coloured dust particles, e.g. `rgb:00ff00` or `dust:ff0000:3`.
  */
 @LookupArg(
-    usage = "dust:<color>:[size]",
+    usage = "dust:<color>[:size]",
     description = "Colored dust. `rgb`, `color` and `hex` also work in place of `dust`. The size is `1` if not set.",
     example = "dust:ff0000:3"
 )

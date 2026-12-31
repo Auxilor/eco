@@ -17,7 +17,7 @@ import java.util.concurrent.ConcurrentHashMap
  * @param api The CoinsEngine economy API.
  * @param currency The currency prices are paid in.
  */
-@LookupKey("<currency>", name = "ExcellentEconomy")
+@LookupKey("<currency_id>", name = "ExcellentEconomy", description = "The currency ID in lower case.")
 class PriceFactoryCoinsEngine(
     private val api: ExcellentEconomyAPI,
     private val currency: ExcellentCurrency

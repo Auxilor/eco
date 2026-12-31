@@ -19,7 +19,7 @@ import java.util.concurrent.ConcurrentHashMap
  *
  * @param currency The currency prices are paid in.
  */
-@LookupKey("<currency>", name = "UltraEconomy")
+@LookupKey("<currency_name>", name = "UltraEconomy", description = "The currency name in lower case.")
 class PriceFactoryUltraEconomy(private val currency: Currency) : PriceFactory {
     override fun getNames(): List<String> = listOf(currency.name.lowercase())
 

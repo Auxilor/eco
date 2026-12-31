@@ -458,7 +458,7 @@ private object TextureArgParser : LookupArgParser {
 @LookupArg(
     usage = "potion_effect:<effect>:<level>:<ticks>",
     description = "Adds a potion effect. Use it more than once for more effects.",
-    example = "splash_potion potion_effect:swiftness:5:3600",
+    example = "splash_potion potion_effect:speed:5:3600",
     appliesTo = "Potions, splash potions, lingering potions and tipped arrows"
 )
 private object PotionArgParser : LookupArgParser {

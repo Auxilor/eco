@@ -17,7 +17,7 @@ private const val MAX_PARTS = 3
  * Creates dust particles that fade between two colours, e.g. `dust_transition:ff0000:0000ff`.
  */
 @LookupArg(
-    usage = "dust_transition:<from>:<to>:[size]",
+    usage = "dust_transition:<from>:<to>[:size]",
     description = "Dust that fades from one color to another. `transition` also works in place of `dust_transition`. The size is `1` if not set.",
     example = "dust_transition:ff0000:0000ff"
 )

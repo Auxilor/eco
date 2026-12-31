@@ -26,7 +26,7 @@ import wiki.ecohub.provider.content.ModelProvider
     usage = "model-hide-base",
     description = "Hides the entity under its model.",
     example = "phantom model-engine:dragon model-hide-base",
-    appliesTo = "Entities with a model"
+    appliesTo = "Lookups that also have a `model-engine` or `better-model` argument"
 )
 object EntityArgParserModel : EntityArgParser {
     private val loop = ModelAnimation.builder().loopMode(ModelAnimation.LoopMode.LOOP).build()

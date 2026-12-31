@@ -15,7 +15,7 @@ import java.util.concurrent.ConcurrentHashMap
  *
  * @param currency The currency prices are paid in.
  */
-@LookupKey("<currency>", name = "RedisEconomy")
+@LookupKey("<currency_name>", name = "RedisEconomy", description = "The currency name in lower case.")
 class PriceFactoryRedisEconomy(private val currency: Currency) : PriceFactory {
     override fun getNames(): List<String> = listOf(currency.currencyName.lowercase())
 
