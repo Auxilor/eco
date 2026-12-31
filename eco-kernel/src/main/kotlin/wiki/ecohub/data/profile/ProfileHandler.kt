@@ -444,11 +444,16 @@ class ProfileHandler(
     }
 
     // Implementation notes:
+    // - `awaitSubmittedWrites()`: Once liveMigration is null nothing waits for the copy's last writes, and data.yml is
+    //   about to be deleted, so they have to be stored first.
     // - `bookkeeping.setList(BACKFILLED_KEYS_KEY, KeyRegistry.getRegisteredKeys...`: Everything carried here is done with data.yml, so the backfill never sweeps it again.
     // - `retireDataYmlProfiles(bookkeeping, backupName)`: The profiles live in the database now, and the backup is what the backfill reads.
     // - `deleteDataYml(plugin.dataFolder)`: Nothing reads data.yml from here on, and nothing writes it either: every value it held
     //   is in the database above, and the profiles are in $backupName.
     private fun finishLiveMigration(backupName: String) {
+        localHandler.awaitSubmittedWrites()
+        defaultHandler.awaitSubmittedWrites()
+
         liveMigration = null
 
         bookkeeping.set(key = PREVIOUS_HANDLER_KEY, value = defaultHandler.getID())
@@ -472,6 +477,23 @@ class ProfileHandler(
      */
     fun ensureMigrated(uuid: UUID) {
         liveMigration?.ensureMigrated(uuid)
+    }
+
+    /**
+     * Replace the stored value of [key] in one step, only if it is still [expected].
+     *
+     * Goes through the migration out of data.yml while one is running, so that the profile is
+     * carried across first and the copy does not overwrite the new value.
+     */
+    fun replace(uuid: UUID, key: PersistentDataKey<String>, expected: String?, value: String?): Boolean {
+        val migration = liveMigration
+
+        if (migration != null) {
+            return migration.replace(uuid, key, expected, value)
+        }
+
+        val handler = if (key.isSavedLocally) localHandler else defaultHandler
+        return handler.replace(uuid, key, expected, value)
     }
 
     /**
