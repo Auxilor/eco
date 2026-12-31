@@ -1,6 +1,9 @@
 package wiki.ecohub.data.storage
 
 import com.github.fppt.jedismock.RedisServer
+import io.mockk.every
+import io.mockk.mockkObject
+import io.mockk.unmockkObject
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -17,6 +20,7 @@ import wiki.ecohub.config.Config
 import wiki.ecohub.config.ConfigType
 import wiki.ecohub.config.section.EcoConfigSection
 import wiki.ecohub.core.platform.namespacedKeyOf
+import wiki.ecohub.data.KeyRegistry
 import wiki.ecohub.data.PersistentDataKey
 import wiki.ecohub.data.PersistentDataKeyType
 import java.math.BigDecimal
@@ -137,6 +141,37 @@ class RedisPersistentDataHandlerTests {
             assertEquals(1, attempts.count { it.join() })
         } finally {
             handler.shutdown()
+        }
+    }
+
+    /** A key registered when its value is saved may not be registered yet when a migration runs. */
+    @Test
+    @DisplayName("a value saved under a registered key is found once the key is not registered")
+    fun `registered key types recorded`() {
+        val uuid = UUID.randomUUID()
+
+        mockkObject(KeyRegistry)
+        try {
+            every { KeyRegistry.getKey(intKey.key) } returns intKey
+            every { KeyRegistry.getKey(stringKey.key) } returns stringKey
+
+            val stored = writingThenReading(
+                { writer ->
+                    writer.write(uuid, intKey, 7)
+                    assertTrue(writer.replace(uuid, stringKey, expected = null, value = "a"))
+                },
+                { reader ->
+                    every { KeyRegistry.getKey(any()) } returns null
+                    reader.getStoredKeys(uuid, setOf("redis"))
+                }
+            )
+
+            assertEquals(
+                mapOf(intKey.key to intKey.type, stringKey.key to stringKey.type),
+                stored.associate { it.key to it.type }
+            )
+        } finally {
+            unmockkObject(KeyRegistry)
         }
     }
 

@@ -37,8 +37,9 @@ import java.util.logging.Logger
  * value is stored as a string, so that any server on the network - or an operator in redis-cli -
  * reads the same thing.
  *
- * That leaves no trace of a value's type, so the types of unregistered keys are kept in a hash,
- * `{prefix}types`, for [getStoredKeys].
+ * That leaves no trace of a value's type, so the type of every key is kept in a hash,
+ * `{prefix}types`, for [getStoredKeys]. Registered keys are included, as one may not be registered
+ * yet when a migration reads its values.
  */
 class RedisPersistentDataHandler(
     private val pool: Pool<Jedis>,
@@ -134,7 +135,6 @@ class RedisPersistentDataHandler(
 
     override fun replace(uuid: UUID, key: PersistentDataKey<String>, expected: String?, value: String?): Boolean {
         val field = key.key.toString()
-        val recordedType = if (KeyRegistry.getKey(key.key) == null) key.type.name() else ""
 
         val replaced = withConnection { jedis ->
             jedis.eval(
@@ -143,7 +143,7 @@ class RedisPersistentDataHandler(
                 listOf(
                     field,
                     uuid.toString(),
-                    recordedType,
+                    key.type.name(),
                     if (expected == null) "0" else "1",
                     expected.orEmpty(),
                     if (value == null) "0" else "1",
@@ -288,10 +288,7 @@ class RedisPersistentDataHandler(
                 } else {
                     transaction.hset(profileKey(uuid), field, encoded)
                     transaction.sadd(indexKey, uuid.toString())
-
-                    if (KeyRegistry.getKey(key.key) == null) {
-                        transaction.hset(typesKey, field, key.type.name())
-                    }
+                    transaction.hset(typesKey, field, key.type.name())
                 }
 
                 if (sender != null) {
@@ -328,10 +325,7 @@ class RedisPersistentDataHandler(
             if ARGV[6] == '1' then
                 redis.call('HSET', KEYS[1], ARGV[1], ARGV[7])
                 redis.call('SADD', KEYS[2], ARGV[2])
-
-                if ARGV[3] ~= '' then
-                    redis.call('HSET', KEYS[3], ARGV[1], ARGV[3])
-                end
+                redis.call('HSET', KEYS[3], ARGV[1], ARGV[3])
             else
                 redis.call('HDEL', KEYS[1], ARGV[1])
             end
