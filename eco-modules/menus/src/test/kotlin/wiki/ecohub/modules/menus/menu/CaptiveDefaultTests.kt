@@ -11,6 +11,7 @@ import org.bukkit.inventory.Inventory
 import org.bukkit.inventory.ItemStack
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import wiki.ecohub.modules.menus.slot.Slot
@@ -61,6 +62,31 @@ internal class CaptiveDefaultTests {
 
         assertEquals(emptyMap<GUIPosition, ItemStack>(), rendered.captiveItems)
         verify(exactly = 0) { menu.callEvent(any(), any()) }
+    }
+
+    @Test
+    fun `an opened slot is emptied`() {
+        var content: ItemStack? = shown
+        every { slot.isCaptiveFromEmpty() } returns true
+        every { inventory.getItem(0) } answers { content }
+        every { inventory.setItem(0, any()) } answers { content = secondArg() }
+
+        rendered.render()
+
+        assertNull(content)
+        assertEquals(emptyMap<GUIPosition, ItemStack>(), rendered.captiveItems)
+    }
+
+    @Test
+    fun `an equal item placed later counts`() {
+        every { inventory.getItem(0) } returns null
+        rendered.render()
+        every { inventory.getItem(0) } returns shown
+
+        rendered.render()
+
+        assertEquals(mapOf(GUIPosition(row = 1, column = 1) to shown), rendered.captiveItems)
+        verify(exactly = 1) { menu.callEvent(player, any()) }
     }
 
     @Test

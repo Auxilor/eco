@@ -76,6 +76,26 @@ class RenderedInventory(
         inventory.setItem(index, item)
     }
 
+    /**
+     * Forgets the item last shown in a captive slot once it is gone, so an equal item placed later counts.
+     *
+     * A slot that is captive from empty is emptied first, so the item it showed is not taken for a placed one.
+     */
+    private fun forgetShown(slot: Slot, position: GUIPosition, index: Int) {
+        val shown = shownItems[position] ?: return
+        val isStillShown = inventory.getItem(index) == shown
+
+        if (isStillShown && !slot.isCaptiveFromEmpty()) {
+            return
+        }
+
+        shownItems.remove(position)
+
+        if (isStillShown) {
+            inventory.setItem(index, null)
+        }
+    }
+
     // Per-menu state on the viewer's thread; state holds null values, which ConcurrentHashMap rejects.
     /**
      * Captive items by position, as of the last render.
@@ -115,6 +135,7 @@ class RenderedInventory(
 
             if (slot.isCaptive(player, menu)) {
                 captiveFlags[index] = true
+                forgetShown(slot, position, index)
                 inventory.getItem(index)?.takeIf { isPlacedByPlayer(slot, position, it) }?.let { newCaptive[position] = it }
             } else {
                 show(slot, position, index)
