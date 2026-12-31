@@ -115,15 +115,16 @@ open class DatabasePersistentDataHandler protected constructor(
     /**
      * Each type has its own table, so a key whose type was changed can have a value in two of them.
      * Nothing says which is current, and a key can only be one of them, so the clash is logged.
+     * A registered key is not, as the migration reads it by its own type instead.
      */
     override fun getStoredKeys(uuid: UUID, namespaces: Set<String>): Set<PersistentDataKey<*>> {
         val types = LinkedHashMap<String, PersistentDataKeyType<*>>()
+        val allTypes = PersistentDataKeyType.values()
 
-        for (type in PersistentDataKeyType.values()) {
+        for (type in allTypes) {
             for (name in connection.getKeys(storedTypeOf(type), uuid).filter { it.substringBefore(':') in namespaces }) {
                 val existing = types.putIfAbsent(name, type) ?: continue
 
-                // The migration reads a registered key by its own type instead.
                 if (NamespacedKey.fromString(name)?.let { KeyRegistry.getKey(it) } == null) {
                     logger.warning(
                         "$name of $uuid is stored as both ${existing.name()} and ${type.name()}. " +

@@ -17,6 +17,7 @@ import java.util.Objects
  * @property isLocal      If the key uses local storage rather than the server's
  *                        configured data handler. Defaults to false, saving with the
  *                        server's configured data handler.
+ * @param isRegistered    If the key is registered.
  */
 class PersistentDataKey<T> private constructor(
     /**

@@ -91,7 +91,8 @@ class DatabaseHandlerContractTests {
     }
 
     @Test
-    fun `an unregistered key round trips`() {
+    @DisplayName("an unregistered key round trips")
+    fun `unregistered key round trips`() {
         val uuid = UUID.randomUUID()
         val key = PersistentDataKey.unregistered(
             namespacedKeyOf(namespace = "test", key = "unregistered"),
@@ -132,9 +133,9 @@ class DatabaseHandlerContractTests {
         try {
             val found = writingThenReading(
                 tempDatabase(),
-                {
-                    it.write(uuid, PersistentDataKey.unregistered(name, PersistentDataKeyType.STRING, ""), "old")
-                    it.write(uuid, PersistentDataKey.unregistered(name, PersistentDataKeyType.STRING_LIST, emptyList()), listOf("new"))
+                { handler ->
+                    handler.write(uuid, PersistentDataKey.unregistered(name, PersistentDataKeyType.STRING, ""), "old")
+                    handler.write(uuid, PersistentDataKey.unregistered(name, PersistentDataKeyType.STRING_LIST, emptyList()), listOf("new"))
                 },
                 { it.getStoredKeys(uuid, setOf("test")) }
             )
@@ -150,7 +151,8 @@ class DatabaseHandlerContractTests {
     }
 
     @Test
-    fun `replaces only the expected value`() {
+    @DisplayName("replaces only the expected value")
+    fun `replaces only expected value`() {
         val uuid = UUID.randomUUID()
         val handler = TestHandler(tempDatabase())
 

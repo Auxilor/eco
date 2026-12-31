@@ -439,17 +439,22 @@ class ProfileHandler(
                     plugin.logger.info("Carried across $repaired values the migration had missed")
                 }
 
-                if (kind != MigrationKind.LOCAL_HANDLER) {
-                    warnOfUnreadableKeys(source, backup.name)
-                }
-
+                warnOfUnreadableKeys(source, kind, backup.name)
                 finishLiveMigration(backup.name)
             }
         }
     }
 
-    /** Report what `migrate-all-keys` asks for and data.yml cannot give, as it does not record types. */
-    private fun warnOfUnreadableKeys(source: YamlPersistentDataHandler, backupName: String) {
+    /**
+     * Report what `migrate-all-keys` asks for and data.yml cannot give, as it does not record types.
+     *
+     * A local migration only carries local keys, so it has nothing to report.
+     */
+    private fun warnOfUnreadableKeys(source: YamlPersistentDataHandler, kind: MigrationKind, backupName: String) {
+        if (kind == MigrationKind.LOCAL_HANDLER) {
+            return
+        }
+
         val unreadable = source.getUnreadableKeys(namespacesMigratingAllKeys(), KeyRegistry.getRegisteredKeys())
 
         if (unreadable.isEmpty()) {

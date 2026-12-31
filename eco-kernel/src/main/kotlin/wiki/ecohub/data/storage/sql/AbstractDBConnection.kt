@@ -496,6 +496,8 @@ abstract class AbstractDBConnection(
     /**
      * Replace the string this profile holds under [key], if it is [expected], in a single statement.
      *
+     * @param uuid The profile.
+     * @param key The key.
      * @param expected The string to replace, or null if there must be none.
      * @param value The new string, or null to remove it.
      * @return Whether it was replaced.
@@ -504,7 +506,7 @@ abstract class AbstractDBConnection(
         val table = tableFor(StoredString)
         val keyColumns = listOf(column(UUID_COLUMN_NAME), column(KEY_COLUMN_NAME))
         val valueColumn = column(VALUE_COLUMN_NAME)
-        val isExpected = "WHERE ${keyColumns.joinToString(" AND ") { "$it = ?" }} AND ${equalsExactly(valueColumn)}"
+        val matchesExpected = "WHERE ${keyColumns.joinToString(" AND ") { "$it = ?" }} AND ${equalsExactly(valueColumn)}"
 
         if (expected == null) {
             value ?: return getValue(StoredString, uuid, key) == null
@@ -517,14 +519,14 @@ abstract class AbstractDBConnection(
         }
 
         if (value == null) {
-            return changesRow("DELETE FROM $table $isExpected") {
+            return changesRow("DELETE FROM $table $matchesExpected") {
                 bindProfileId(this, 1, uuid)
                 setObject(2, key)
                 setObject(THIRD_PARAMETER, expected)
             }
         }
 
-        return changesRow("UPDATE $table SET $valueColumn = ? $isExpected") {
+        return changesRow("UPDATE $table SET $valueColumn = ? $matchesExpected") {
             setObject(1, value)
             bindProfileId(this, 2, uuid)
             setObject(THIRD_PARAMETER, key)

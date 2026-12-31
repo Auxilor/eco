@@ -105,7 +105,8 @@ class RedisPersistentDataHandlerTests {
     }
 
     @Test
-    fun `replaces only the expected value`() {
+    @DisplayName("replaces only the expected value")
+    fun `replaces only expected value`() {
         val uuid = UUID.randomUUID()
         val handler = handler()
 

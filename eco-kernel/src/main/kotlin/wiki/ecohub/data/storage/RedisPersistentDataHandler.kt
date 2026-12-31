@@ -114,14 +114,16 @@ class RedisPersistentDataHandler(
         }
     }
 
-    override fun getStoredKeys(uuid: UUID, namespaces: Set<String>): Set<PersistentDataKey<*>> = withConnection { jedis ->
-        val fields = jedis.hkeys(profileKey(uuid)).filter { it.substringBefore(':') in namespaces }
+    override fun getStoredKeys(uuid: UUID, namespaces: Set<String>): Set<PersistentDataKey<*>> {
+        val fields = withConnection { it.hkeys(profileKey(uuid)) }.filter { it.substringBefore(':') in namespaces }
 
         if (fields.isEmpty()) {
-            return@withConnection emptySet()
+            return emptySet()
         }
 
-        fields.zip(jedis.hmget(typesKey, *fields.toTypedArray())).mapNotNullTo(mutableSetOf()) { (field, typeName) ->
+        val typeNames = withConnection { it.getConnection().executeCommand(readFields(typesKey, fields)) }
+
+        return fields.zip(typeNames).mapNotNullTo(mutableSetOf()) { (field, typeName) ->
             val registered = NamespacedKey.fromString(field)?.let { KeyRegistry.getKey(it) }
             val type = registered?.type ?: typeName?.let { PersistentDataKeyType.valueOf(it) }
 
@@ -189,7 +191,7 @@ class RedisPersistentDataHandler(
 
         val fields = ordered.map { it.key.toString() }
 
-        pipelined(uuids, { pipeline, uuid -> pipeline.appendCommand(readFields(uuid, fields)) }) { uuid, stored ->
+        pipelined(uuids, { pipeline, uuid -> pipeline.appendCommand(readFields(profileKey(uuid), fields)) }) { uuid, stored ->
             stored.forEachIndexed { index, value ->
                 val key = ordered[index]
 
@@ -202,9 +204,9 @@ class RedisPersistentDataHandler(
         return values
     }
 
-    private fun readFields(uuid: UUID, fields: List<String>): CommandObject<List<String?>> =
+    private fun readFields(hashKey: String, fields: List<String>): CommandObject<List<String?>> =
         CommandObject(
-            CommandArguments(Protocol.Command.HMGET).key(profileKey(uuid)).addObjects(fields),
+            CommandArguments(Protocol.Command.HMGET).key(hashKey).addObjects(fields),
             BuilderFactory.STRING_LIST
         )
 

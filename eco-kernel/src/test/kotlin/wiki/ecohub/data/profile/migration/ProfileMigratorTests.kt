@@ -156,9 +156,9 @@ class ProfileMigratorTests {
      */
     @Test
     @DisplayName("unregistered keys are carried for the namespaces that ask for it")
-    fun `unregistered keys carried on request`() {
+    fun `unregistered keys carried`() {
         val server = RedisServer.newRedisServer().start()
-        val vaults = (1..250).map { keyIn("asking", "list_$it") }
+        val vaults = (1..250).map { keyIn(namespace = "asking", key = "list_$it") }
         val other = keyIn("other")
 
         try {

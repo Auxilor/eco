@@ -264,25 +264,27 @@ class DBConnectionCompatibilityTests {
     }
 
     @Test
-    fun `mysql replaces in one statement`() {
+    @DisplayName("mysql replaces in one statement")
+    fun `mysql replaces in one go`() {
         val recording = Recording("8.0.36")
 
         MySQLDBConnection(recording.dataSource, "eco_").replaceEachWay()
 
-        val isExpected = "WHERE profileUUID = ? AND dataKey = ? AND " +
+        val matchesExpected = "WHERE profileUUID = ? AND dataKey = ? AND " +
                 "CAST(CONVERT(dataValue USING utf8mb4) AS BINARY) = CAST(CONVERT(? USING utf8mb4) AS BINARY)"
         assertEquals(
             listOf(
                 "INSERT INTO eco_string (profileUUID, dataKey, dataValue) VALUES (?, ?, ?)",
-                "UPDATE eco_string SET dataValue = ? $isExpected",
-                "DELETE FROM eco_string $isExpected"
+                "UPDATE eco_string SET dataValue = ? $matchesExpected",
+                "DELETE FROM eco_string $matchesExpected"
             ),
             recording.statements
         )
     }
 
     @Test
-    fun `mysql does not replace a duplicate`() {
+    @DisplayName("mysql does not replace a duplicate")
+    fun `mysql keeps a duplicate`() {
         val recording = Recording(updateFailure = SQLException("Duplicate entry", "23000", 1062))
 
         assertFalse(MySQLDBConnection(recording.dataSource, "eco_").replaceString(PROFILE, "k", expected = null, value = "a"))
@@ -298,18 +300,19 @@ class DBConnectionCompatibilityTests {
     }
 
     @Test
-    fun `postgresql replaces in one statement`() {
+    @DisplayName("postgresql replaces in one statement")
+    fun `postgresql replaces in one go`() {
         val recording = Recording()
 
         PostgreSQLDBConnection(recording.dataSource, "eco_").replaceEachWay()
 
-        val isExpected = "WHERE \"profileUUID\" = ? AND \"dataKey\" = ? AND \"dataValue\" = ?"
+        val matchesExpected = "WHERE \"profileUUID\" = ? AND \"dataKey\" = ? AND \"dataValue\" = ?"
         assertEquals(
             listOf(
                 "INSERT INTO eco_string (\"profileUUID\", \"dataKey\", \"dataValue\") VALUES (?, ?, ?) " +
                         "ON CONFLICT (\"profileUUID\", \"dataKey\") DO NOTHING",
-                "UPDATE eco_string SET \"dataValue\" = ? $isExpected",
-                "DELETE FROM eco_string $isExpected"
+                "UPDATE eco_string SET \"dataValue\" = ? $matchesExpected",
+                "DELETE FROM eco_string $matchesExpected"
             ),
             recording.statements
         )
