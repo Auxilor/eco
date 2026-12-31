@@ -2,6 +2,7 @@
 
 package wiki.ecohub.ui.placeholder
 
+import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.math.MathContext
@@ -16,6 +17,7 @@ import java.util.Objects
  * @property itemStack         The ItemStack, or null for no item.
  * @param injectableContext The injectable context, or null for an empty injectable context.
  * @property additionalPlayers The additional players.
+ * @param offlinePlayer The player when they may be offline, or null to use [player].
  */
 open class PlaceholderContext(
     /**
@@ -30,12 +32,35 @@ open class PlaceholderContext(
     /**
      * The additional players.
      */
-    val additionalPlayers: Collection<AdditionalPlayer>
+    val additionalPlayers: Collection<AdditionalPlayer>,
+    offlinePlayer: OfflinePlayer?
 ) {
+    /**
+     * The player, online or not, or null if the context has no player.
+     *
+     * Set without [player] when the context is for a player who is offline.
+     */
+    val offlinePlayer: OfflinePlayer? = player ?: offlinePlayer
+
     /**
      * The [PlaceholderInjectable] context.
      */
     val injectableContext: PlaceholderInjectable = injectableContext ?: EMPTY_INJECTABLE
+
+    /**
+     * Create a PlaceholderContext for an online player, or for no player.
+     *
+     * @param player            The player, or null for no player.
+     * @param itemStack         The ItemStack, or null for no item.
+     * @param injectableContext The injectable context, or null for an empty injectable context.
+     * @param additionalPlayers The additional players.
+     */
+    constructor(
+        player: Player?,
+        itemStack: ItemStack?,
+        injectableContext: PlaceholderInjectable?,
+        additionalPlayers: Collection<AdditionalPlayer>
+    ) : this(player, itemStack, injectableContext, additionalPlayers, null)
 
     /**
      * Create an empty PlaceholderContext.
@@ -84,7 +109,8 @@ open class PlaceholderContext(
             this.player,
             itemStack,
             this.injectableContext,
-            this.additionalPlayers
+            this.additionalPlayers,
+            this.offlinePlayer
         )
     }
 
@@ -99,7 +125,8 @@ open class PlaceholderContext(
             this.player,
             this.itemStack,
             MergedInjectableContext(baseContext = this.injectableContext, additionalContext = injectableContext),
-            this.additionalPlayers
+            this.additionalPlayers,
+            this.offlinePlayer
         )
     }
 
@@ -109,6 +136,7 @@ open class PlaceholderContext(
                 ", itemStack=" + itemStack +
                 ", injectableContext=" + injectableContext +
                 ", additionalPlayers=" + additionalPlayers +
+                ", offlinePlayer=" + offlinePlayer +
                 '}'
     }
 
@@ -125,9 +153,16 @@ open class PlaceholderContext(
                 && this.itemStack == other.itemStack
                 && this.injectableContext == other.injectableContext
                 && this.additionalPlayers == other.additionalPlayers
+                && this.offlinePlayer == other.offlinePlayer
     }
 
-    override fun hashCode(): Int = Objects.hash(this.player, this.itemStack, this.injectableContext, this.additionalPlayers)
+    override fun hashCode(): Int = Objects.hash(
+        this.player,
+        this.itemStack,
+        this.injectableContext,
+        this.additionalPlayers,
+        this.offlinePlayer
+    )
 
     /**
      * Static members of [PlaceholderContext].
@@ -154,6 +189,23 @@ open class PlaceholderContext(
             null,
             emptyList()
         )
+
+        /**
+         * Create a PlaceholderContext for a player who is offline.
+         *
+         * @param player The player.
+         * @return The context, with only [PlaceholderContext.offlinePlayer] set.
+         */
+        @JvmStatic
+        fun ofOffline(player: OfflinePlayer): PlaceholderContext {
+            return PlaceholderContext(
+                null,
+                null,
+                null,
+                emptyList(),
+                player
+            )
+        }
 
         /**
          * Create a PlaceholderContext from a [PlaceholderInjectable] context.
@@ -206,4 +258,10 @@ fun PlaceholderContext.copy(
     item: ItemStack? = this.itemStack,
     injectable: PlaceholderInjectable? = this.injectableContext,
     additionalPlayers: Collection<AdditionalPlayer> = this.additionalPlayers
-): PlaceholderContext = PlaceholderContext(player, item, injectable, additionalPlayers)
+): PlaceholderContext = PlaceholderContext(
+    player,
+    item,
+    injectable,
+    additionalPlayers,
+    this.offlinePlayer.takeIf { player == this.player }
+)
