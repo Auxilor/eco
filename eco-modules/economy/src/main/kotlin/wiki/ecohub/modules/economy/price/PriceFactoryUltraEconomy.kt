@@ -34,6 +34,9 @@ class PriceFactoryUltraEconomy(private val currency: Currency) : PriceFactory {
         private val Player.account: Account?
             get() = api.accounts.uuid(this.uniqueId).orElse(null)
 
+        /** Saved in EcoShop sell totals under the class name from before the package was renamed. */
+        override fun getIdentifier(): String = "com.willfp.eco.internal.spigot.integrations.price.PriceFactoryUltraEconomy\$PriceUltraEconomy"
+
         override fun canAfford(player: Player, multiplier: Double): Boolean = player.account?.getBalance(currency)?.onHand ?: 0.0 >= getValue(player, multiplier)
 
         override fun pay(player: Player, multiplier: Double) {

@@ -33,6 +33,9 @@ class PriceFactoryCoinsEngine(
     ) : Price {
         private val multipliers = ConcurrentHashMap<UUID, Double>()
 
+        /** Saved in EcoShop sell totals under the class name from before the package was renamed. */
+        override fun getIdentifier(): String = "com.willfp.eco.internal.spigot.integrations.price.PriceFactoryCoinsEngine\$PriceCoinsEngine"
+
         override fun canAfford(player: Player, multiplier: Double): Boolean = api.getBalance(player, currency) >= getValue(player, multiplier)
 
         override fun pay(player: Player, multiplier: Double) {
