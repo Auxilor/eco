@@ -88,6 +88,29 @@ protected constructor(
     abstract fun getSavedUUIDs(): Set<UUID>
 
     /**
+     * Get all UUIDs with saved data, including data that no registered key can read.
+     *
+     * This is a blocking operation. The default implementation is the same as [getSavedUUIDs], for
+     * handlers that do not skip anything there.
+     *
+     * @return All saved UUIDs.
+     */
+    open fun getAllSavedUUIDs(): Set<UUID> = getSavedUUIDs()
+
+    /**
+     * Get the keys a profile has saved data for, whether or not they are registered.
+     *
+     * This is a blocking operation. The keys are only for reading and writing the stored data: they
+     * are unregistered, and their default value is not of the right type. The default
+     * implementation returns none, for handlers that cannot list what they store.
+     *
+     * @param uuid       The uuid of the profile.
+     * @param namespaces The namespaces to get keys from.
+     * @return The keys.
+     */
+    open fun getStoredKeys(uuid: UUID, namespaces: Set<String>): Set<PersistentDataKey<*>> = emptySet()
+
+    /**
      * Save to disk.
      *
      * If write commits to disk, this method does not need to be overridden;

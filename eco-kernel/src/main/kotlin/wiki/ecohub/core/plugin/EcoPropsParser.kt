@@ -14,7 +14,7 @@ import java.io.InputStream
 /**
  * Parses [PluginProps] from a plugin's eco.yml.
  *
- * Reads `ecohub-id`, `bstats-id`, `proxy-package`, `color` and `eco-api-version`, from `options` if present, and the `environment` list of `name` and `value`.
+ * Reads `ecohub-id`, `bstats-id`, `proxy-package`, `color`, `eco-api-version` and `migrate-all-keys`, from `options` if present, and the `environment` list of `name` and `value`.
  */
 object EcoPropsParser : PluginProps.PropsParser<Config> {
     override fun parseFrom(config: Config): PluginProps {
@@ -46,6 +46,7 @@ object EcoPropsParser : PluginProps.PropsParser<Config> {
         val ecoApiVersion = config.getStringOrNull("eco-api-version")?.let { Version(it) }
 
         props.apply {
+            this.migratesAllKeys = config.getStringOrNull("migrate-all-keys").toBoolean()
             this.ecoHubId = ecoHubId
             this.bStatsId = bStatsId
             this.proxyPackage = proxyPackage
@@ -103,6 +104,7 @@ internal fun readEcoConfig(stream: InputStream?): Config {
     optionsNode.child("color").scalarOrNull()?.let { options["color"] = it }
     optionsNode.child("proxy-package").scalarOrNull()?.let { options["proxy-package"] = it }
     optionsNode.child("eco-api-version").scalarOrNull()?.let { options["eco-api-version"] = it }
+    optionsNode.child("migrate-all-keys").scalarOrNull()?.let { options["migrate-all-keys"] = it }
 
     val environment = (root.child("environment") as? SequenceNode)?.value.orEmpty().mapNotNull { environmentEntry(it) }
 

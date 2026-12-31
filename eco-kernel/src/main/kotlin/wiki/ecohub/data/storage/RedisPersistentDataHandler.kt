@@ -3,6 +3,7 @@ package wiki.ecohub.data.storage
 import com.google.gson.Gson
 import com.google.gson.JsonParser
 import org.apache.commons.pool2.impl.GenericObjectPoolConfig
+import org.bukkit.NamespacedKey
 import redis.clients.jedis.BuilderFactory
 import redis.clients.jedis.CommandArguments
 import redis.clients.jedis.CommandObject
@@ -18,6 +19,7 @@ import redis.clients.jedis.util.Pool
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.ConfigType
 import wiki.ecohub.config.readConfig
+import wiki.ecohub.data.KeyRegistry
 import wiki.ecohub.data.PersistentDataKey
 import wiki.ecohub.data.PersistentDataKeyType
 import wiki.ecohub.data.profile.ProfileExistenceCheck
@@ -34,6 +36,9 @@ import java.util.logging.Logger
  * is one SMEMBERS rather than a SCAN over the whole keyspace, and never decodes a value. Every
  * value is stored as a string, so that any server on the network - or an operator in redis-cli -
  * reads the same thing.
+ *
+ * That leaves no trace of a value's type, so the types of unregistered keys are kept in a hash,
+ * `{prefix}types`, for [getStoredKeys].
  */
 class RedisPersistentDataHandler(
     private val pool: Pool<Jedis>,
@@ -42,6 +47,7 @@ class RedisPersistentDataHandler(
 ) : PersistentDataHandler("redis", threads), ProfileExistenceCheck {
     private val profilePrefix = "${prefix}profile:"
     private val indexKey = "${prefix}uuids"
+    private val typesKey = "${prefix}types"
 
     /**
      * The channel that writes are announced on while sync is running.
@@ -104,6 +110,25 @@ class RedisPersistentDataHandler(
     override fun getSavedUUIDs(): Set<UUID> {
         return withConnection { jedis ->
             jedis.smembers(indexKey).mapNotNull { runCatching { UUID.fromString(it) }.getOrNull() }.toSet()
+        }
+    }
+
+    override fun getStoredKeys(uuid: UUID, namespaces: Set<String>): Set<PersistentDataKey<*>> = withConnection { jedis ->
+        val fields = jedis.hkeys(profileKey(uuid)).filter { it.substringBefore(':') in namespaces }
+
+        if (fields.isEmpty()) {
+            return@withConnection emptySet()
+        }
+
+        fields.zip(jedis.hmget(typesKey, *fields.toTypedArray())).mapNotNullTo(mutableSetOf()) { (field, typeName) ->
+            val registered = NamespacedKey.fromString(field)?.let { KeyRegistry.getKey(it) }
+            val type = registered?.type ?: typeName?.let { PersistentDataKeyType.valueOf(it) }
+
+            if (type == null) {
+                logger.warning("Skipping $field of $uuid, as its type is not known")
+            }
+
+            type?.let { storedKey(field, it) }
         }
     }
 
@@ -240,6 +265,10 @@ class RedisPersistentDataHandler(
                 } else {
                     transaction.hset(profileKey(uuid), field, encoded)
                     transaction.sadd(indexKey, uuid.toString())
+
+                    if (KeyRegistry.getKey(key.key) == null) {
+                        transaction.hset(typesKey, field, key.type.name())
+                    }
                 }
 
                 if (sender != null) {

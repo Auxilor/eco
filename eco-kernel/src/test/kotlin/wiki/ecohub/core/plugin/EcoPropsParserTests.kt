@@ -6,7 +6,9 @@ import io.mockk.mockkObject
 import io.mockk.unmockkObject
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.ConfigType
@@ -31,13 +33,14 @@ class EcoPropsParserTests {
         return checkNotNull(values["options"]) as Map<*, *>
     }
 
-    private fun propsWith(ecoHubId: String?): PluginProps {
+    private fun propsWith(ecoHubId: String?, migrateAllKeys: String? = null): PluginProps {
         val config = mockk<Config> {
             every { has("options") } returns false
             every { getSubsections("environment") } returns emptyList()
             every { getIntOrNull(any()) } returns null
             every { getStringOrNull(any()) } returns null
             every { getStringOrNull("ecohub-id") } returns ecoHubId
+            every { getStringOrNull("migrate-all-keys") } returns migrateAllKeys
         }
         return EcoPropsParser.parseFrom(config).apply { validate() }
     }
@@ -53,5 +56,12 @@ class EcoPropsParserTests {
         assertEquals("ecoitems", propsWith("ecoitems").ecoHubId)
         assertNull(propsWith(null).ecoHubId)
         assertNull(propsWith("").ecoHubId)
+    }
+
+    @Test
+    fun `migrating all keys is opt in`() {
+        assertEquals("true", optionsOf("options:\n  migrate-all-keys: true")["migrate-all-keys"])
+        assertTrue(propsWith(ecoHubId = null, migrateAllKeys = "true").migratesAllKeys)
+        assertFalse(propsWith(ecoHubId = null).migratesAllKeys)
     }
 }

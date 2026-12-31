@@ -81,8 +81,9 @@ class PersistentDataKey<T> private constructor(
          * without a limit, such as a number a player chooses, so they do not build up in memory.
          *
          * An unregistered key reads and writes like any other, but nothing that goes through the
-         * registered keys knows about it: it is not in [values], it is not carried over when the
-         * data handler changes, and a cached value is not refreshed when another server changes it.
+         * registered keys knows about it: it is not in [values], a cached value is not refreshed
+         * when another server changes it, and it is only carried over when the data handler changes
+         * if the plugin sets `migrate-all-keys: true` in its eco.yml.
          *
          * @param T            The type of the data.
          * @param key          The key.

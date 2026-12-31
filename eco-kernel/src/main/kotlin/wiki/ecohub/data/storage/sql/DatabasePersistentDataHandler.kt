@@ -22,6 +22,7 @@ import wiki.ecohub.data.storage.StoredString
 import wiki.ecohub.data.storage.StoredStringList
 import wiki.ecohub.data.storage.StoredType
 import wiki.ecohub.data.storage.retryBackoffMillis
+import wiki.ecohub.data.storage.storedKey
 import wiki.ecohub.data.storage.toJsonPlaintext
 import wiki.ecohub.util.attempt
 import java.util.UUID
@@ -106,6 +107,19 @@ open class DatabasePersistentDataHandler protected constructor(
         KeyRegistry.getRegisteredKeys()
             .mapTo(mutableSetOf()) { it.type }
             .flatMapTo(mutableSetOf()) { connection.getProfileIds((it.getSerializer(this) as DatabaseSerializer<*>).type) }
+
+    override fun getAllSavedUUIDs(): Set<UUID> =
+        PersistentDataKeyType.values().flatMapTo(mutableSetOf()) { connection.getProfileIds(storedTypeOf(it)) }
+
+    override fun getStoredKeys(uuid: UUID, namespaces: Set<String>): Set<PersistentDataKey<*>> =
+        PersistentDataKeyType.values().flatMapTo(mutableSetOf()) { type ->
+            connection.getKeys(storedTypeOf(type), uuid)
+                .filter { it.substringBefore(':') in namespaces }
+                .mapNotNull { storedKey(it, type) }
+        }
+
+    private fun storedTypeOf(type: PersistentDataKeyType<*>): StoredType =
+        (type.getSerializer(this) as DatabaseSerializer<*>).type
 
     /**
      * Implementation notes:

@@ -658,6 +658,13 @@ class ProfileHandler(
         else -> PersistentDataHandlers[handlerId]
     }
 
+    /** The namespaces of the plugins that set `migrate-all-keys` in their eco.yml. */
+    private fun namespacesMigratingAllKeys(): Set<String> =
+        EcoPlugin.getPluginNames()
+            .mapNotNull { EcoPlugin.getPlugin(it) }
+            .filter { it.props.migratesAllKeys }
+            .mapTo(mutableSetOf()) { it.getID() }
+
     // Implementation notes:
     // - `plugin.scheduler.global().runLater(REFRESH_DELAY_TICKS)`: Run after 5 ticks to allow plugins to load their data keys
     private fun scheduleMigration(fromFactory: PersistentDataHandlerFactory, kind: MigrationKind) {
@@ -707,9 +714,11 @@ class ProfileHandler(
             if (kind == MigrationKind.LOCAL_HANDLER) it.filterTo(mutableSetOf()) { key -> key.isSavedLocally } else it
         }
 
+        val allKeysNamespaces = if (kind == MigrationKind.LOCAL_HANDLER) emptySet() else namespacesMigratingAllKeys()
+
         val fromHandler = fromFactory.create(plugin, lazyDataYml)
 
-        migrateProfiles(from = fromHandler, to = toHandler, keys, log = plugin.logger::info)
+        migrateProfiles(from = fromHandler, to = toHandler, keys, allKeysNamespaces, log = plugin.logger::info)
 
         plugin.logger.info("Profile writes submitted! Waiting for completion...")
         toHandler.shutdown()

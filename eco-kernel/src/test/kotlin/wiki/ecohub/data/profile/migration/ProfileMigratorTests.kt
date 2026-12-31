@@ -151,6 +151,58 @@ class ProfileMigratorTests {
 
     /**
      * Implementation notes:
+     * - `val other = keyIn("other")`: Shares its profile with the keys that are carried, so it is only left behind for being in
+     *   another namespace.
+     */
+    @Test
+    @DisplayName("unregistered keys are carried for the namespaces that ask for it")
+    fun `unregistered keys carried on request`() {
+        val server = RedisServer.newRedisServer().start()
+        val vaults = (1..250).map { keyIn("asking", "list_$it") }
+        val other = keyIn("other")
+
+        try {
+            fun redis() = RedisPersistentDataHandler(JedisPool(server.host, server.bindPort), "eco:", 4)
+
+            val original = tempDatabase()
+            val writer = SQLitePersistentDataHandler(original)
+            vaults.forEachIndexed { index, key -> writer.write(alice, key, listOf("$index")) }
+            writer.write(alice, other, listOf("other"))
+            writer.shutdown()
+
+            val fromSqlite = SQLitePersistentDataHandler(original)
+            val intoRedis = redis()
+            migrateProfiles(fromSqlite, intoRedis, emptySet(), setOf("asking")) { }
+            fromSqlite.shutdown()
+            intoRedis.shutdown()
+
+            val file = tempDatabase()
+            val outOfRedis = redis()
+            val target = SQLitePersistentDataHandler(file)
+            migrateProfiles(outOfRedis, target, emptySet(), setOf("asking")) { }
+            outOfRedis.shutdown()
+            target.shutdown()
+
+            val reader = SQLitePersistentDataHandler(file)
+            try {
+                assertEquals(vaults.indices.map { listOf("$it") }, vaults.map { reader.read(alice, it) })
+                assertEquals(emptyList<String>(), reader.read(alice, other))
+            } finally {
+                reader.shutdown()
+            }
+        } finally {
+            server.stop()
+        }
+    }
+
+    private fun keyIn(namespace: String, key: String = "list") = PersistentDataKey.unregistered(
+        namespacedKeyOf(namespace = namespace, key = key),
+        PersistentDataKeyType.STRING_LIST,
+        emptyList<String>()
+    )
+
+    /**
+     * Implementation notes:
      * - `val server = RedisServer.newRedisServer().start()`: Into redis from one handler and back out into another, so a type redis encodes
      *   differently from the SQL handlers would come back changed.
      */

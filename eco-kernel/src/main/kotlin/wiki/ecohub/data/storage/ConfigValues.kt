@@ -1,5 +1,6 @@
 package wiki.ecohub.data.storage
 
+import org.bukkit.NamespacedKey
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.ConfigType
 import wiki.ecohub.config.Configs
@@ -30,6 +31,19 @@ private fun readTyped(config: Config, type: PersistentDataKeyType<*>, path: Stri
     PersistentDataKeyType.CONFIG -> config.getSubsectionOrNull(path)
     PersistentDataKeyType.BIG_DECIMAL -> config.getBigDecimalOrNull(path)
     else -> null
+}
+
+/**
+ * A key for stored data found under [name], or null if the name is not valid.
+ *
+ * What the key would default to is unknown. Data handlers never read the default value, so a
+ * placeholder stands in for it.
+ */
+internal fun storedKey(name: String, type: PersistentDataKeyType<*>): PersistentDataKey<*>? {
+    @Suppress("UNCHECKED_CAST")
+    return NamespacedKey.fromString(name)?.let {
+        PersistentDataKey.unregistered(it, type as PersistentDataKeyType<Any>, defaultValue = "")
+    }
 }
 
 /** This config as JSON, the form every handler stores a config value in. */

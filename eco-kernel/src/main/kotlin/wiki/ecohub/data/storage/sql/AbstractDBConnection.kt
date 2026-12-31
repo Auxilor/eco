@@ -384,6 +384,20 @@ abstract class AbstractDBConnection(
         ) { it.next() }
     }
 
+    /** The keys this profile holds data of [type] under. */
+    fun getKeys(type: StoredType, uuid: UUID): Set<String> = transaction { connection ->
+        connection.query(
+            "SELECT DISTINCT ${column(KEY_COLUMN_NAME)} FROM ${tableFor(type)} WHERE ${column(UUID_COLUMN_NAME)} = ?",
+            { bindProfileId(this, 1, uuid) }
+        ) { results ->
+            buildSet {
+                while (results.next()) {
+                    add(results.getString(1))
+                }
+            }
+        }
+    }
+
     /** The value this profile holds under [key], or null if there is none. */
     fun <T : Any> getValue(type: SingleStoredType<T>, uuid: UUID, key: String): T? = transaction { connection ->
         connection.query(
