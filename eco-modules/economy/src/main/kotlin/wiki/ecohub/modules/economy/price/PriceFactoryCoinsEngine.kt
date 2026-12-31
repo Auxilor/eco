@@ -33,6 +33,8 @@ class PriceFactoryCoinsEngine(
     ) : Price {
         private val multipliers = ConcurrentHashMap<UUID, Double>()
 
+        override fun getIdentifier(): String = "eco:coins-engine:${currency.id.lowercase()}"
+
         override fun canAfford(player: Player, multiplier: Double): Boolean = api.getBalance(player, currency) >= getValue(player, multiplier)
 
         override fun pay(player: Player, multiplier: Double) {

@@ -30,6 +30,8 @@ class PriceFactoryPlayerPoints : PriceFactory {
         private val api = PlayerPoints.getInstance().api
         private val multipliers = ConcurrentHashMap<UUID, Double>()
 
+        override fun getIdentifier(): String = "eco:player-points"
+
         override fun canAfford(player: Player, multiplier: Double): Boolean = api.look(player.uniqueId) >= getValue(player, multiplier)
 
         override fun pay(player: Player, multiplier: Double) {

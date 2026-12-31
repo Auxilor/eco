@@ -34,6 +34,8 @@ class PriceFactoryUltraEconomy(private val currency: Currency) : PriceFactory {
         private val Player.account: Account?
             get() = api.accounts.uuid(this.uniqueId).orElse(null)
 
+        override fun getIdentifier(): String = "eco:ultra-economy:${currency.name.lowercase()}"
+
         override fun canAfford(player: Player, multiplier: Double): Boolean = player.account?.getBalance(currency)?.onHand ?: 0.0 >= getValue(player, multiplier)
 
         override fun pay(player: Player, multiplier: Double) {

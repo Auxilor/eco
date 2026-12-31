@@ -27,6 +27,8 @@ class PriceFactoryRoyaleEconomy(private val currency: Currency) : PriceFactory {
     ) : Price {
         private val multipliers = ConcurrentHashMap<UUID, Double>()
 
+        override fun getIdentifier(): String = "eco:royale-economy:${currency.currencyId.lowercase()}"
+
         override fun canAfford(player: Player, multiplier: Double): Boolean = currency.getAmount(player.uniqueId.toString()) >= getValue(player, multiplier)
 
         override fun pay(player: Player, multiplier: Double) {

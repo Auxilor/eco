@@ -26,6 +26,8 @@ class PriceFactoryRedisEconomy(private val currency: Currency) : PriceFactory {
     ) : Price {
         private val multipliers = ConcurrentHashMap<UUID, Double>()
 
+        override fun getIdentifier(): String = "eco:redis-economy:${currency.currencyName.lowercase()}"
+
         override fun canAfford(player: Player, multiplier: Double): Boolean = currency.getBalance(player) >= getValue(player, multiplier)
 
         override fun pay(player: Player, multiplier: Double) {
