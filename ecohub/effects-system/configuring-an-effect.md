@@ -152,7 +152,7 @@ args:
     display: "&b%value% Crystals ❖" # The display name of the price.
 ```
 
-Read more about the price system here: [Prices](https://hub.auxilor.io/wiki/eco/the-price-lookup-system).
+Read more about the price system here: [Prices](https://ecohub.wiki/wiki/eco/the-price-lookup-system).
 
 ### Point cost
 

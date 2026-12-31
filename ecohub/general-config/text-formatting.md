@@ -46,7 +46,7 @@ lore:
 ```
 
 ## Fonts and hover text in menus
-Item names set with `name:` in an [item lookup](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system), custom GUI slots and every EcoCollections menu item also keep MiniMessage fonts, hover text, sprites and heads:
+Item names set with `name:` in an [item lookup](https://ecohub.wiki/wiki/eco/the-item-lookup-system-the-item-lookup-system), custom GUI slots and every EcoCollections menu item also keep MiniMessage fonts, hover text, sprites and heads:
 
 ```yaml
 lore:

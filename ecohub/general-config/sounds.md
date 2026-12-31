@@ -26,7 +26,7 @@ As you can see, you can enable or disable the sound, choose the sound to play, a
 *You can find all the sounds here: [Sounds](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html)* <br/>
 *You can find all the sound categories here: [Sound Categories](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/SoundCategory.html)*
 
-`pitch` and `volume` also accept [math](https://hub.auxilor.io/wiki/eco/math) expressions and placeholders, and either end of a `pitch` range can be an expression.
+`pitch` and `volume` also accept [math](https://ecohub.wiki/wiki/eco/math) expressions and placeholders, and either end of a `pitch` range can be an expression.
 
 ### Effects Sound Options
 When configuring a sound effect, the options are slightly different, it just doesn't have the `enabled` option.

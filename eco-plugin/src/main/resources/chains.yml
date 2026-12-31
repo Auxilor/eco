@@ -1,4 +1,4 @@
-# Read more about chains: https://hub.auxilor.io/wiki/eco/configuring-a-chain
+# Read more about chains: https://ecohub.wiki/wiki/eco/configuring-a-chain
 
 chains:
   - id: shoot_extra_arrows

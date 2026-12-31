@@ -22,7 +22,7 @@ import java.util.function.Function
  */
 @LookupKey(
     "<item>",
-    name = "[Items](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system)",
+    name = "[Items](https://ecohub.wiki/wiki/eco/the-item-lookup-system-the-item-lookup-system)",
     description = "Any item lookup, such as `diamond` or `ecoitems:<id>`."
 )
 class PriceItem(

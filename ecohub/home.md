@@ -17,8 +17,8 @@ If you are new to eco plugins, read this page, then the eco section, then the pl
 
 The pages worth reading before anything else:
 
-* **The lookup systems.** Items, blocks, entities, prices, and particles are all written as lookup strings rather than plain material names. One string can carry a custom item from another plugin, enchantments, a name, a texture, or a stack size. Start with the [Item Lookup System](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system).
-* **[Math](https://hub.auxilor.io/wiki/eco/math).** Nearly every numeric option accepts an expression with placeholders instead of a fixed number, so values can scale with level, balance, or anything else you can read from a placeholder.
+* **The lookup systems.** Items, blocks, entities, prices, and particles are all written as lookup strings rather than plain material names. One string can carry a custom item from another plugin, enchantments, a name, a texture, or a stack size. Start with the [Item Lookup System](https://ecohub.wiki/wiki/eco/the-item-lookup-system-the-item-lookup-system).
+* **[Math](https://ecohub.wiki/wiki/eco/math).** Nearly every numeric option accepts an expression with placeholders instead of a fixed number, so values can scale with level, balance, or anything else you can read from a placeholder.
 * **GUI pages.** Menus across all plugins share one mask and pattern format, so restyling every menu you own is a single skill.
 
 ## What is eco?
@@ -44,7 +44,7 @@ You can save up to 30% on the Plugins by buying the Eco Pack bundle. Available o
 
 ## If something goes wrong
 
-Check your console first. eco reports config errors with the file and the option that caused them, which is usually enough to find the mistake. If it isn't, join the [Discord](https://hub.auxilor.io/discord) with your server version, your eco version, your plugin version, and the full error from the console.
+Check your console first. eco reports config errors with the file and the option that caused them, which is usually enough to find the mistake. If it isn't, join the [Discord](https://ecohub.wiki/discord) with your server version, your eco version, your plugin version, and the full error from the console.
 
 :::info Important
 The contents of this documentation are for the latest versions of eco and all plugins. If you're using an older version, some features or options may not be available or supported.
