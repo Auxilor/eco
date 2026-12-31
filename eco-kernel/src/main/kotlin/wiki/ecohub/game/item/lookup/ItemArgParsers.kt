@@ -50,6 +50,7 @@ import wiki.ecohub.game.item.hasLegacyDisplayName
 import wiki.ecohub.game.item.hasMaxDamage
 import wiki.ecohub.game.item.hasModelData
 import wiki.ecohub.game.item.isGlider
+import wiki.ecohub.game.item.isNameKeptBy
 import wiki.ecohub.game.item.itemFlagNames
 import wiki.ecohub.game.item.itemModel
 import wiki.ecohub.game.item.itemName
@@ -104,7 +105,8 @@ object ItemArgParsers {
             flag = "name",
             parse = { it },
             apply = { item, name -> item.setNameText(name) },
-            test = { if (it.hasLegacyDisplayName()) it.legacyDisplayName else null }
+            test = { if (it.hasLegacyDisplayName()) it.legacyDisplayName else null },
+            isKept = { original, resolved -> original.isNameKeptBy(resolved) }
         ),
         HeadArgParser,
         EntityArgParser,
@@ -225,7 +227,8 @@ private class ValueArgParser<T : Any>(
     private val flag: String,
     private val parse: (String) -> T?,
     private val apply: (ItemStack, T) -> Unit,
-    private val test: (ItemStack) -> String?
+    private val test: (ItemStack) -> String?,
+    private val isKept: (ItemStack, ItemStack) -> Boolean = { _, _ -> true }
 ) : LookupArgParser {
     override fun parseArguments(args: Array<out String>, item: ItemStack): Predicate<ItemStack>? {
         val argument = args.lastOrNull { it.lowercase().startsWith("$flag:") } ?: return null
@@ -242,6 +245,8 @@ private class ValueArgParser<T : Any>(
         val value = test(item)
         return if (value.isNullOrBlank()) null else "$flag:\"$value\""
     }
+
+    override fun isKeptBy(original: ItemStack, resolved: ItemStack): Boolean = isKept(original, resolved)
 }
 
 /**

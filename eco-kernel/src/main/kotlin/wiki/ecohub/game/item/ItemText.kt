@@ -56,6 +56,22 @@ fun ItemStack.addLoreText(lines: List<String>, player: Player? = null) {
     }
 }
 
+/**
+ * If an item made from a lookup string keeps the name of this item, when legacy text can't hold all of the name.
+ *
+ * @param resolved The item the lookup string resolves to.
+ * @return If the name is the same, or fits legacy text.
+ */
+internal fun ItemStack.isNameKeptBy(resolved: ItemStack): Boolean {
+    if (!hasLegacyDisplayName()) {
+        return true
+    }
+
+    val name = fast().getDisplayNameComponent()
+
+    return StringUtils.fitsLegacy(name) || name == resolved.fast().getDisplayNameComponent()
+}
+
 private fun List<String>.toLoreComponents(player: Player?): List<Component> {
     val context = placeholderContext(player = player)
 
