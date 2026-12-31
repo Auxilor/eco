@@ -78,7 +78,7 @@ internal class CaptiveDefaultTests {
     }
 
     @Test
-    fun `an equal item placed later counts`() {
+    fun `a later equal item is captive`() {
         every { inventory.getItem(0) } returns null
         rendered.render()
         every { inventory.getItem(0) } returns shown

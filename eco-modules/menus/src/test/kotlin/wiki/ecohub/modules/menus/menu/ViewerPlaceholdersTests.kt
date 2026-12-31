@@ -22,6 +22,7 @@ import wiki.ecohub.game.item.FastItemStack
 import wiki.ecohub.ui.placeholder.PlaceholderContext
 
 internal class ViewerPlaceholdersTests {
+    private val rank = Regex("%rank(_of the week)?%")
     private val eco = mockk<Eco>(relaxed = true)
     private val player = mockk<Player>(relaxed = true)
     private val copy = mockk<ItemStack>(relaxed = true)
@@ -36,7 +37,7 @@ internal class ViewerPlaceholdersTests {
         every { eco.formatMiniMessage(any()) } answers { firstArg() }
         every { eco.translatePlaceholders(any(), any()) } answers {
             val viewer = secondArg<PlaceholderContext>().player
-            if (viewer === player) firstArg<String>().replace(Regex("%rank(_of the week)?%"), replacement = "1") else firstArg()
+            if (viewer === player) firstArg<String>().replace(rank, replacement = "1") else firstArg()
         }
         every { item.type } returns mockk<Material>(relaxed = true)
         every { item.clone() } returns copy
