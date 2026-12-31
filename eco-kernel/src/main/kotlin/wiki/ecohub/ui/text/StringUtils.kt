@@ -57,6 +57,13 @@ object StringUtils {
     private val HAS_OBJECT_COMPONENTS: Boolean = ClassUtils.exists("net.kyori.adventure.text.ObjectComponent")
 
     /**
+     * If the server's Adventure has text shadows.
+     *
+     * Checks the method: on an older server, the ShadowColor class can still load from eco's own Adventure library.
+     */
+    private val HAS_SHADOWS: Boolean = Component::class.java.methods.any { it.name == "shadowColor" && it.parameterCount == 0 }
+
+    /**
      * Color map, mapping decoration codes to their [ChatColor] equivalents so that
      * decorations used inside a gradient can be stripped out and reapplied per character.
      */
@@ -409,7 +416,7 @@ object StringUtils {
      *
      * Placeholder values are inserted as components and never parsed as MiniMessage, so a player
      * can't inject click events or other tags through a name or any other value they control.
-     * Legacy colour codes in a value apply to that value only.
+     * Legacy colour codes in a value apply to that value only. Placeholders without a value are kept as they are.
      *
      * @param message The message to format.
      * @param context The context to translate placeholders with respect to.
@@ -432,18 +439,59 @@ object StringUtils {
         val resolver = TagResolver.builder()
 
         for ((index, placeholder) in placeholders.withIndex()) {
+            val value = PlaceholderManager.translatePlaceholders(placeholder, context)
+
+            if (value == placeholder) {
+                continue
+            }
+
             val tag = "eco_placeholder_$index"
             template = template.replace(oldValue = placeholder, newValue = "<$tag/>")
             resolver.resolver(
                 Placeholder.component(
                     tag,
-                    toComponent(translateLegacyCodes(PlaceholderManager.translatePlaceholders(placeholder, context)))
+                    toComponent(translateLegacyCodes(value))
                 )
             )
         }
 
         return MiniMessage.miniMessage().deserialize(checkNotNull(RICH_MINI_MESSAGE_CACHE[template]), resolver.build())
     }
+
+    /**
+     * Format a string to a component, if legacy strings can't hold all of it.
+     *
+     * Fonts, hover and click events, shadows, sprites and translatable text only exist in components.
+     *
+     * @param message The message to format.
+     * @param context The context to translate placeholders with respect to.
+     * @return The message as by [formatToRichComponent], or null if [format] keeps everything in it.
+     */
+    @JvmStatic
+    fun formatToRichComponentOrNull(
+        message: String,
+        context: PlaceholderContext
+    ): Component? {
+        if ('<' !in message) {
+            return null
+        }
+
+        return formatToRichComponent(message, context).takeIf { !fitsLegacy(it) }
+    }
+
+    /**
+     * If a legacy string can hold everything in a component.
+     *
+     * @param component The component.
+     * @return If it has no fonts, events, shadows or other content that only components have.
+     */
+    internal fun fitsLegacy(component: Component): Boolean = component is TextComponent &&
+        component.font() == null &&
+        component.hoverEvent() == null &&
+        component.clickEvent() == null &&
+        component.insertion() == null &&
+        (!HAS_SHADOWS || component.shadowColor() == null) &&
+        component.children().all { fitsLegacy(it) }
 
     /**
      * Format a string.

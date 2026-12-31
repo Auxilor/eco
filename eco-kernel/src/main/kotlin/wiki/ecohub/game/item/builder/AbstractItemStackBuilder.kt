@@ -9,16 +9,15 @@ import org.bukkit.inventory.ItemStack
 import org.bukkit.persistence.PersistentDataType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.toPlainValues
-import wiki.ecohub.game.item.FastItemStack
 import wiki.ecohub.game.item.addItemFlagNames
-import wiki.ecohub.game.item.legacyDisplayName
+import wiki.ecohub.game.item.addLoreText
 import wiki.ecohub.game.item.lookup.TestableItem
 import wiki.ecohub.game.item.materialOf
 import wiki.ecohub.game.item.modelData
+import wiki.ecohub.game.item.setNameText
 import wiki.ecohub.game.item.setPersistentData
 import wiki.ecohub.game.item.unbreakable
 import wiki.ecohub.game.item.withComponents
-import wiki.ecohub.ui.text.StringUtils
 import java.util.Collections
 import java.util.function.Supplier
 
@@ -94,39 +93,20 @@ open class AbstractItemStackBuilder<U : AbstractItemStackBuilder<U>> : ItemBuild
     ): U = addEnchantment(enchantment.get(), level.get())
 
     override fun setDisplayName(name: String): U {
-        base.legacyDisplayName = StringUtils.format(name)
+        base.setNameText(name)
         return this as U
     }
 
     override fun setDisplayName(name: Supplier<out String?>): U =
         name.get()?.let { setDisplayName(it) } ?: this as U
 
-    override fun addLoreLine(line: String): U {
-
-        val fis = FastItemStack.wrap(base)
-
-        val lore = fis.getLore().toMutableList()
-        lore.add(StringUtils.format(line))
-        fis.setLore(lore)
-
-        return this as U
-    }
+    override fun addLoreLine(line: String): U = addLoreLines(listOf(line))
 
     override fun addLoreLine(line: Supplier<out String?>): U =
         line.get()?.let { addLoreLine(it) } ?: this as U
 
     override fun addLoreLines(lines: List<String>): U {
-
-        val fis = FastItemStack.wrap(base)
-
-        val lore = fis.getLore().toMutableList()
-
-        for (line in lines) {
-            lore.add(StringUtils.format(line))
-        }
-
-        fis.setLore(lore)
-
+        base.addLoreText(lines)
         return this as U
     }
 

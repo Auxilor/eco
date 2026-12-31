@@ -4,9 +4,12 @@ import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
 import io.mockk.unmockkObject
+import net.kyori.adventure.key.Key
+import net.kyori.adventure.text.Component
 import org.bukkit.Material
 import org.bukkit.NamespacedKey
 import org.bukkit.inventory.ItemStack
+import org.bukkit.inventory.meta.ItemMeta
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertInstanceOf
@@ -18,6 +21,7 @@ import org.junit.jupiter.api.Test
 import wiki.ecohub.core.Eco
 import wiki.ecohub.core.plugin
 import wiki.ecohub.game.item.lookup.EmptyTestableItem
+import wiki.ecohub.game.item.lookup.ItemArgParsers
 import wiki.ecohub.game.item.lookup.TestableItem
 import java.util.concurrent.atomic.AtomicInteger
 
@@ -142,6 +146,36 @@ class ItemsExactLookupTests {
         provided("exactlost", "item" to testable(result = resolved, matching = stack))
 
         assertEquals("""{id:"stone",custom_data:{a:"b c"}}""", Items.toExactLookupString(stack))
+    }
+
+    @Test
+    fun `lost rich names are not kept`() {
+        val plain = Component.text("Token")
+        val rich = plain.font(Key.key("minecraft:uniform"))
+
+        val expected = parsersThatLoseData(original = rich, resolved = rich)
+
+        assertEquals(expected + 1, parsersThatLoseData(original = rich, resolved = plain))
+        assertEquals(expected, parsersThatLoseData(original = plain, resolved = Component.text("Other")))
+    }
+
+    private fun parsersThatLoseData(original: Component, resolved: Component): Int {
+        val stack = named(original)
+        val result = named(resolved)
+
+        return ItemArgParsers.all.count { !it.isKeptBy(original = stack, resolved = result) }
+    }
+
+    private fun named(name: Component): ItemStack {
+        val stack = stack()
+        val hash = nextHash.incrementAndGet()
+        every { stack.itemMeta } returns mockk<ItemMeta>(relaxed = true) { every { hasDisplayName() } returns true }
+        every { eco.createFastItemStack(stack) } returns object : FastItemStack by mockk(relaxed = true) {
+            override fun hashCode(): Int = hash
+
+            override fun getDisplayNameComponent(): Component = name
+        }
+        return stack
     }
 
     @Test

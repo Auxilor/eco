@@ -227,3 +227,20 @@ fun String?.toParticleSize(): Float? {
 
     return this.toFloatOrNull()?.coerceAtLeast(MIN_MULTIPLIER)
 }
+
+/**
+ * Replace several placeholders in this string, in order.
+ *
+ * @param replacements The placeholders and their values.
+ * @return The string with every placeholder replaced by its value.
+ */
+fun String.replaceEach(vararg replacements: Pair<String, String>): String = replaceEach(replacements.asList())
+
+/**
+ * Replace several placeholders in this string, in order.
+ *
+ * @param replacements The placeholders and their values.
+ * @return The string with every placeholder replaced by its value.
+ */
+fun String.replaceEach(replacements: List<Pair<String, String>>): String =
+    replacements.fold(this) { text, (placeholder, value) -> text.replace(oldValue = placeholder, newValue = value) }

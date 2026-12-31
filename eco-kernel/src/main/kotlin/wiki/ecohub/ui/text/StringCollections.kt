@@ -88,3 +88,23 @@ fun <V : Any> Array<out String>.lastParsed(key: String, parse: (String) -> V?): 
         val argSplit = arg.split(":")
         if (argSplit[0].equals(key, true) && argSplit.size >= 2) parse(argSplit[1]) else null
     }.lastOrNull()
+
+/**
+ * Replace each line that holds a list placeholder with the lines of that list.
+ *
+ * The new lines keep the indent of the line they replace. A line only expands the first list placeholder that it
+ * holds, and the rest of its text is dropped.
+ *
+ * @param lists The placeholders, such as `%rewards%`, and their lines. Lines are only made when a line needs them.
+ * @return The expanded lines.
+ */
+fun List<String>.expandLines(vararg lists: Pair<String, () -> List<String>>): List<String> = flatMap { line ->
+    val list = lists.firstOrNull { (placeholder, _) -> placeholder in line }
+
+    if (list == null) {
+        listOf(line)
+    } else {
+        val indent = line.takeWhile { it.isWhitespace() }
+        list.second().map { indent + it }
+    }
+}

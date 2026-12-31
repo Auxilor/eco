@@ -45,6 +45,14 @@ lore:
   - "&7Next level: &f{^{%ecoskills_mining% + 1}}"
 ```
 
+## Fonts and hover text in menus
+Item names set with `name:` in an [item lookup](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system), custom GUI slots and every EcoCollections menu item also keep MiniMessage fonts, hover text, sprites and heads:
+
+```yaml
+lore:
+  - "<font:minecraft:uniform>Level %level%</font>"
+```
+
 ## Lore from other plugins
 eco adds its lore to items when they are sent to players, and takes it off again when items come back, so the items stored on your server never change. Lore added by other plugins is left exactly as it was, including custom fonts, sprites and hover text.
 
