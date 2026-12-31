@@ -14,6 +14,7 @@ import wiki.ecohub.game.item.ItemProvider
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.hasPersistentData
 import wiki.ecohub.game.item.lookup.TestableItem
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.provider.content.CustomItemsProvider
 
 /**
@@ -63,6 +64,7 @@ class CustomItemsNexo(
         )
     }
 
+    @LookupKey("nexo:<id>", name = "Nexo")
     private class NexoProvider : ItemProvider("nexo") {
         override fun provideForKey(key: String): TestableItem? {
             val item = NexoItems.itemFromId(key) ?: return null

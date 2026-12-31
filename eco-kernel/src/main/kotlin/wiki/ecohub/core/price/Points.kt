@@ -10,6 +10,7 @@ import wiki.ecohub.data.cache.EcoCache
 import wiki.ecohub.data.profile.Profile
 import wiki.ecohub.data.profile.ServerProfile
 import wiki.ecohub.game.entity.player.points
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.ui.placeholder.PlaceholderContext
 import wiki.ecohub.ui.placeholder.PlaceholderContextSupplier
 import wiki.ecohub.ui.placeholder.type.DynamicPlaceholder
@@ -24,6 +25,7 @@ import java.util.regex.Pattern
  *
  * @param type The point type, used as the price name.
  */
+@LookupKey("<point>", name = "[Points](https://hub.auxilor.io/wiki/eco/points)", description = "such as `souls`.")
 class PointPriceFactory(private val type: String) : PriceFactory {
     override fun getNames() = listOf(type)
 

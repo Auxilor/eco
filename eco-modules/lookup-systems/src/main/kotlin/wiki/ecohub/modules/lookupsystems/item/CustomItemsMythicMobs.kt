@@ -19,6 +19,7 @@ import wiki.ecohub.game.item.ItemProvider
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.lookup.EmptyTestableItem
 import wiki.ecohub.game.item.lookup.TestableItem
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.provider.content.CustomItemsProvider
 
 /**
@@ -65,6 +66,7 @@ class CustomItemsMythicMobs(
         }
     }
 
+    @LookupKey("mythicmobs:<id>", name = "MythicMobs")
     private class MythicMobsItemProvider : ItemProvider("mythicmobs") {
         /**
          * Implementation notes:

@@ -5,6 +5,7 @@ import org.bukkit.Particle
 import org.bukkit.entity.Player
 import org.bukkit.util.Vector
 import wiki.ecohub.game.entity.player.spawnParticleWithOffset
+import wiki.ecohub.game.lookup.LookupArg
 import wiki.ecohub.game.world.spawnParticleWithOffset
 import wiki.ecohub.ui.text.toParticleColor
 import wiki.ecohub.ui.text.toParticleSize
@@ -15,6 +16,11 @@ private const val MAX_PARTS = 3
 /**
  * Creates dust particles that fade between two colours, e.g. `dust_transition:ff0000:0000ff`.
  */
+@LookupArg(
+    usage = "dust_transition:<from>:<to>:[size]",
+    description = "Dust that fades from one color to another. `transition` also works in place of `dust_transition`. The size is `1` if not set.",
+    example = "dust_transition:ff0000:0000ff"
+)
 object ParticleFactoryDustTransition : ParticleFactory {
     /**
      * Get the names this factory is registered under.

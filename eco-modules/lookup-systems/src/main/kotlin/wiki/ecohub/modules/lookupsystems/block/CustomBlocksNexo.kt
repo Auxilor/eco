@@ -15,6 +15,7 @@ import wiki.ecohub.game.block.BlockProvider
 import wiki.ecohub.game.block.Blocks
 import wiki.ecohub.game.block.CustomBlock
 import wiki.ecohub.game.block.lookup.TestableBlock
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.provider.content.CustomBlocksProvider
 import kotlin.random.Random
 
@@ -43,6 +44,7 @@ class CustomBlocksNexo(
         Blocks.registerProvider(NexoProvider())
     }
 
+    @LookupKey("nexo:<id>", name = "Nexo")
     private class NexoProvider : BlockProvider("nexo") {
         override fun provideForKey(key: String): TestableBlock? {
             if (!NexoBlocks.isCustomBlock(key)) {

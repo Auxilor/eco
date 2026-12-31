@@ -3,6 +3,7 @@ package wiki.ecohub.core.price.factory
 import org.bukkit.entity.Player
 import wiki.ecohub.core.price.Price
 import wiki.ecohub.core.price.PriceFactory
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.ui.placeholder.PlaceholderContext
 import wiki.ecohub.ui.placeholder.PlaceholderContextSupplier
 import java.util.UUID
@@ -28,6 +29,7 @@ private fun getXPNeededForLevel(level: Int): Int = when {
 /**
  * Creates experience point prices, named `xp`, `exp` or `experience`.
  */
+@LookupKey("xp", "exp", "experience", name = "XP points")
 object PriceFactoryXP : PriceFactory {
     override fun getNames() = listOf(
         "xp",

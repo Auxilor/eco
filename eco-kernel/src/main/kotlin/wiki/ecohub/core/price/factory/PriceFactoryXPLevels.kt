@@ -3,6 +3,7 @@ package wiki.ecohub.core.price.factory
 import org.bukkit.entity.Player
 import wiki.ecohub.core.price.Price
 import wiki.ecohub.core.price.PriceFactory
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.ui.placeholder.PlaceholderContext
 import wiki.ecohub.ui.placeholder.PlaceholderContextSupplier
 import java.util.UUID
@@ -12,6 +13,7 @@ import kotlin.math.roundToInt
 /**
  * Creates experience level prices, named `l`, `levels`, `xplevels` or `explevels`.
  */
+@LookupKey("l", "levels", "xplevels", "explevels", name = "XP levels")
 object PriceFactoryXPLevels : PriceFactory {
     override fun getNames() = listOf(
         "l",

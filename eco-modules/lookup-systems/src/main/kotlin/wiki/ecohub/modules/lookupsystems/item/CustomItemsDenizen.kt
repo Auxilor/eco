@@ -9,6 +9,7 @@ import wiki.ecohub.game.item.CustomItem
 import wiki.ecohub.game.item.ItemProvider
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.lookup.TestableItem
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.provider.content.CustomItemsProvider
 
 /**
@@ -19,6 +20,7 @@ class CustomItemsDenizen : CustomItemsProvider, Listener {
         Items.registerProvider(DenizenProvider())
     }
 
+    @LookupKey("denizen:<id>", name = "Denizen")
     private class DenizenProvider : ItemProvider("denizen") {
         override fun provideForKey(key: String): TestableItem? {
             val item = ItemTag.valueOf(key, false) ?: return null

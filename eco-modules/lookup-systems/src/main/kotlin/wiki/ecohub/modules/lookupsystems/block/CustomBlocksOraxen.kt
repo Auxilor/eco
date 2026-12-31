@@ -14,6 +14,7 @@ import wiki.ecohub.game.block.BlockProvider
 import wiki.ecohub.game.block.Blocks
 import wiki.ecohub.game.block.CustomBlock
 import wiki.ecohub.game.block.lookup.TestableBlock
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.provider.content.CustomBlocksProvider
 
 /**
@@ -54,6 +55,7 @@ class CustomBlocksOraxen(
         Blocks.registerProvider(OraxenProvider())
     }
 
+    @LookupKey("oraxen:<id>", name = "Oraxen")
     private class OraxenProvider : BlockProvider("oraxen") {
         override fun provideForKey(key: String): TestableBlock? {
             if (!OraxenBlocks.isOraxenBlock(key)) {

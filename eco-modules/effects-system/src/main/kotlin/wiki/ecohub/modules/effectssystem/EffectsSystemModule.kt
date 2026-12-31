@@ -64,6 +64,7 @@ import wiki.ecohub.modules.effectssystem.internal.trigger.player.TriggerHotkey
 import wiki.ecohub.modules.effectssystem.internal.trigger.time.TriggerDateBoundary
 import wiki.ecohub.modules.effectssystem.internal.trigger.workstation.WorkstationUsers
 import wiki.ecohub.provider.ExternalProviderLoader
+import wiki.ecohub.provider.IntegrationInfo
 import wiki.ecohub.provider.gameplay.EffectsSystemProvider
 import wiki.ecohub.rules.RequiresModule
 import wiki.ecohub.rules.argument.EffectArgument
@@ -186,15 +187,23 @@ class EffectsSystemModule(context: ExtensionContext) : Extension(context), Effec
     }
 
     private fun getIntegrationLoaders(): List<ExternalProviderLoader> = listOf(
+        @IntegrationInfo(description = "Armor effects update correctly when switching worlds")
         ExternalProviderLoader("Multiverse-Inventories") { MultiverseInventoriesProvider(plugin) },
 
+        @IntegrationInfo(category = "skills")
         ExternalProviderLoader("AuraSkills") { AuraSkillsProvider() },
+        @IntegrationInfo(name = "Jobs Reborn", category = "skills")
         ExternalProviderLoader("Jobs") { JobsProvider() },
         ExternalProviderLoader("CMI") { CMIProvider() },
+        @IntegrationInfo(description = "Mob level placeholders", category = "models")
         ExternalProviderLoader("LevelledMobs") { LevelledMobsProvider() },
+        @IntegrationInfo(description = "Stacked mobs correctly fire breed, death, and kill triggers; placeholders")
         ExternalProviderLoader("RoseStacker") { RoseStackerProvider() },
+        @IntegrationInfo(category = "skills")
         ExternalProviderLoader("mcMMO") { McmmoEffectsProvider() },
+        @IntegrationInfo(category = "npcs")
         ExternalProviderLoader("Citizens") { CitizensProvider() },
+        @IntegrationInfo(category = "npcs")
         ExternalProviderLoader("Shopkeepers") { ShopkeepersProvider() },
         ExternalProviderLoader("TMMobcoins") { TMMobcoinsProvider() },
         ExternalProviderLoader("FlareMobcoins") { FlareMobcoinsProvider() },
@@ -205,10 +214,13 @@ class EffectsSystemModule(context: ExtensionContext) : Extension(context), Effec
         ExternalProviderLoader("TAB") { TabProvider() },
         ExternalProviderLoader("AxEnvoy") { AxEnvoyProvider() },
         ExternalProviderLoader("AxTrade") { AxTradeProvider() },
+        @IntegrationInfo(name = "NuVotifier")
         ExternalProviderLoader("Votifier") { VotifierProvider() },
         ExternalProviderLoader("ModelEngine") { ModelEffectsProvider() },
         ExternalProviderLoader("BetterModel") { ModelEffectsProvider() },
+        @IntegrationInfo(category = "npcs")
         ExternalProviderLoader("FancyNpcs") { FancyNPCsProvider() },
+        @IntegrationInfo(category = "npcs")
         ExternalProviderLoader("PhoenixNPCs") { PhoenixNPCsProvider() },
         ExternalProviderLoader("UltimateMobCoins") { UltimateMobCoinsProvider() },
         ExternalProviderLoader("HuskTowns") { HuskTownsProvider() },
@@ -220,12 +232,17 @@ class EffectsSystemModule(context: ExtensionContext) : Extension(context), Effec
         ExternalProviderLoader("PlotSquared") { PlotSquaredProvider() },
         ExternalProviderLoader("NotBounties") { NotBountiesProvider() },
         ExternalProviderLoader("LuckPerms") { LuckPermsProvider() },
+        @IntegrationInfo(description = "Currency gains fire the `gain_currency` trigger")
         ExternalProviderLoader("EcoBits") { EcoBitsProvider() },
         ExternalProviderLoader("EdPrison") { EdPrisonCoreProvider() },
         ExternalProviderLoader("MythicMobs") { MythicMobsProvider() },
+        @IntegrationInfo(category = "blocks")
         ExternalProviderLoader("Nexo") { NexoProvider() },
+        @IntegrationInfo(category = "blocks")
         ExternalProviderLoader("Oraxen") { OraxenProvider() },
+        @IntegrationInfo(category = "blocks")
         ExternalProviderLoader("ItemsAdder") { ItemsAdderProvider() },
+        @IntegrationInfo(category = "blocks")
         ExternalProviderLoader("CraftEngine") { CraftEngineProvider() },
         ExternalProviderLoader("SkinsRestorer") { SkinsRestorerProvider() },
         ExternalProviderLoader("SmartPets") { SmartPetsProvider() }

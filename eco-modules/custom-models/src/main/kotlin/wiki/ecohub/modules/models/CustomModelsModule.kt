@@ -8,6 +8,7 @@ import wiki.ecohub.modules.models.parser.EntityArgParserModel
 import wiki.ecohub.modules.models.provider.ModelProviderBetterModel
 import wiki.ecohub.modules.models.provider.ModelProviderModelEngine
 import wiki.ecohub.provider.ExternalProviderLoader
+import wiki.ecohub.provider.IntegrationInfo
 
 /**
  * Custom model integrations, bundled as a module.
@@ -24,7 +25,9 @@ class CustomModelsModule(context: ExtensionContext) : Extension(context) {
     }
 
     private fun getIntegrationLoaders(): List<ExternalProviderLoader> = listOf(
+        @IntegrationInfo(description = "Models in entity lookups and EcoMinions, and the animation effect")
         ExternalProviderLoader("ModelEngine") { ModelProviderModelEngine() },
+        @IntegrationInfo(description = "Models in entity lookups and EcoMinions, and the animation effect")
         ExternalProviderLoader("BetterModel") { ModelProviderBetterModel() }
     )
 }

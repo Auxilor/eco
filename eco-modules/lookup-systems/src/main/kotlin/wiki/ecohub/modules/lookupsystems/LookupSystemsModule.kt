@@ -20,6 +20,7 @@ import wiki.ecohub.modules.lookupsystems.item.CustomItemsMythicMobs
 import wiki.ecohub.modules.lookupsystems.item.CustomItemsNexo
 import wiki.ecohub.modules.lookupsystems.item.CustomItemsOraxen
 import wiki.ecohub.provider.ExternalProviderLoader
+import wiki.ecohub.provider.IntegrationInfo
 import wiki.ecohub.provider.content.ExternalCustomBlocksService
 import wiki.ecohub.provider.content.ExternalCustomItemsService
 
@@ -42,6 +43,7 @@ class LookupSystemsModule(context: ExtensionContext) : Extension(context) {
     }
 
     private fun getIntegrationLoaders(): List<ExternalProviderLoader> = listOf(
+        @IntegrationInfo(description = "Custom entities in the Entity Lookup System")
         ExternalProviderLoader("MythicMobs") { CustomEntitiesMythicMobs() },
 
         ExternalProviderLoader("Oraxen") { CustomItemsOraxen(plugin) },

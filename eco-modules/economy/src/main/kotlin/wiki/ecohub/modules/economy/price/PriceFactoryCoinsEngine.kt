@@ -5,6 +5,7 @@ import su.nightexpress.excellenteconomy.api.ExcellentEconomyAPI
 import su.nightexpress.excellenteconomy.api.currency.ExcellentCurrency
 import wiki.ecohub.core.price.Price
 import wiki.ecohub.core.price.PriceFactory
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.ui.placeholder.PlaceholderContext
 import wiki.ecohub.ui.placeholder.PlaceholderContextSupplier
 import java.util.UUID
@@ -16,6 +17,7 @@ import java.util.concurrent.ConcurrentHashMap
  * @param api The CoinsEngine economy API.
  * @param currency The currency prices are paid in.
  */
+@LookupKey("<currency>", name = "ExcellentEconomy")
 class PriceFactoryCoinsEngine(
     private val api: ExcellentEconomyAPI,
     private val currency: ExcellentCurrency

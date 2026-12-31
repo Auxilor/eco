@@ -5,6 +5,7 @@ import org.bukkit.entity.Player
 import wiki.ecohub.game.drop.DropQueue
 import wiki.ecohub.game.item.HashedItem
 import wiki.ecohub.game.item.lookup.TestableItem
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.math.MathContext
 import wiki.ecohub.ui.placeholder.PlaceholderContext
 import wiki.ecohub.ui.placeholder.PlaceholderContextSupplier
@@ -19,6 +20,11 @@ import java.util.function.Function
  * @param function    The function to get the amount of items to remove.
  * @property item        The item.
  */
+@LookupKey(
+    "<item>",
+    name = "[Items](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system)",
+    description = "Any item lookup, such as `diamond` or `ecoitems:<id>`."
+)
 class PriceItem(
     /**
      * The base PlaceholderContext.

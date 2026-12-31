@@ -24,6 +24,7 @@ import wiki.ecohub.modules.recipe.workstation.GrindstoneListener
 import wiki.ecohub.modules.recipe.workstation.SmeltingFuelListener
 import wiki.ecohub.modules.recipe.workstation.WorkstationRecipeListener
 import wiki.ecohub.provider.ExternalProviderLoader
+import wiki.ecohub.provider.IntegrationInfo
 
 /**
  * Crafting, workstation and anvil recipes, bundled as a module.
@@ -41,7 +42,7 @@ class RecipeModule(context: ExtensionContext) : Extension(context) {
 
     override fun handleEnable() {
         plugin.externalProviderManager.load(
-            listOf(ExternalProviderLoader("CustomCrafting") { CustomRecipeCustomCrafting() })
+            listOf(@IntegrationInfo(category = "items") ExternalProviderLoader("CustomCrafting") { CustomRecipeCustomCrafting() })
         )
     }
 
