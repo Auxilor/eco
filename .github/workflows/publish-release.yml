@@ -28,6 +28,11 @@ jobs:
           java-version: '25'
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+      - name: Publish Gradle plugin
+        env:
+          ORG_GRADLE_PROJECT_ecohubUsername: ${{ secrets.ECOHUB_MAVEN_USERNAME }}
+          ORG_GRADLE_PROJECT_ecohubKey: ${{ secrets.ECOHUB_MAVEN_PASSWORD }}
+        run: bash .github/scripts/publish-eco-gradle.sh
       - name: Publish artifact
         env:
           ORG_GRADLE_PROJECT_ecohubUsername: ${{ secrets.ECOHUB_MAVEN_USERNAME }}
