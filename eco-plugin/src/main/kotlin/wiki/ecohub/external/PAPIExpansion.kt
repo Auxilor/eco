@@ -1,10 +1,12 @@
 package wiki.ecohub.external
 
 import me.clip.placeholderapi.expansion.PlaceholderExpansion
+import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
 import org.bukkit.inventory.EquipmentSlot
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.core.plugin.LibreforgeDeprecations
+import wiki.ecohub.ui.placeholder.PlaceholderContext
 import wiki.ecohub.ui.placeholder.PlaceholderManager
 import wiki.ecohub.ui.placeholder.placeholderContext
 
@@ -41,23 +43,39 @@ class PAPIExpansion(
         return plugin.description.version
     }
 
+    /**
+     * PlaceholderAPI's own version drops a player who is offline, so they are resolved here instead.
+     */
+    override fun onRequest(
+        player: OfflinePlayer?,
+        params: String
+    ): String? {
+        val online = player?.takeIf { it.isOnline }?.player
+
+        return if (player == null || online != null) {
+            onPlaceholderRequest(online, params)
+        } else {
+            resolve(params, PlaceholderContext.ofOffline(player))
+        }
+    }
+
     override fun onPlaceholderRequest(
         player: Player?,
         identifier: String
-    ): String? {
+    ): String? = resolve(
+        identifier,
+        placeholderContext(
+            player = player,
+            item = player?.run { inventory.getItem(EquipmentSlot.HAND) }
+        )
+    )
+
+    private fun resolve(params: String, context: PlaceholderContext): String? {
         if (this.identifier != plugin.description.name.lowercase()) {
-            LibreforgeDeprecations.warnPlaceholder(plugin.logger, identifier)
+            LibreforgeDeprecations.warnPlaceholder(plugin.logger, params)
         }
 
-        val ecoPlayer = player
-        return PlaceholderManager.getResult(
-            plugin,
-            identifier,
-            placeholderContext(
-                player = ecoPlayer,
-                item = ecoPlayer?.run { inventory.getItem(EquipmentSlot.HAND) }
-            )
-        )
+        return PlaceholderManager.getResult(plugin, params, context)
     }
 
     override fun getPlaceholders(): List<String> {
