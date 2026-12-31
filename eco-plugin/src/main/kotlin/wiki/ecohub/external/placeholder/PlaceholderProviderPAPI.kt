@@ -11,15 +11,17 @@ import java.util.regex.Pattern
 class PlaceholderProviderPAPI : PlaceholderProvider {
     private val pattern = Pattern.compile("%([^% ]+)%")
 
+    // PlaceholderAPI allows spaces after the first underscore.
+    private val tokenRegex = Regex("%[^%_ ]*(?:_[^%]*)?%")
+
     override fun registerIntegration() = Unit
 
     override fun translate(
         text: String,
         player: Player?
-    ): String = if (player == null) translateWithoutPlayer(text) else PlaceholderAPI.setPlaceholders(player, text)
+    ): String = PlaceholderAPI.setPlaceholders(player, text)
 
-    /** Expansions give an empty value when they need a player, so those placeholders are kept for later. */
-    private fun translateWithoutPlayer(text: String): String = pattern.toRegex().replace(text) { match ->
+    override fun translateKeepingEmpty(text: String): String = tokenRegex.replace(text) { match ->
         PlaceholderAPI.setPlaceholders(null as Player?, match.value).ifEmpty { match.value }
     }
 

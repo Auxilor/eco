@@ -106,7 +106,7 @@ class PlaceholderParser(
         }
 
         processed = ExternalPlaceholderService.getImmutableProviders().fold(processed) { acc, integration ->
-            integration.translate(acc, context.player)
+            if (context.player == null) integration.translateKeepingEmpty(acc) else integration.translate(acc, context.player)
         }
 
         return injections.fold(processed) { acc, injection ->

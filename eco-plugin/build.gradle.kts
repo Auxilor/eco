@@ -57,6 +57,9 @@ dependencies {
 
     // The default calendar tests parse the bundled yaml, which the server provides at runtime
     testImplementation("org.yaml:snakeyaml:2.5")
+    testImplementation("me.clip:placeholderapi:2.11.7") {
+        isTransitive = false
+    }
 }
 
 java {
