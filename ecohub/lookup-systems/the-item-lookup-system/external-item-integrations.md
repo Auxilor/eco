@@ -9,19 +9,7 @@ This means you can use items from plugins like Oraxen, ItemsAdder, and more.
 ## Using external items within Item Lookup
 To use external items within The Item Lookup System, you need to use the relevant plugin's lookup-key.
 
-| Plugin          | Lookup Key                                                                                                                 |
-|-----------------|----------------------------------------------------------------------------------------------------------------------------|
-| CraftEngine     | `craftengine:<namespace>__<key>` CraftEngine items are namespaced. **There is a double underscore! `__`**                  |
-| CustomCrafting  | `customcrafting:<id>`                                                                                                      |
-| CustomFishing   | `customfishing:<id>` Items with `tag: false` can be given, but are not recognised in recipes or conditions.                |
-| Denizen         | `denizen:<id>`                                                                                                             |
-| ExecutableItems | `executableitems:<id>`                                                                                                     |
-| HeadDatabase    | `headdb:<id>`                                                                                                              |
-| ItemBridge      | `itembridge:saved__<id>` for items you've saved.<br/>`itembridge:<prefix>__<id>` for plugin items supported in ItemBridge. |
-| ItemsAdder      | `itemsadder:<namespace>__<key>` ItemsAdder items are namespaced, example below. **There is a double underscore! `__`**     |
-| MythicMobs      | `mythicmobs:<id>`                                                                                                          |
-| Nexo            | `nexo:<id>`                                                                                                                |
-| Oraxen          | `oraxen:<id>`                                                                                                              |
+<!-- scanned-keys: item external -->
 
 :::tip Other Plugins
 Using NBT data can be a great way to use items from any other plugin within eco, even where there is no direct integration. When configuring items in YAML files, you need to escape NBT strings to prevent syntax errors.
