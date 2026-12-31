@@ -71,6 +71,7 @@ softdepend:
   - CustomCrops
   - Lands
   - EdPrison
+  - PhantomDungeons
   - SmartPets
 
 libraries:
