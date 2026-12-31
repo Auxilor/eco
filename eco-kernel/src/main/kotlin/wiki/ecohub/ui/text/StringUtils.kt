@@ -58,8 +58,10 @@ object StringUtils {
 
     /**
      * If the server's Adventure has text shadows.
+     *
+     * Checks the method: on an older server, the ShadowColor class can still load from eco's own Adventure library.
      */
-    private val HAS_SHADOWS: Boolean = ClassUtils.exists("net.kyori.adventure.text.format.ShadowColor")
+    private val HAS_SHADOWS: Boolean = Component::class.java.methods.any { it.name == "shadowColor" && it.parameterCount == 0 }
 
     /**
      * Color map, mapping decoration codes to their [ChatColor] equivalents so that
