@@ -115,7 +115,7 @@ These plugins add **effects, conditions, filters, mutators, and triggers** to th
 
 <!-- scanned-integrations: effects -->
 
-AuraSkills also adds the `mana_cost` argument. Money gained through Vault fires the `gain_currency` trigger.
+AuraSkills also adds the `mana_cost` argument. Money gained through Vault can fire the `gain_currency` trigger. eco checks Vault balances at an interval, and the trigger fires if a balance is higher than at the last check. Money that is gained and spent between two checks does not fire it, and several gains between two checks count as one. Set the interval, or turn the checks off, with `triggers.gain-currency.vault-poll-interval` in eco's [`config.yml`](https://hub.auxilor.io/wiki/eco/plugin-config).
 
 ### Server Software
 
