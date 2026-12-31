@@ -20,6 +20,7 @@ import wiki.ecohub.data.pdc.getPersistentData
 import wiki.ecohub.game.block.Blocks.getCustomBlock
 import wiki.ecohub.game.block.Blocks.isCustomBlock
 import wiki.ecohub.game.block.Blocks.registerTag
+import wiki.ecohub.game.block.lookup.BlockArgParseResult
 import wiki.ecohub.game.block.lookup.BlockArgParser
 import wiki.ecohub.game.block.lookup.BlockTag
 import wiki.ecohub.game.block.lookup.EmptyTestableBlock
@@ -143,8 +144,8 @@ object Blocks : TestableRegistry<Block, TestableBlock, BlockTag, BlockArgParser>
      *
      * Every remaining token is passed to the registered [BlockArgParser]s as a
      * modifier of the block data; these are conventionally of the form `name:value`,
-     * for example `age:3`. Modifiers are only applied when the base block resolved
-     * to a [MaterialTestableBlock]. Unlike items, there is no stack size token.
+     * for example `age:3`. A [CustomBlock] only takes the modifiers of parsers that
+     * know it. Unlike items, there is no stack size token.
      *
      * Whole lookup strings can be combined with segment separators, which must be
      * surrounded by spaces: `a || b` matches either segment, and `a ? b`
@@ -173,13 +174,8 @@ object Blocks : TestableRegistry<Block, TestableBlock, BlockTag, BlockArgParser>
             else -> null
         } ?: return EmptyTestableBlock()
 
-        if (block !is MaterialTestableBlock) {
-            return block
-        }
-
-        val blockData = block.getMaterial().createBlockDataOrNull() ?: return EmptyTestableBlock()
         val modifierArgs = args.copyOfRange(fromIndex = 1, toIndex = args.size)
-        val parseResults = argParsers.mapNotNull { it.parseArguments(modifierArgs, blockData) }
+        val parseResults = parseModifiers(block, modifierArgs) ?: return EmptyTestableBlock()
 
         if (parseResults.isEmpty()) {
             return block
@@ -198,6 +194,18 @@ object Blocks : TestableRegistry<Block, TestableBlock, BlockTag, BlockArgParser>
                 placed
             }
         )
+    }
+
+    /**
+     * What the arg parsers make of [args] on [block], or null if its material has no block data.
+     */
+    private fun parseModifiers(block: TestableBlock, args: Array<String>): List<BlockArgParseResult>? = when (block) {
+        is MaterialTestableBlock -> block.getMaterial().createBlockDataOrNull()?.let { blockData ->
+            argParsers.mapNotNull { it.parseArguments(args, blockData) }
+        }
+
+        is CustomBlock -> argParsers.mapNotNull { it.parseCustomArguments(args, block) }
+        else -> emptyList()
     }
 
     /**

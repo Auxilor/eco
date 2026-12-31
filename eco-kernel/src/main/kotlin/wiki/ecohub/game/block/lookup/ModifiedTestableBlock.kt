@@ -40,6 +40,8 @@ open class ModifiedTestableBlock(
         return provider.apply(location)
     }
 
+    override fun hardness(): Float = handle.hardness()
+
     override fun getDrops(
         block: Block,
         tool: ItemStack?
