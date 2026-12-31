@@ -57,6 +57,11 @@ object StringUtils {
     private val HAS_OBJECT_COMPONENTS: Boolean = ClassUtils.exists("net.kyori.adventure.text.ObjectComponent")
 
     /**
+     * If the server's Adventure has text shadows.
+     */
+    private val HAS_SHADOWS: Boolean = ClassUtils.exists("net.kyori.adventure.text.format.ShadowColor")
+
+    /**
      * Color map, mapping decoration codes to their [ChatColor] equivalents so that
      * decorations used inside a gradient can be stripped out and reapplied per character.
      */
@@ -469,15 +474,22 @@ object StringUtils {
             return null
         }
 
-        return formatToRichComponent(message, context).takeIf { "<shadow:" in message || !it.fitsLegacy() }
+        return formatToRichComponent(message, context).takeIf { !fitsLegacy(it) }
     }
 
-    private fun Component.fitsLegacy(): Boolean = this is TextComponent &&
-        font() == null &&
-        hoverEvent() == null &&
-        clickEvent() == null &&
-        insertion() == null &&
-        children().all { it.fitsLegacy() }
+    /**
+     * If a legacy string can hold everything in a component.
+     *
+     * @param component The component.
+     * @return If it has no fonts, events, shadows or other content that only components have.
+     */
+    internal fun fitsLegacy(component: Component): Boolean = component is TextComponent &&
+        component.font() == null &&
+        component.hoverEvent() == null &&
+        component.clickEvent() == null &&
+        component.insertion() == null &&
+        (!HAS_SHADOWS || component.shadowColor() == null) &&
+        component.children().all { fitsLegacy(it) }
 
     /**
      * Format a string.

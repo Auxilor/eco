@@ -50,6 +50,13 @@ internal class RichItemTextTests {
     }
 
     @Test
+    fun `shadows are kept in any case`() {
+        for (text in listOf("<shadow:#000000>Name", "<SHADOW:#000000>Name", "<!shadow>Name", "<red>A <!shadow>Name")) {
+            assertNotNull(rich(text), text)
+        }
+    }
+
+    @Test
     fun `unknown values stay whole`() {
         val text = "{{ %unknown% * 2 }} %unknown%"
 
