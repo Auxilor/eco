@@ -2,6 +2,7 @@ package wiki.ecohub.data.storage
 
 import wiki.ecohub.config.Config
 import wiki.ecohub.core.plugin.EcoPlugin
+import wiki.ecohub.data.PersistentDataKey
 import wiki.ecohub.data.profile.migration.DataYml
 import java.util.UUID
 import java.util.logging.Level
@@ -39,6 +40,25 @@ class YamlPersistentDataHandler(
                 logger.log(Level.WARNING, "Skipping unparseable profile key in data.yml: $key")
                 null
             }
+        }
+    }
+
+    /**
+     * Get the names of the stored keys in [namespaces] that none of [keys] can read.
+     *
+     * data.yml does not say what type a value is, so these cannot be carried anywhere. A name with
+     * a dot in it is stored as nested sections, and is found here by its part before the dot.
+     */
+    fun getUnreadableKeys(namespaces: Set<String>, keys: Set<PersistentDataKey<*>>): Set<String> {
+        if (namespaces.isEmpty()) {
+            return emptySet()
+        }
+
+        val readable = keys.mapTo(mutableSetOf()) { it.key.toString().substringBefore('.') }
+
+        return getSavedUUIDs().flatMapTo(sortedSetOf()) { uuid ->
+            dataYml.getSubsectionOrNull("player.$uuid")?.getKeys(false).orEmpty()
+                .filter { it.substringBefore(':') in namespaces && it !in readable }
         }
     }
 

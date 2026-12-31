@@ -862,6 +862,13 @@ class EcoSpigotPlugin :
         return values
     }
 
+    override fun replaceProfileValue(
+        uuid: UUID,
+        key: PersistentDataKey<String>,
+        expected: String?,
+        value: String?
+    ): Boolean = profileHandler.replace(uuid, key, expected, value)
+
     override fun addProfileWriteListener(listener: (UUID, PersistentDataKey<*>, Any) -> Unit) {
         profileWriteListeners += listener
     }

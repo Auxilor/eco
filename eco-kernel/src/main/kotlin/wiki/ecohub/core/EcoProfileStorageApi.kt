@@ -64,6 +64,28 @@ interface EcoProfileStorageApi {
     fun readAllProfileValuesForKeys(uuids: Set<UUID>, keys: Collection<PersistentDataKey<*>>): Map<PersistentDataKey<*>, Map<UUID, Any>>
 
     /**
+     * Replace the saved value of a key, only if it is still what the caller expects.
+     *
+     * The check and the change are one step in the database, so of several servers replacing the
+     * same value at once, only one succeeds. The change is saved by the time this returns.
+     *
+     * This bypasses the in-memory profile cache and the writes waiting to be saved. Only use it for
+     * keys that are never written through a [Profile], and read them with [readAllProfileValues].
+     *
+     * This is a blocking operation and must not be called on the main thread. It throws if the
+     * database fails, and the value may have been replaced even so. A retry after a lost connection
+     * can also return false for a change that was made. Use values that are never repeated, and
+     * read the value back, to tell.
+     *
+     * @param uuid     The UUID.
+     * @param key      The key.
+     * @param expected The value to replace, or null if there must be none.
+     * @param value    The new value, or null to remove it.
+     * @return If the value was replaced.
+     */
+    fun replaceProfileValue(uuid: UUID, key: PersistentDataKey<String>, expected: String?, value: String?): Boolean
+
+    /**
      * Listen for every value written to a player profile on this server, as it is committed.
      *
      * @param listener Given the player's UUID, the key and the value written.

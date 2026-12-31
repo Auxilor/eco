@@ -4,9 +4,11 @@
 package wiki.ecohub.data.storage
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.api.io.CleanupMode
 import org.junit.jupiter.api.io.TempDir
 import wiki.ecohub.data.storage.sql.AbstractDBConnection
@@ -22,6 +24,7 @@ import java.sql.DatabaseMetaData
 import java.sql.DriverManager
 import java.sql.PreparedStatement
 import java.sql.ResultSet
+import java.sql.SQLException
 import java.util.HexFormat
 import java.util.UUID
 import java.util.concurrent.CopyOnWriteArrayList
@@ -40,7 +43,11 @@ private const val PROFILE_BYTES = "0102030405060708090a0b0c0d0e0f10"
  * Only SQLite can run here, so the others are pinned by recording what they would be sent.
  */
 class DBConnectionCompatibilityTests {
-    private class Recording(version: String = "", private val valueColumnType: String? = null) {
+    private class Recording(
+        version: String = "",
+        private val valueColumnType: String? = null,
+        private val updateFailure: SQLException? = null
+    ) {
         val statements = CopyOnWriteArrayList<String>()
         val bound = CopyOnWriteArrayList<Any?>()
 
@@ -75,6 +82,7 @@ class DBConnectionCompatibilityTests {
                     if (valueColumnType != null && sql.contains("DATA_TYPE")) oneValue(valueColumnType) else noResults()
 
                 "execute" -> false
+                "executeUpdate" -> updateFailure?.let { throw it } ?: 1
                 else -> null
             }
         }
@@ -244,6 +252,67 @@ class DBConnectionCompatibilityTests {
                 "INSERT INTO eco_string_list (\"profileUUID\", \"dataKey\", \"listIndex\", \"dataValue\") " +
                         "VALUES (?, ?, ?, ?) ON CONFLICT (\"profileUUID\", \"dataKey\", \"listIndex\") " +
                         "DO UPDATE SET \"dataValue\"=EXCLUDED.\"dataValue\""
+            ),
+            recording.statements
+        )
+    }
+
+    private fun AbstractDBConnection.replaceEachWay() {
+        replaceString(PROFILE, "k", expected = null, value = "a")
+        replaceString(PROFILE, "k", expected = "a", value = "b")
+        replaceString(PROFILE, "k", expected = "b", value = null)
+    }
+
+    @Test
+    @DisplayName("mysql replaces in one statement")
+    fun `mysql replaces in one go`() {
+        val recording = Recording("8.0.36")
+
+        MySQLDBConnection(recording.dataSource, "eco_").replaceEachWay()
+
+        val matchesExpected = "WHERE profileUUID = ? AND dataKey = ? AND " +
+                "CAST(CONVERT(dataValue USING utf8mb4) AS BINARY) = CAST(CONVERT(? USING utf8mb4) AS BINARY)"
+        assertEquals(
+            listOf(
+                "INSERT INTO eco_string (profileUUID, dataKey, dataValue) VALUES (?, ?, ?)",
+                "UPDATE eco_string SET dataValue = ? $matchesExpected",
+                "DELETE FROM eco_string $matchesExpected"
+            ),
+            recording.statements
+        )
+    }
+
+    @Test
+    @DisplayName("mysql does not replace a duplicate")
+    fun `mysql keeps a duplicate`() {
+        val recording = Recording(updateFailure = SQLException("Duplicate entry", "23000", 1062))
+
+        assertFalse(MySQLDBConnection(recording.dataSource, "eco_").replaceString(PROFILE, "k", expected = null, value = "a"))
+        assertEquals(1, recording.statements.size)
+    }
+
+    @Test
+    fun `mysql reports a value too long`() {
+        val recording = Recording(updateFailure = SQLException("Data too long", "22001", 1406))
+        val connection = MySQLDBConnection(recording.dataSource, "eco_")
+
+        assertThrows<SQLException> { connection.replaceString(PROFILE, "k", expected = null, value = "a") }
+    }
+
+    @Test
+    @DisplayName("postgresql replaces in one statement")
+    fun `postgresql replaces in one go`() {
+        val recording = Recording()
+
+        PostgreSQLDBConnection(recording.dataSource, "eco_").replaceEachWay()
+
+        val matchesExpected = "WHERE \"profileUUID\" = ? AND \"dataKey\" = ? AND \"dataValue\" = ?"
+        assertEquals(
+            listOf(
+                "INSERT INTO eco_string (\"profileUUID\", \"dataKey\", \"dataValue\") VALUES (?, ?, ?) " +
+                        "ON CONFLICT (\"profileUUID\", \"dataKey\") DO NOTHING",
+                "UPDATE eco_string SET \"dataValue\" = ? $matchesExpected",
+                "DELETE FROM eco_string $matchesExpected"
             ),
             recording.statements
         )

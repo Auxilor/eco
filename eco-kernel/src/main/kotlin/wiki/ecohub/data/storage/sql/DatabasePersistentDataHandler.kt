@@ -1,5 +1,6 @@
 package wiki.ecohub.data.storage.sql
 
+import org.bukkit.NamespacedKey
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.ConfigType
 import wiki.ecohub.config.readConfig
@@ -22,6 +23,7 @@ import wiki.ecohub.data.storage.StoredString
 import wiki.ecohub.data.storage.StoredStringList
 import wiki.ecohub.data.storage.StoredType
 import wiki.ecohub.data.storage.retryBackoffMillis
+import wiki.ecohub.data.storage.storedKey
 import wiki.ecohub.data.storage.toJsonPlaintext
 import wiki.ecohub.util.attempt
 import java.util.UUID
@@ -106,6 +108,40 @@ open class DatabasePersistentDataHandler protected constructor(
         KeyRegistry.getRegisteredKeys()
             .mapTo(mutableSetOf()) { it.type }
             .flatMapTo(mutableSetOf()) { connection.getProfileIds((it.getSerializer(this) as DatabaseSerializer<*>).type) }
+
+    override fun getAllSavedUUIDs(): Set<UUID> =
+        PersistentDataKeyType.values().flatMapTo(mutableSetOf()) { connection.getProfileIds(storedTypeOf(it)) }
+
+    /**
+     * Each type has its own table, so a key whose type was changed can have a value in two of them.
+     * Nothing says which is current, and a key can only be one of them, so the clash is logged.
+     * A registered key is not, as the migration reads it by its own type instead.
+     */
+    override fun getStoredKeys(uuid: UUID, namespaces: Set<String>): Set<PersistentDataKey<*>> {
+        val types = LinkedHashMap<String, PersistentDataKeyType<*>>()
+        val allTypes = PersistentDataKeyType.values()
+
+        for (type in allTypes) {
+            for (name in connection.getKeys(storedTypeOf(type), uuid).filter { it.substringBefore(':') in namespaces }) {
+                val existing = types.putIfAbsent(name, type) ?: continue
+
+                if (NamespacedKey.fromString(name)?.let { KeyRegistry.getKey(it) } == null) {
+                    logger.warning(
+                        "$name of $uuid is stored as both ${existing.name()} and ${type.name()}. " +
+                                "Only the ${existing.name()} value will be migrated."
+                    )
+                }
+            }
+        }
+
+        return types.entries.mapNotNullTo(mutableSetOf()) { (name, type) -> storedKey(name, type) }
+    }
+
+    override fun replace(uuid: UUID, key: PersistentDataKey<String>, expected: String?, value: String?): Boolean =
+        connection.replaceString(uuid, key.key.toString(), expected, value)
+
+    private fun storedTypeOf(type: PersistentDataKeyType<*>): StoredType =
+        (type.getSerializer(this) as DatabaseSerializer<*>).type
 
     /**
      * Implementation notes:

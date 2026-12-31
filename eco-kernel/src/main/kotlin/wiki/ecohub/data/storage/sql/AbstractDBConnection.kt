@@ -102,6 +102,24 @@ abstract class AbstractDBConnection(
     protected abstract fun upsertStatement(table: String, keyColumns: List<String>, valueColumn: String): String
 
     /**
+     * Insert a row, or change nothing if there already is one with the same [keyColumns].
+     *
+     * A database that can only fail on such a row must recognise that failure in [isDuplicateRow].
+     */
+    protected open fun insertIfAbsentStatement(table: String, keyColumns: List<String>, valueColumn: String): String {
+        val columns = keyColumns + valueColumn
+
+        return "INSERT INTO $table (${columns.joinToString(", ")}) VALUES (${placeholders(columns.size)}) " +
+                "ON CONFLICT (${keyColumns.joinToString(", ")}) DO NOTHING"
+    }
+
+    /** Whether a statement failed only because a row with the same primary key already exists. */
+    protected open fun isDuplicateRow(failure: SQLException): Boolean = false
+
+    /** A condition that a text column is exactly the bound value, including its case. */
+    protected open fun equalsExactly(column: String): String = "$column = ?"
+
+    /**
      * The type a value column is created with for a stored type.
      *
      * @param type The stored type.
@@ -384,6 +402,20 @@ abstract class AbstractDBConnection(
         ) { it.next() }
     }
 
+    /** The keys this profile holds data of [type] under. */
+    fun getKeys(type: StoredType, uuid: UUID): Set<String> = transaction { connection ->
+        connection.query(
+            "SELECT DISTINCT ${column(KEY_COLUMN_NAME)} FROM ${tableFor(type)} WHERE ${column(UUID_COLUMN_NAME)} = ?",
+            { bindProfileId(this, 1, uuid) }
+        ) { results ->
+            buildSet {
+                while (results.next()) {
+                    add(results.getString(1))
+                }
+            }
+        }
+    }
+
     /** The value this profile holds under [key], or null if there is none. */
     fun <T : Any> getValue(type: SingleStoredType<T>, uuid: UUID, key: String): T? = transaction { connection ->
         connection.query(
@@ -457,6 +489,64 @@ abstract class AbstractDBConnection(
                 bindProfileId(this, 1, uuid)
                 setObject(2, key)
                 bindValue(this, THIRD_PARAMETER, type, value)
+            }
+        }
+    }
+
+    /**
+     * Replace the string this profile holds under [key], if it is [expected], in a single statement.
+     *
+     * @param uuid The profile.
+     * @param key The key.
+     * @param expected The string to replace, or null if there must be none.
+     * @param value The new string, or null to remove it.
+     * @return Whether it was replaced.
+     */
+    fun replaceString(uuid: UUID, key: String, expected: String?, value: String?): Boolean {
+        val table = tableFor(StoredString)
+        val keyColumns = listOf(column(UUID_COLUMN_NAME), column(KEY_COLUMN_NAME))
+        val valueColumn = column(VALUE_COLUMN_NAME)
+        val matchesExpected = "WHERE ${keyColumns.joinToString(" AND ") { "$it = ?" }} AND ${equalsExactly(valueColumn)}"
+
+        if (expected == null) {
+            value ?: return getValue(StoredString, uuid, key) == null
+
+            return changesRow(insertIfAbsentStatement(table, keyColumns, valueColumn)) {
+                bindProfileId(this, 1, uuid)
+                setObject(2, key)
+                setObject(THIRD_PARAMETER, value)
+            }
+        }
+
+        if (value == null) {
+            return changesRow("DELETE FROM $table $matchesExpected") {
+                bindProfileId(this, 1, uuid)
+                setObject(2, key)
+                setObject(THIRD_PARAMETER, expected)
+            }
+        }
+
+        return changesRow("UPDATE $table SET $valueColumn = ? $matchesExpected") {
+            setObject(1, value)
+            bindProfileId(this, 2, uuid)
+            setObject(THIRD_PARAMETER, key)
+            setObject(FOURTH_PARAMETER, expected)
+        }
+    }
+
+    // A duplicate row is caught inside the transaction, which would otherwise retry it.
+    private fun changesRow(statement: String, bind: PreparedStatement.() -> Unit): Boolean = transaction { connection ->
+        connection.prepareStatement(statement).use { query ->
+            query.bind()
+
+            try {
+                query.executeUpdate() > 0
+            } catch (e: SQLException) {
+                if (!isDuplicateRow(e)) {
+                    throw e
+                }
+
+                false
             }
         }
     }

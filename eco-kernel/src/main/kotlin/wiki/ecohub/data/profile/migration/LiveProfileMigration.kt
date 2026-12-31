@@ -82,6 +82,27 @@ class LiveProfileMigration(
         ensureMigrated(uuid, throttle = false)
     }
 
+    /**
+     * Replace a stored value, as [PersistentDataHandler.replace] does, without the migration
+     * undoing it.
+     *
+     * The copy only submits its writes, so they are waited for: one landing after the replacement
+     * would put the old value back. A key that was replaced is the server's from then on, as in
+     * [noteWrite]. One that was not is left to [verify], which may still have to carry it.
+     */
+    fun replace(uuid: UUID, key: PersistentDataKey<String>, expected: String?, value: String?): Boolean {
+        ensureMigrated(uuid)
+
+        val target = targetFor(key)
+        target.awaitSubmittedWrites()
+
+        return target.replace(uuid, key, expected, value).also { replaced ->
+            if (replaced) {
+                noteWrite(uuid, key)
+            }
+        }
+    }
+
     // Implementation notes:
     // - `val written = ConcurrentHashMap.newKeySet<PersistentDataKey<*>>()`: Claimed before the target is asked anything, so a write landing between the
     //   check and the copy is recorded rather than lost.

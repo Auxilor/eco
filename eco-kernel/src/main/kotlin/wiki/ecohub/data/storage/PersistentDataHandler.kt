@@ -88,6 +88,29 @@ protected constructor(
     abstract fun getSavedUUIDs(): Set<UUID>
 
     /**
+     * Get all UUIDs with saved data, including data that no registered key can read.
+     *
+     * This is a blocking operation. The default implementation is the same as [getSavedUUIDs], for
+     * handlers that do not skip anything there.
+     *
+     * @return All saved UUIDs.
+     */
+    open fun getAllSavedUUIDs(): Set<UUID> = getSavedUUIDs()
+
+    /**
+     * Get the keys a profile has saved data for, whether or not they are registered.
+     *
+     * This is a blocking operation. The keys are only for reading and writing the stored data: they
+     * are unregistered, and their default value is not of the right type. The default
+     * implementation returns none, for handlers that cannot list what they store.
+     *
+     * @param uuid       The uuid of the profile.
+     * @param namespaces The namespaces to get keys from.
+     * @return The keys.
+     */
+    open fun getStoredKeys(uuid: UUID, namespaces: Set<String>): Set<PersistentDataKey<*>> = emptySet()
+
+    /**
      * Save to disk.
      *
      * If write commits to disk, this method does not need to be overridden;
@@ -247,6 +270,22 @@ protected constructor(
             throw e
         }
     }
+
+    /**
+     * Replace the stored value of a key in one step, only if it is still [expected].
+     *
+     * Runs on the calling thread, and blocks until the change is stored. It does not wait for
+     * writes submitted with [write].
+     *
+     * @param uuid     The uuid of the profile.
+     * @param key      The key.
+     * @param expected The value to replace, or null if there must be none.
+     * @param value    The new value, or null to remove it.
+     * @return If the value was replaced.
+     * @throws UnsupportedOperationException If the handler cannot do this.
+     */
+    open fun replace(uuid: UUID, key: PersistentDataKey<String>, expected: String?, value: String?): Boolean =
+        throw UnsupportedOperationException("The $id data handler cannot replace values")
 
     /**
      * Whether a write for a profile has been submitted and has not finished yet.

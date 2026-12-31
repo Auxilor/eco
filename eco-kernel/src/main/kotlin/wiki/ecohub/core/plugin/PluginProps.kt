@@ -54,6 +54,13 @@ class PluginProps private constructor() {
     var ecoHubId: String? = null
 
     /**
+     * If every stored key in the plugin's namespace is carried over when the data handler changes,
+     * rather than only the registered ones. For plugins with unregistered keys. Has no effect on a
+     * migration out of data.yml, which does not record the type of a value.
+     */
+    var migratesAllKeys: Boolean = false
+
+    /**
      * The resource ID, which has no effect.
      */
     @Deprecated("This has no effect, updates are checked on EcoHub. Use ecohub-id in eco.yml instead.")

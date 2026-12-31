@@ -2,6 +2,7 @@ package wiki.ecohub.data.profile.migration
 
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeAll
@@ -22,6 +23,7 @@ import java.io.File
 import java.nio.file.Files
 import java.util.Collections
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
@@ -181,6 +183,65 @@ class LiveProfileMigrationTests {
             assertEquals("bob first", reader.read(bob, firstKey))
         } finally {
             reader.shutdown()
+        }
+    }
+
+    @Test
+    @DisplayName("a replacement waits for the value the copy is still writing")
+    fun `replacement waits for copy`() {
+        val target = SlowTarget()
+        val migration = migrationInto(target)
+
+        assertFalse(migration.replace(alice, firstKey, expected = null, value = "new"))
+        assertTrue(migration.replace(alice, firstKey, expected = "alice first", value = "new"))
+
+        target.shutdown()
+
+        assertEquals("new", target.values[alice to firstKey])
+        assertEquals("alice second", target.values[alice to secondKey])
+    }
+
+    @Test
+    @DisplayName("verifying does not restore a value that was removed by a replacement")
+    fun `verify leaves removed value`() {
+        val target = SlowTarget()
+        target.values[alice to firstKey] = "current"
+        val migration = migrationInto(target)
+
+        assertTrue(migration.replace(alice, firstKey, expected = "current", value = null))
+        assertFalse(migration.replace(alice, secondKey, expected = "other", value = null))
+        migration.sweep()
+        migration.verify()
+        target.shutdown()
+
+        assertNull(target.values[alice to firstKey])
+        assertEquals("alice second", target.values[alice to secondKey])
+    }
+
+    /** A target whose submitted writes take long enough to land for a replacement to get ahead of them. */
+    private class SlowTarget : PersistentDataHandler("slow") {
+        val values = ConcurrentHashMap<Pair<UUID, PersistentDataKey<*>>, String>()
+
+        init {
+            PersistentDataKeyType.STRING.registerSerializer(this, object : DataTypeSerializer<String> {
+                override fun readAsync(uuid: UUID, key: PersistentDataKey<String>) = values[uuid to key]
+
+                override fun writeAsync(uuid: UUID, key: PersistentDataKey<String>, value: String) {
+                    Thread.sleep(100)
+                    values[uuid to key] = value
+                }
+            })
+        }
+
+        override fun getSavedUUIDs() = values.keys.mapTo(mutableSetOf()) { it.first }
+
+        override fun replace(uuid: UUID, key: PersistentDataKey<String>, expected: String?, value: String?): Boolean {
+            if (values[uuid to key] != expected) {
+                return false
+            }
+
+            if (value == null) values.remove(uuid to key) else values[uuid to key] = value
+            return true
         }
     }
 
