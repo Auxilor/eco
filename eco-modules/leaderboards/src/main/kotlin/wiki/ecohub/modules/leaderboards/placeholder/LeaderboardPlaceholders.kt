@@ -11,7 +11,7 @@ import wiki.ecohub.modules.leaderboards.leaderboard.LeaderboardRank
 import wiki.ecohub.modules.leaderboards.leaderboard.Leaderboards
 import wiki.ecohub.modules.leaderboards.playerbase.PlayerbaseTally
 import wiki.ecohub.ui.placeholder.type.DynamicPlaceholder
-import wiki.ecohub.ui.placeholder.type.PlayerPlaceholder
+import wiki.ecohub.ui.placeholder.type.OfflinePlayerPlaceholder
 import wiki.ecohub.ui.placeholder.type.PlayerlessPlaceholder
 import java.math.BigDecimal
 import java.util.regex.Pattern
@@ -136,11 +136,11 @@ fun Leaderboard.registerStandardPlaceholders(
 ) {
     val leaderboard = this
 
-    PlayerPlaceholder(plugin, "${prefix}_rank") { player ->
+    OfflinePlayerPlaceholder(plugin, "${prefix}_rank") { player ->
         leaderboard.getPosition(player.uniqueId)?.toString() ?: emptyText
     }.register()
 
-    PlayerPlaceholder(plugin, "${prefix}_rank_display") { player ->
+    OfflinePlayerPlaceholder(plugin, "${prefix}_rank_display") { player ->
         leaderboard.getRank(player.uniqueId).toDisplayString(emptyText)
     }.register()
 
