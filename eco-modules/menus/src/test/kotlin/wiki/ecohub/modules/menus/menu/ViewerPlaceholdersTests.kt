@@ -19,6 +19,7 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import wiki.ecohub.core.Eco
 import wiki.ecohub.game.item.FastItemStack
+import wiki.ecohub.ui.placeholder.PlaceholderContext
 
 internal class ViewerPlaceholdersTests {
     private val eco = mockk<Eco>(relaxed = true)
@@ -34,7 +35,8 @@ internal class ViewerPlaceholdersTests {
         every { Eco.get() } returns eco
         every { eco.formatMiniMessage(any()) } answers { firstArg() }
         every { eco.translatePlaceholders(any(), any()) } answers {
-            firstArg<String>().replace(oldValue = "%rank%", newValue = "1")
+            val viewer = secondArg<PlaceholderContext>().player
+            if (viewer === player) firstArg<String>().replace(oldValue = "%rank%", newValue = "1") else firstArg()
         }
         every { item.type } returns mockk<Material>(relaxed = true)
         every { item.clone() } returns copy
