@@ -35,6 +35,7 @@ import wiki.ecohub.modules.effectssystem.external.multiverseinventories.Multiver
 import wiki.ecohub.modules.effectssystem.external.mythicmobs.MythicMobsProvider
 import wiki.ecohub.modules.effectssystem.external.notbounties.NotBountiesProvider
 import wiki.ecohub.modules.effectssystem.external.paper.PaperProvider
+import wiki.ecohub.modules.effectssystem.external.phantomdungeons.PhantomDungeonsProvider
 import wiki.ecohub.modules.effectssystem.external.phoenixnpcs.PhoenixNPCsProvider
 import wiki.ecohub.modules.effectssystem.external.plotsquared.PlotSquaredProvider
 import wiki.ecohub.modules.effectssystem.external.purpur.PurpurProvider
@@ -234,7 +235,6 @@ class EffectsSystemModule(context: ExtensionContext) : Extension(context), Effec
         ExternalProviderLoader("LuckPerms") { LuckPermsProvider() },
         @IntegrationInfo(description = "Currency gains fire the `gain_currency` trigger")
         ExternalProviderLoader("EcoBits") { EcoBitsProvider() },
-        ExternalProviderLoader("EdPrison") { EdPrisonCoreProvider() },
         ExternalProviderLoader("MythicMobs") { MythicMobsProvider() },
         @IntegrationInfo(category = "blocks")
         ExternalProviderLoader("Nexo") { NexoProvider() },
@@ -246,6 +246,11 @@ class EffectsSystemModule(context: ExtensionContext) : Extension(context), Effec
         ExternalProviderLoader("CraftEngine") { CraftEngineProvider() },
         ExternalProviderLoader("SkinsRestorer") { SkinsRestorerProvider() },
         ExternalProviderLoader("SmartPets") { SmartPetsProvider() }
+    ) + getPrisonLoaders()
+
+    private fun getPrisonLoaders(): List<ExternalProviderLoader> = listOf(
+        ExternalProviderLoader("EdPrison") { EdPrisonCoreProvider() },
+        ExternalProviderLoader("PhantomDungeons") { PhantomDungeonsProvider() }
     )
 
     private companion object {
